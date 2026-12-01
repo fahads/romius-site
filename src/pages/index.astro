@@ -1,8 +1,531 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { renderPage } from '../lib/site';
-const page=await renderPage('index');
+/*
+ * Homepage — port of the client's 2026 homepage design.
+ * Conditions and physicians come from the content collections; every other
+ * fact on this page is taken from existing approved site content.
+ */
+import HomeLayout from '../layouts/HomeLayout.astro';
+import { content, asset, phoneLink } from '../lib/site';
+import metadata from '../templates/metadata.json';
+
+const all = await content();
+const meta = metadata.index;
+
+/* Existing exported responsive variants (name-p-WIDTH.ext) in public/images. */
+const VARIANTS: Record<string, number[]> = {
+  '_90A5970.jpg': [500, 800, 1080, 1600, 2000],
+  'destination_toledo_cover.jpeg': [500, 800, 1080, 1600, 2000, 2600],
+  'auaWhite.png': [500],
+  'baig-backdrop.webp': [500, 800, 1080],
+  'buck-backdrop.webp': [500, 800, 1080],
+  'cmsWhite.png': [500, 800, 1080],
+  'dino-backdrop.webp': [500, 800, 1080],
+  'grand-lake-dark.png': [500, 800, 1080],
+  'grand-lake-white.png': [500, 800, 1080],
+  'henry-dark.png': [500],
+  'henry.png': [500],
+  'hesham-backdrop.webp': [500, 800, 1080],
+  'magruder-dark.png': [500, 800, 1080],
+  'magruder-white.png': [500, 800, 1080],
+  'maryRutanHealth-dark.png': [500, 800, 1080],
+  'maryRutanHealthWhite.png': [500, 800, 1080],
+  'mercy-dark.png': [500, 800, 1080],
+  'murtagh-crop.webp': [500, 800, 1080],
+  'ohioBoardOfPharmWhite.png': [500, 800, 1080],
+  'omar-backdrop.webp': [500, 800, 1080],
+  'paulding-dark.png': [500],
+  'paulding-white.png': [500],
+  'promedica-dark.png': [500, 800],
+  'promedica-white.png': [500, 800],
+  'saleem-backdrop.webp': [500, 800, 1080],
+  'toledo-clinic-dark.png': [500, 800, 1080],
+  'toledo-clinic-white.png': [500, 800, 1080],
+  'urogpoWhite.png': [500],
+  'wilson-dark.png': [500],
+  'wilson-white.png': [500],
+  'woodcounty-dark.png': [500, 800, 1080],
+  'woodcounty-white.png': [500, 800, 1080],
+};
+/* Use an existing responsive variant when one exists; otherwise the original file. */
+const variant = (src: string, w: number) =>
+  VARIANTS[src.replace(/^\/images\//, '')]?.includes(w) ? src.replace(/(\.[a-z0-9]+)$/i, `-p-${w}$1`) : src;
+const srcset = (src: string, widths: number[], full: number) =>
+  [...widths.map(w => [variant(src, w), w] as const).filter(([v]) => v !== src).map(([v, w]) => `${v} ${w}w`), `${src} ${full}w`].join(', ');
+
+/* Contact facts: identical to the current shared header/footer and the UroPharm page. */
+const mainPhone = '(419) 725-6850';
+const mainTel = phoneLink(mainPhone);
+const pharmacyPhone = '419-517-1984';
+const pharmacyTel = 'tel:+14195171984';
+const pharmacyFax = '567-389-5921';
+const googleReviews = 'https://www.google.com/maps/place/Romius+Urology+Toledo+Clinic+Baig,+Zafar,+Santacroce,+Khan,+Mostafa,+Buck,+Murtagh+Jr/@41.678151,-83.716325,15z/data=!4m18!1m9!3m8!1s0x883c7c7395f89961:0xe283ea20658d86c2!2sRomius+Urology+Toledo+Clinic+Baig,+Zafar,+Santacroce,+Khan,+Mostafa,+Buck,+Murtagh+Jr!8m2!3d41.678151!4d-83.716325!9m1!1b1!16s%2Fg%2F1hc2m_5yx!3m7!1s0x883c7c7395f89961:0xe283ea20658d86c2!8m2!3d41.678151!4d-83.716325!9m1!1b1!16s%2Fg%2F1hc2m_5yx?entry=ttu';
+
+const nav = [
+  { href: '/about', label: 'About' },
+  { href: '/providers', label: 'Providers' },
+  { href: '/patient-resources', label: 'Patient Resources' },
+  { href: '/contact', label: 'Schedule Appointment' },
+  { href: '/uropharm', label: 'Uro Pharmacy' }
+];
+
+/* Physicians (full roster from the providers collection, in collection order). */
+const physicians = all.providers.filter(r => r.data.type === 'Physician').map(({ data: d }) => {
+  const img = d.homeImage || asset(d.image || d.thumbnail);
+  const local = img.startsWith('/images/');
+  return {
+    name: d.name.replace(/\s+MD$/, ''),
+    credential: /\bMD$/.test(d.name) ? 'MD, Urology' : d.type,
+    alt: d.name,
+    href: `/providers/${d.slug}`,
+    src: local ? variant(img, 500) : img,
+    srcset: local ? srcset(img, [500, 800], 1800) : undefined
+  };
+});
+
+/* Quick links: rotating frames drawn from the existing location and physician imagery. */
+const FRAMES = 5;
+const quickLinks = [
+  { num: '01', title: 'Clinics', sub: 'Where we consult our patients', cta: 'Find a clinic', href: '/clinic-locations',
+    frames: all.clinics.filter(r => r.data.image).slice(0, FRAMES).map(r => asset(r.data.image)) },
+  { num: '02', title: 'Surgery Centers', sub: 'Where we perform our procedures', cta: 'View centers', href: '/surgery-locations',
+    frames: all.surgeryLocations.filter(r => r.data.image).slice(0, FRAMES).map(r => asset(r.data.image)) },
+  { num: '03', title: 'Providers', sub: 'Information about our team of experts', cta: 'Meet the team', href: '/providers',
+    frames: physicians.slice(0, FRAMES).map(p => p.src) }
+];
+
+/* Centers of Excellence — the seven areas listed on the current homepage's Center of Excellence graphic. */
+const centers = [
+  { name: 'Robotic Surgery', href: '/about' },
+  { name: 'Advanced Prostate Cancer', href: '/condition/cancer-men' },
+  { name: 'Kidney Stone Treatment', href: '/condition/kidney-stones' },
+  { name: 'BPH Treatment', href: '/condition/urinary-problems' },
+  { name: 'Overactive Bladder (OAB)', href: '/condition/urinary-problems-women' },
+  { name: 'Incontinence', href: '/condition/urinary-problems-women' },
+  { name: 'ED & Penile Implant', href: '/condition/sexual-health' }
+].map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
+
+/* Conditions grouped by existing collection category. */
+const groups = (['Men', 'Women'] as const).map(category => ({
+  id: category.toLowerCase(),
+  label: category,
+  items: all.conditions.filter(r => r.data.category === category).map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }))
+})).filter(g => g.items.length);
+const otherConditions = all.conditions.filter(r => r.data.category !== 'Men' && r.data.category !== 'Women')
+  .map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }));
+
+const marqueeLogos = ['henry.png','paulding-white.png','maryRutanHealthWhite.png','woodcounty-white.png','magruder-white.png','promedica-white.png','limaMemorialWhite.png','grand-lake-white.png','wilson-white.png','toledo-clinic-white.png','stRitasWhite.png']
+  .map(f => variant(`/images/${f}`, 500));
+
+const partners = [
+  ['toledo-clinic-dark.png', 'Toledo Clinic', 1350, 638],
+  ['promedica-dark.png', 'ProMedica', 951, 130],
+  ['mercy-dark.png', 'Mercy Health', 1148, 197],
+  ['woodcounty-dark.png', 'Wood County Hospital', 1163, 385],
+  ['henry-dark.png', 'Henry County Hospital', 714, 213],
+  ['paulding-dark.png', 'Paulding County Hospital', 600, 120],
+  ['stRitasDark.png', "St. Rita's Medical Center", 628, 137],
+  ['grand-lake-dark.png', 'Grand Lake Health', 1718, 360],
+  ['wilson-dark.png', 'Wilson Health', 758, 254],
+  ['maryRutanHealth-dark.png', 'Mary Rutan Health', 1344, 464],
+  ['magruder-dark.png', 'Magruder Hospital', 1674, 453],
+  ['wayneDark.png', 'Wayne HealthCare', 261, 90]
+].map(([f, name, w, h]) => ({ src: variant(`/images/${f}`, 500), name: name as string, w: w as number, h: h as number }));
+
+/* Accreditation logos as on the current homepage. Alt text repeats only the wording legible in each
+   logo; logos whose wording is not legible at source resolution keep empty alt text, as before. */
+const accreditations = [
+  ['urologicalWhite.png', 367, 110, 'Ohio Urological Society'], ['utmcWhite.png', 440, 115, 'The University of Toledo Medical Center'],
+  ['uroboardWhite.png', 260, 78, 'The American Board of Urology'], ['ohioBoardOfPharmWhite.png', 1450, 600, 'Ohio Board of Pharmacy'],
+  ['centralWhite.png', 225, 224, ''], ['cmsWhite.png', 1200, 420, 'CMS — Centers for Medicare & Medicaid Services'],
+  ['auaWhite.png', 534, 192, 'American Urological Association'], ['asfWhite.png', 239, 151, ''],
+  ['urogpoWhite.png', 780, 240, 'UroGPO'], ['lugpaWhite.png', 500, 185, 'LUGPA']
+].map(([f, w, h, alt]) => ({ src: variant(`/images/${f}`, 500), w: w as number, h: h as number, alt: alt as string }));
+
+/* Approved BPH procedure list (verbatim from /condition/urinary-problems). */
+const bphProcedures = [
+  { title: 'UroLift®' },
+  { title: 'GreenLight™ Photovaporization of the Prostate', note: 'RoMIUS Urology is a regional Center of Excellence, performing high volumes with outstanding safety and outcomes.' },
+  { title: 'Transurethral Resection of the Prostate (TURP)' },
+  { title: 'Prostate Artery Embolization (PAE)' },
+  { title: 'Robotic Simple Prostatectomy', note: 'For very large glands or severe obstruction.' }
+];
+
+const year = new Date().getFullYear();
 ---
-<SiteLayout title={page.title} description={page.description}>
-  <Fragment set:html={page.html} />
-</SiteLayout>
+<HomeLayout title={meta.title} description={meta.description}>
+  <a class="rh-skip" href="#main-content">Skip to content</a>
+
+  <header class="rh-header">
+    <a class="rh-header__logo" href="/" aria-label="RoMIUS Institute home">
+      <img src="/images/home/romius-institute-logo.webp" alt="RoMIUS Institute" width="414" height="138" />
+    </a>
+    <button class="rh-menu-toggle" type="button" aria-expanded="false" aria-controls="rh-nav">
+      <span class="rh-sr">Menu</span>
+      <span class="rh-menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="rh-nav" id="rh-nav" aria-label="Primary">
+      <ul class="rh-nav__list">
+        {nav.map(n => <li><a class="rh-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <a class="rh-btn rh-btn--navy rh-nav__phone" href={mainTel}><span class="rh-sr">Call </span>{mainPhone}</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="rh-hero" aria-labelledby="rh-hero-title">
+      <div class="rh-hero__media">
+        <img class="rh-hero__img" src="/images/destination_toledo_cover-p-2000.jpeg"
+          srcset={srcset('/images/destination_toledo_cover.jpeg', [800, 1080, 1600, 2000, 2600], 3200)}
+          sizes="100vw" width="3200" height="1600" alt="Toledo, Ohio" loading="eager" fetchpriority="high" />
+        <div class="rh-hero__vignette"></div>
+        <div class="rh-hero__wash"></div>
+        <div class="rh-hero__glow"></div>
+        <div class="rh-hero__rule"></div>
+      </div>
+      <div class="rh-hero__inner rh-wrap">
+        <div class="rh-hero__copy">
+          <img class="rh-hero__logo" src="/images/romiusLogo3.png" width="512" height="153" alt="The Toledo Clinic | RoMIUS Urology" />
+          <p class="rh-hero__eyebrow">Robotic and Minimally Invasive Urologic Surgery</p>
+          <h1 class="rh-hero__title" id="rh-hero-title">Expert Urology,<br /> Close to Home.</h1>
+          <p class="rh-hero__lede">Comprehensive urologic care for communities throughout Northwest and West Central Ohio — from men’s and women’s health to advanced cancer care, stone disease management and robotic surgery.</p>
+        </div>
+        <div class="rh-hero__actions">
+          <a class="rh-btn rh-btn--white rh-btn--lg" href="/contact">Schedule an appointment</a>
+          <a class="rh-btn rh-btn--ghost rh-btn--lg" href="/clinic-locations">Find a location</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner logo marquee (decorative; partners are named in the Partnerships section) -->
+    <div class="rh-marquee" aria-hidden="true">
+      <div class="rh-marquee__track">
+        {[0, 1].map(() => marqueeLogos.map(src => <img src={src} alt="" height="34" loading="lazy" decoding="async" />))}
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <section class="rh-wrap rh-quick" aria-label="Find care">
+      <div class="rh-quick__grid">
+        {quickLinks.map(q => (
+          <a class="rh-ql" href={q.href} data-rotate>
+            <div class="rh-ql__photo">
+              {q.frames.map((src, i) => <img class:list={['rh-ql__frame', { 'is-on': i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />)}
+            </div>
+            <div class="rh-ql__veil"></div>
+            <span class="rh-ql__num" aria-hidden="true">{q.num}</span>
+            <span class="rh-ql__title">{q.title}</span>
+            <span class="rh-ql__sub">{q.sub}</span>
+            <span class="rh-ql__cta" aria-hidden="true">{q.cta}<span class="rh-line"></span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Who we are -->
+    <section class="rh-band rh-band--beige" aria-labelledby="rh-who-title">
+      <div class="rh-wrap rh-split rh-split--wide">
+        <img class="rh-who__img" src="/images/_90A5970-p-1080.jpg" srcset={srcset('/images/_90A5970.jpg', [500, 800, 1080, 1600, 2000], 3600)}
+          sizes="(max-width: 767px) 100vw, 50vw" width="3600" height="2400" alt="A group of RoMIUS Urology doctors" loading="lazy" decoding="async" />
+        <div>
+          <p class="rh-kicker">Who we are</p>
+          <h2 class="rh-h2 rh-h2--who" id="rh-who-title">RoMIUS Institute is a leading provider of comprehensive urologic care in Northwest and West Central Ohio.</h2>
+          <p class="rh-body rh-body--lg">Founded in 2005, RoMIUS Urology offers comprehensive services ranging from men’s and women’s health to advanced cancer care, stone disease management, minimally invasive surgery, and state-of-the-art robotic procedures.</p>
+          <a class="rh-btn rh-btn--navy rh-btn--md" href="/about">About the institute</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Centers of Excellence -->
+    <section class="rh-band rh-band--deep rh-coe" aria-labelledby="rh-coe-title">
+      <div class="rh-wrap">
+        <div class="rh-head">
+          <div>
+            <p class="rh-kicker rh-kicker--light">What we do best</p>
+            <h2 class="rh-h2 rh-h2--light" id="rh-coe-title">Centers of Excellence</h2>
+          </div>
+          <div class="rh-head__side">
+            <p class="rh-body rh-body--light">Areas of care where RoMIUS Urology is recognized as a Center of Excellence.</p>
+            <div class="rh-carousel-controls" data-controls="rh-coe-track">
+              <button type="button" class="rh-arrow rh-arrow--light" data-dir="-1" aria-controls="rh-coe-track"><span class="rh-sr">Previous centers</span><span aria-hidden="true">←</span></button>
+              <button type="button" class="rh-arrow rh-arrow--light" data-dir="1" aria-controls="rh-coe-track"><span class="rh-sr">Next centers</span><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+        <ul class="rh-coe__track rh-track" id="rh-coe-track" aria-label="Centers of Excellence">
+          {centers.map(c => (
+            <li class="rh-coe__item">
+              <a class="rh-coe__card" href={c.href}>
+                <span class="rh-coe__num" aria-hidden="true">{c.num}</span>
+                <span class="rh-coe__name">{c.name}</span>
+                <span class="rh-coe__more" aria-hidden="true">Learn more<span class="rh-line"></span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Conditions -->
+    <section class="rh-band rh-band--white" id="conditions" aria-labelledby="rh-cond-title">
+      <div class="rh-wrap">
+        <p class="rh-kicker">Our expertise</p>
+        <h2 class="rh-h2 rh-cond__title" id="rh-cond-title">Conditions we treat</h2>
+        <div class="rh-cond__tabs">
+          {groups.map(g => (
+            <button type="button" class="rh-cond__toggle" id={`rh-cond-btn-${g.id}`} aria-expanded="true" aria-controls={`rh-cond-${g.id}`} data-cond-toggle>
+              <span>{g.label}<span class="rh-sr"> — {g.items.length} conditions</span></span>
+              <span class="rh-cond__sign" aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
+        {groups.map(g => (
+          <div class="rh-cond__panel" id={`rh-cond-${g.id}`} role="region" aria-labelledby={`rh-cond-btn-${g.id}`} data-cond-panel>
+            <ul class="rh-cond__list">
+              {g.items.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
+            </ul>
+          </div>
+        ))}
+        {otherConditions.length > 0 && (
+          <div class="rh-cond__other">
+            <h3 class="rh-cond__other-title">Also treated</h3>
+            <ul class="rh-cond__list rh-cond__list--other">
+              {otherConditions.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Review -->
+    <section class="rh-band rh-band--navy" aria-labelledby="rh-review-title">
+      <div class="rh-wrap rh-split rh-split--wide">
+        <div>
+          <img class="rh-review__icon" src="/images/icon-quote-primary.svg" alt="" width="39" height="30" loading="lazy" />
+          <h2 class="rh-sr" id="rh-review-title">What our patients say</h2>
+          <figure class="rh-review">
+            <blockquote>
+              <p class="rh-review__headline">My husband has Toledo's Best Doctors!</p>
+              <p class="rh-body rh-body--light rh-body--lg">They are not only highly skilled, but kind, caring, concerned, and take the time to make sure you understand every aspect of your care. We cannot thank them enough.</p>
+            </blockquote>
+            <figcaption class="rh-label rh-label--gold">Google review</figcaption>
+          </figure>
+          <a class="rh-btn rh-btn--ghost rh-btn--md" href={googleReviews} target="_blank" rel="noopener noreferrer">Read reviews on Google<span class="rh-sr"> (opens in a new tab)</span></a>
+        </div>
+        <img class="rh-review__img" src="/images/womanWithDog-p-500.png" srcset="/images/womanWithDog-p-500.png 500w, /images/womanWithDog.png 614w"
+          sizes="(max-width: 767px) 100vw, 50vw" width="614" height="725" alt="Woman smiling with her dog" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="rh-band rh-band--paper" aria-labelledby="rh-team-title">
+      <div class="rh-wrap">
+        <div class="rh-head">
+          <div>
+            <p class="rh-kicker">Our team</p>
+            <h2 class="rh-h2 rh-team__title" id="rh-team-title">Excellence through teamwork</h2>
+          </div>
+          <div class="rh-head__side">
+            <p class="rh-body">Our specialists are guided by a commitment to clinical excellence, evidence-based practice, and compassionate care.</p>
+            <div class="rh-carousel-controls" data-controls="rh-team-track">
+              <button type="button" class="rh-arrow" data-dir="-1" aria-controls="rh-team-track"><span class="rh-sr">Previous physicians</span><span aria-hidden="true">←</span></button>
+              <button type="button" class="rh-arrow" data-dir="1" aria-controls="rh-team-track"><span class="rh-sr">Next physicians</span><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+        <ul class="rh-team__track rh-track" id="rh-team-track" aria-label="Physicians">
+          {physicians.map(p => (
+            <li class="rh-team__item">
+              <a class="rh-team__card" href={p.href}>
+                <img src={p.src} srcset={p.srcset} sizes="(max-width: 767px) 60vw, 240px" width="1800" height="2400" alt={p.alt} loading="lazy" decoding="async" />
+                <span class="rh-team__name">{p.name}</span>
+                <span class="rh-team__role">{p.credential}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="rh-team-cta" href="/providers">
+          <span class="rh-team-cta__left">
+            <img src="/images/romiusSmall.png" alt="" width="186" height="117" loading="lazy" />
+            <span>
+              <span class="rh-team-cta__title">See our entire team</span>
+              <span class="rh-team-cta__text">Our physicians collaborate with many advanced practice providers and healthcare staff to give our patients the best experience possible.</span>
+            </span>
+          </span>
+          <span class="rh-btn rh-btn--navy rh-btn--md" aria-hidden="true">Our team</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Partnerships -->
+    <section class="rh-band rh-band--paper rh-band--rule" aria-labelledby="rh-partners-title">
+      <div class="rh-wrap">
+        <p class="rh-kicker">Partnerships</p>
+        <h2 class="rh-h2 rh-h2--md rh-partners__title" id="rh-partners-title">Trusted by many healthcare systems and independent hospitals</h2>
+        <p class="rh-body rh-partners__intro">RoMIUS has partnered with the region's healthcare leaders, providing exceptional patient outcomes and personalized care.</p>
+        <ul class="rh-partners">
+          {partners.map(p => (
+            <li class="rh-partner">
+              <img src={p.src} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" />
+              <span class="rh-partner__name" aria-hidden="true">{p.name}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="rh-partners__cta">
+          <span class="rh-partners__rule" aria-hidden="true"></span>
+          <p class="rh-partners__q">Considering a partnership?</p>
+          <a class="rh-btn rh-btn--navy rh-btn--md" href="/contact">Start the conversation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enlarged prostate (adapted from the design's interventional radiology feature) -->
+    <section class="rh-band rh-band--paper rh-band--rule" aria-labelledby="rh-bph-title">
+      <div class="rh-wrap rh-split">
+        <div class="rh-feature">
+          <p class="rh-feature__kicker"><span class="rh-line rh-line--lg" aria-hidden="true"></span>Enlarged prostate (BPH)</p>
+          <h2 class="rh-h3" id="rh-bph-title">A full spectrum of BPH therapies, from medical therapy to advanced minimally invasive and surgical interventions.</h2>
+          <p class="rh-body">Each treatment plan is personalized to improve urinary flow, reduce nighttime urination, and enhance bladder emptying — with an emphasis on long-term success and comfort.</p>
+          <a class="rh-textlink" href="/condition/urinary-problems">Urinary problems in men<span class="rh-line rh-line--lg" aria-hidden="true"></span></a>
+        </div>
+        <div class="rh-procedures">
+          <p class="rh-label rh-label--gold">State-of-the-art procedures</p>
+          <ul>
+            {bphProcedures.map(p => <li><span class="rh-procedures__title">{p.title}</span>{p.note && <span class="rh-procedures__note">{p.note}</span>}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pharmacy -->
+    <section class="rh-band rh-band--beige rh-band--rule" aria-labelledby="rh-pharm-title">
+      <div class="rh-wrap rh-split">
+        <div class="rh-feature">
+          <p class="rh-feature__kicker"><span class="rh-line rh-line--lg" aria-hidden="true"></span>Specialty pharmacy</p>
+          <img class="rh-pharm__logo" src="/images/home/uropharm-logo.webp" width="580" height="145" alt="UroPharm" loading="lazy" decoding="async" />
+          <h2 class="rh-h3" id="rh-pharm-title">Specializing in Advanced Prostate Cancer</h2>
+          <p class="rh-body">We're putting the finishing touches on UroPharm — a specialty pharmacy built around urologic care. Check back soon.</p>
+          <a class="rh-textlink" href="/uropharm">Visit UroPharm<span class="rh-line rh-line--lg" aria-hidden="true"></span></a>
+        </div>
+        <ul class="rh-points">
+          <li>
+            <span class="rh-points__num" aria-hidden="true">01</span>
+            <div><p class="rh-points__title">Call the pharmacy</p><p class="rh-body"><a class="rh-inline" href={pharmacyTel}>{pharmacyPhone}</a></p></div>
+          </li>
+          <li>
+            <span class="rh-points__num" aria-hidden="true">02</span>
+            <div><p class="rh-points__title">Fax</p><p class="rh-body">{pharmacyFax}</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Accreditations -->
+    <section class="rh-band rh-band--white rh-band--rule rh-accred" aria-labelledby="rh-accred-title">
+      <div class="rh-wrap">
+        <h2 class="rh-accred__title" id="rh-accred-title">Accreditations &amp; affiliations</h2>
+        <ul class="rh-accred__list">
+          {accreditations.map(a => <li><img src={a.src} alt={a.alt} width={a.w} height={a.h} loading="lazy" decoding="async" /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="rh-band rh-band--deep" aria-labelledby="rh-contact-title">
+      <div class="rh-wrap rh-split rh-contact">
+        <div>
+          <p class="rh-hero__eyebrow">Contact</p>
+          <h2 class="rh-contact__title" id="rh-contact-title">Arrange your consultation today.</h2>
+          <div class="rh-actions">
+            <a class="rh-btn rh-btn--white rh-btn--lg" href={mainTel}><span class="rh-sr">Call </span>{mainPhone}</a>
+            <a class="rh-btn rh-btn--ghost rh-btn--lg" href="/contact">Find an office</a>
+          </div>
+        </div>
+        <img class="rh-contact__img" src="/images/contact-slide-p-800.webp" srcset="/images/contact-slide-p-500.webp 500w, /images/contact-slide-p-800.webp 800w, /images/contact-slide.webp 900w"
+          sizes="(max-width: 767px) 100vw, 50vw" width="900" height="800" alt="" loading="lazy" decoding="async" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="rh-footer">
+    <div class="rh-wrap rh-footer__inner">
+      <a href="/" class="rh-footer__logo"><img src="/images/romiusLogo3.png" alt="RoMIUS Urology home" width="512" height="153" loading="lazy" /></a>
+      <nav aria-label="Footer">
+        <ul class="rh-footer__nav">
+          <li><a href="/about">About</a></li>
+          <li><a href="/providers">Providers</a></li>
+          <li><a href="/clinic-locations">Clinic locations</a></li>
+          <li><a href="/surgery-locations">Surgery locations</a></li>
+          <li><a href="/patient-resources">Patient resources</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/uropharm">UroPharm</a></li>
+        </ul>
+      </nav>
+      <p class="rh-footer__copy">© {year} RoMIUS Institute · Toledo, Ohio</p>
+    </div>
+  </footer>
+
+  <script>
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* Mobile navigation disclosure */
+    const toggle = document.querySelector<HTMLButtonElement>('.rh-menu-toggle');
+    const nav = document.getElementById('rh-nav');
+    const setMenu = (open: boolean) => {
+      toggle?.setAttribute('aria-expanded', String(open));
+      nav?.classList.toggle('is-open', open);
+    };
+    toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+    });
+    nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+    /* Conditions: Men / Women disclosures; one open at a time, both closed initially (as in the design). */
+    const condButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-cond-toggle]')];
+    const showCond = (target: HTMLButtonElement | null) => {
+      condButtons.forEach(b => {
+        const open = b === target;
+        b.setAttribute('aria-expanded', String(open));
+        const panel = document.getElementById(b.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !open;
+      });
+    };
+    showCond(null);
+    condButtons.forEach(b => b.addEventListener('click', () => showCond(b.getAttribute('aria-expanded') === 'true' ? null : b)));
+
+    /* Carousels: previous/next buttons scroll the native, swipeable list. */
+    document.querySelectorAll<HTMLElement>('[data-controls]').forEach(ctrl => {
+      const track = document.getElementById(ctrl.dataset.controls || '');
+      if (!track) return;
+      const buttons = [...ctrl.querySelectorAll<HTMLButtonElement>('button[data-dir]')];
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 2;
+        ctrl.hidden = max <= 0;
+        buttons.forEach(b => { b.disabled = Number(b.dataset.dir) < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
+      };
+      buttons.forEach(b => b.addEventListener('click', () => {
+        track.scrollBy({ left: Number(b.dataset.dir) * Math.max(track.clientWidth * 0.8, 200), behavior: reduce.matches ? 'auto' : 'smooth' });
+      }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+
+    /* Quick-link photo rotation (skipped when reduced motion is requested). */
+    if (!reduce.matches) {
+      document.querySelectorAll<HTMLElement>('[data-rotate]').forEach((card, n) => {
+        const frames = [...card.querySelectorAll<HTMLImageElement>('.rh-ql__frame')];
+        if (frames.length < 2) return;
+        let i = 0;
+        window.setInterval(() => {
+          if (document.hidden) return;
+          frames[i].classList.remove('is-on');
+          i = (i + 1) % frames.length;
+          frames[i].classList.add('is-on');
+        }, [3200, 4100, 2600][n % 3]);
+      });
+    }
+  </script>
+</HomeLayout>

@@ -1,0 +1,42 @@
+---
+/*
+ * Homepage-only document shell. It intentionally does not load the legacy
+ * Webflow stylesheets or the shared header/footer/contact templates; the
+ * homepage renders its own header and footer. SEO metadata mirrors
+ * SiteLayout so canonical/noindex behavior is identical across pages.
+ */
+import '../styles/home.css';
+interface Props { title: string; description?: string; }
+const {title,description=''} = Astro.props;
+const path=Astro.url.pathname.replace(/\/$/,'') || '/';
+const canonical=new URL(path,Astro.site).href;
+const allowIndexing=import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
+const previewImage=new URL('/images/search-result-preview.webp',Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>document.documentElement.classList.add('rh-js');</script>
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:image" content={previewImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:image" content={previewImage} />
+  {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="icon" href="/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/images/webclip-180.png" />
+  <link rel="preload" href="/fonts/home/poppins-latin-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/home/poppins-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="rh">
+  <slot />
+</body>
+</html>
