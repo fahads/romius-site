@@ -115,6 +115,13 @@ body.rh {
   .rh-js .rh-nav__phone { margin-top: 18px; min-height: 48px; }
   html:not(.rh-js) .rh-header { flex-wrap: wrap; }
 }
+/* Six-item desktop nav: keep labels on one line and tighten gaps at narrower desktop widths. */
+@media (min-width: 1200px) {
+  .rh a.rh-nav__link { white-space: nowrap; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .rh-nav, .rh-nav__list { gap: 14px; }
+}
 
 /* Hero */
 .rh-hero { position: relative; min-height: min(92vh, 860px); display: flex; flex-direction: column; justify-content: flex-end; background: var(--rh-deep); overflow: hidden; }
