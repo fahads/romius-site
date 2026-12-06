@@ -136,7 +136,6 @@ body.rh {
 .rh-hero__logo { display: block; height: clamp(40px, 4.4vw, 58px); width: auto; filter: brightness(0) invert(1); margin-bottom: 26px; }
 .rh-hero__eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rh-gold-light); margin-bottom: 20px; }
 .rh-hero__title { font-weight: 300; font-size: clamp(34px, 6.4vw, 88px); line-height: 1.02; letter-spacing: -0.02em; color: #fff; margin-bottom: 22px; text-wrap: balance; }
-.rh-hero__lede { max-width: 520px; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); font-weight: 300; }
 .rh-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 @keyframes rh-slowpan { from { transform: scale(1.06) translate3d(-1.5%, 0, 0); } to { transform: scale(1.14) translate3d(1.5%, -1%, 0); } }
 
@@ -321,7 +320,6 @@ body.rh {
 @media (max-width: 767px) {
   .rh-cond__list { columns: 1; }
   .rh-head__side { max-width: none; width: 100%; }
-  .rh-hero__lede { font-size: 16px; }
   .rh-hero__actions { width: 100%; }
   .rh-hero__actions .rh-btn { flex: 1 1 220px; }
   .rh-footer__inner { flex-direction: column; align-items: flex-start; }
