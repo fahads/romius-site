@@ -1,6 +1,6 @@
 /*
  * Homepage design (client 2026 redesign). Imported only by HomeLayout, which is
- * used only by src/pages/index.astro and src/pages/about.astro. Every selector is namespaced under the
+ * used only by src/pages/index.astro, src/pages/about.astro and src/pages/providers.astro. Every selector is namespaced under the
  * `rh` body class or an `rh-` prefixed class so nothing can leak to other pages.
  * Fonts: Poppins (SIL Open Font License), latin subset, weights 300–600, from the
  * client's design package.

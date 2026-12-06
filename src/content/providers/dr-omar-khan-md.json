@@ -20,5 +20,19 @@
     "Certifications": "American Board of Urology 2019",
     "Clinical Interests": "Advanced Prostate Cancer, Minimally Invasive Surgery, Robotic Surgery, BPH/Voiding dysfunction, Kidney Stones, Rural Healthcare delivery, Healthcare Access"
   },
-  "homeImage": "/images/omar-backdrop.webp"
+  "homeImage": "/images/omar-backdrop.webp",
+  "displayName": "Dr. Omar Khan",
+  "cardPhoto": "provider-card-omar-khan.webp",
+  "sites": [
+    "mercy-health-defiance-urology",
+    "paulding-county-hospital-urology",
+    "mercy-health-st-ritas-urology",
+    "grand-lake-urology",
+    "mary-rutan-urology",
+    "mary-rutan-urology-hospital",
+    "mary-rutan-urology-kenton",
+    "mary-rutan-urology-russells-point",
+    "wilson-health-urology",
+    "wayne-healthcare-urology"
+  ]
 }

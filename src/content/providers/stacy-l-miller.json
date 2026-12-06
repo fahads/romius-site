@@ -19,5 +19,15 @@
     "Residency": "",
     "Certifications": "",
     "Clinical Interests": ""
-  }
+  },
+  "displayName": "Stacy L. Miller",
+  "cardPhoto": "provider-card-stacy-l-miller.webp",
+  "sites": [
+    "mercy-health-henry-county-urology",
+    "mercy-health-defiance-urology",
+    "paulding-county-hospital-urology",
+    "mercy-health-putnam-urology",
+    "mercy-health-delphos-urology",
+    "mercy-health-st-ritas-urology"
+  ]
 }

@@ -14,5 +14,9 @@
   "northwest": false,
   "order": 16,
   "city": "Bellefontaine",
-  "image": "2d71a7a566be-689f51082a57d00b20b22804_maryrutan.webp"
+  "image": "2d71a7a566be-689f51082a57d00b20b22804_maryrutan.webp",
+  "chipName": "Mary Rutan ACC",
+  "mapX": 57,
+  "mapY": 86.3,
+  "labelSide": "right"
 }

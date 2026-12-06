@@ -20,5 +20,11 @@
     "Certifications": "American Board of Urology 2010",
     "Clinical Interests": "Clinical Interests: Laparoscopy, Robotic-assisted surgery, Prostate diseases, Kidney stones, Urologic Cancers, Minimally Invasive Prostate and Kidney Surgery, Female Urology, Incontinence, Erectile Dysfunction."
   },
-  "homeImage": "/images/saleem-backdrop.webp"
+  "homeImage": "/images/saleem-backdrop.webp",
+  "displayName": "Dr. Saleem Zafar",
+  "cardPhoto": "provider-card-saleem-zafar.webp",
+  "sites": [
+    "romius-urology-main-office",
+    "mercy-health-st-charles-urology"
+  ]
 }

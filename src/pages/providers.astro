@@ -1,0 +1,313 @@
+---
+/*
+ * Providers directory in the new design language (client design 2026-12-06).
+ * Everything below is generated at build time from the providers and clinics
+ * collections: the roster (displayName/cardPhoto), role grouping (type), the
+ * location chips and map pins (clinic chipName/mapX/mapY/labelSide) and the
+ * provider-clinic relationships (provider `sites` = clinic slugs).
+ */
+import HomeLayout from '../layouts/HomeLayout.astro';
+import HomeHeader from '../components/HomeHeader.astro';
+import HomeFooter from '../components/HomeFooter.astro';
+import metadata from '../templates/metadata.json';
+import { content, asset, phoneLink } from '../lib/site';
+import '../styles/providers.css';
+
+const meta = metadata.providers;
+const data = await content();
+const clinics = data.clinics;
+const clinicSlugs = new Set(clinics.map(c => c.data.slug));
+
+type Provider = (typeof data.providers)[number]['data'];
+const isMd = (d: Provider) => d.type === 'Physician';
+const isPa = (d: Provider) => /^PA\b/i.test(d.type);
+const physicians = data.providers.filter(p => isMd(p.data)).map(p => p.data);
+const apps = [
+  ...data.providers.filter(p => !isMd(p.data) && !isPa(p.data)),
+  ...data.providers.filter(p => isPa(p.data))
+].map(p => p.data);
+const roster = [...physicians, ...apps];
+
+for (const d of roster) for (const s of d.sites ?? []) {
+  if (!clinicSlugs.has(s)) throw new Error(`Provider ${d.slug} references unknown clinic: ${s}`);
+}
+
+const displayName = (d: Provider) => d.displayName || d.name;
+const credential = (d: Provider) => isMd(d) ? 'MD · Urology' : d.type;
+const photo = (d: Provider) => asset(d.cardPhoto || d.image || d.thumbnail);
+const chipName = (c: (typeof clinics)[number]['data']) => c.chipName || c.city || c.name;
+
+const sites = clinics.map(({ data: c }) => ({
+  ...c,
+  label: chipName(c),
+  region: c.northwest ? 'Northwest Ohio' : 'West Central Ohio',
+  showCity: !!c.city && !c.address.toLowerCase().includes(c.city.toLowerCase()),
+  providers: roster.filter(d => d.sites?.includes(c.slug))
+}));
+const pins = sites.filter(s => typeof s.mapX === 'number' && typeof s.mapY === 'number');
+const total = roster.length;
+---
+<HomeLayout title={meta.title} description={meta.description}>
+  <HomeHeader current="/providers" />
+
+  <main id="main-content" tabindex="-1" class="rh-pv">
+    <section class="pv-hero" aria-labelledby="pv-title">
+      <div class="pv-hero__glow"></div>
+      <div class="rh-wrap pv-hero__inner">
+        <p class="pv-kicker pv-kicker--light">Our team</p>
+        <h1 class="pv-hero__title" id="pv-title">Meet Our Skilled Team</h1>
+        <p class="pv-hero__lede">Experience the difference of patient-centered care with our team of highly qualified medical professionals.</p>
+      </div>
+    </section>
+
+    <section class="pv-selector" aria-labelledby="pv-select-title">
+      <div class="rh-wrap pv-selector__inner">
+        <div class="pv-sel-head">
+          <h2 class="pv-kicker pv-kicker--light" id="pv-select-title">Select a provider</h2>
+          <p class="pv-count" id="pv-count" aria-live="polite">Showing all {total} providers</p>
+        </div>
+
+        <div class="pv-modes" role="tablist" aria-label="How to find a provider">
+          <button class="pv-mode" type="button" role="tab" id="pv-tab-name" data-m="name" aria-selected="true" aria-controls="pv-pane-name">
+            <span class="pv-mode__n">By name</span>
+            <span class="pv-mode__d">Browse every physician and advanced practice provider</span>
+          </button>
+          <button class="pv-mode" type="button" role="tab" id="pv-tab-loc" data-m="loc" aria-selected="false" aria-controls="pv-pane-loc" tabindex="-1">
+            <span class="pv-mode__n">By clinic location</span>
+            <span class="pv-mode__d">Browse every physician and advanced practice provider by clinic</span>
+          </button>
+          <button class="pv-mode" type="button" role="tab" id="pv-tab-map" data-m="map" aria-selected="false" aria-controls="pv-pane-map" tabindex="-1">
+            <span class="pv-mode__n">By visual map</span>
+            <span class="pv-mode__d">Find the provider nearest you on the map</span>
+          </button>
+        </div>
+
+        <div class="pv-pane" id="pv-pane-name" role="tabpanel" aria-labelledby="pv-tab-name">
+          <div class="pv-chips" role="group" aria-label="Filter providers by role">
+            <button class="pv-chip" type="button" data-f="all" aria-pressed="true">All</button>
+            <button class="pv-chip" type="button" data-f="md" aria-pressed="false">Physicians</button>
+            <button class="pv-chip" type="button" data-f="app" aria-pressed="false">Advanced Practice Providers</button>
+          </div>
+        </div>
+
+        <div class="pv-pane" id="pv-pane-loc" role="tabpanel" aria-labelledby="pv-tab-loc" hidden>
+          <div class="pv-chips pv-chips--loc" role="group" aria-label="Filter providers by location">
+            <button class="pv-chip" type="button" data-l="all" aria-pressed="true">All locations</button>
+            {sites.map(s => <button class="pv-chip" type="button" data-l={s.slug} aria-pressed="false">{s.label}</button>)}
+          </div>
+        </div>
+
+        <div class="pv-pane pv-pane--map" id="pv-pane-map" role="tabpanel" aria-labelledby="pv-tab-map" hidden>
+          <p class="pv-maphint">Select a location to see its address, phone number and the providers who practice there.</p>
+          <div class="pv-map-grid">
+            <div>
+              <div class="pv-plot" role="group" aria-label="Clinic locations map">
+                <svg viewBox="0 0 400 426" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M51.3 23.7 L292 23.7 C320 40, 345 55, 376 64 C388 67, 395 62, 400 58 L400 426 L51.3 426 Z" fill="rgba(255,255,255,.07)"></path>
+                  <path d="M292 23.7 C320 40, 345 55, 376 64 C388 67, 395 62, 400 58 L400 0 L292 0 Z" fill="rgba(79,126,176,.28)"></path>
+                  <g stroke="rgba(255,255,255,.05)" stroke-width="1">
+                    <line x1="191.3" y1="0" x2="191.3" y2="426"></line>
+                    <line x1="365.2" y1="0" x2="365.2" y2="426"></line>
+                    <line x1="0" y1="189.3" x2="400" y2="189.3"></line>
+                    <line x1="0" y1="307.7" x2="400" y2="307.7"></line>
+                  </g>
+                  <path d="M266 28 C250 45, 240 52, 235 59 C228 72, 222 82, 216 90 C200 96, 182 95, 169 97 C152 104, 138 115, 129 123 C110 133, 75 143, 51.3 149" fill="none" stroke="rgba(150,190,232,.26)" stroke-width="1"></path>
+                  <ellipse cx="107" cy="297" rx="13" ry="4.1" fill="rgba(93,137,184,.30)" stroke="rgba(150,190,232,.32)" stroke-width="0.8"></ellipse>
+                  <g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.1" stroke-linecap="round">
+                    <path d="M43.5 220 L90.4 220 L132.2 225 L173.9 232 L260.9 230 L400 232"></path>
+                    <path d="M260.9 35.5 L205.2 73.4 L163.5 89.9 L123.5 115.9 L52.2 142"></path>
+                    <path d="M88.7 156 L90.4 220 L92.2 294 L81.7 402 L80 426"></path>
+                    <path d="M267.8 33.1 L257.4 66.3 L252.2 100.6 L247 146.7 L252.2 179.9 L257.4 236.7 L259.1 272.9 L247 307.7 L233 340.6 L233 390.5"></path>
+                  </g>
+                  <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="0.9" stroke-linecap="round">
+                    <path d="M132.3 121.9 L144.3 165.7 L183.1 185.1"></path>
+                    <path d="M183.1 185.1 L181.2 208.7 L170.8 249.2"></path>
+                  </g>
+                  <g fill="none" stroke="rgba(255,255,255,.26)" stroke-width="1.7" stroke-linecap="round">
+                    <path d="M267.8 23.7 L255.7 61.5 L253 101.8 L251.1 179.9 L211.1 213 L178.1 248.5 L158.9 291.1 L164.2 357.3 L154.8 426"></path>
+                    <path d="M52.2 18.9 L139.1 47.3 L191.3 56.8 L243.5 52.1 L313 63.9 L382.6 85.2 L400 94.7"></path>
+                  </g>
+                  <line x1="51.3" y1="23.7" x2="51.3" y2="426" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="4 5"></line>
+                  <line x1="51.3" y1="23.7" x2="292" y2="23.7" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="4 5"></line>
+                  <path d="M292 23.7 C320 40, 345 55, 376 64 C388 67, 395 62, 400 58" fill="none" stroke="rgba(150,190,232,.45)" stroke-width="1.3"></path>
+                </svg>
+                <div class="pv-plot__deco" aria-hidden="true">
+                  <span class="pv-maplab pv-maplab--lake">Lake Erie</span>
+                  <span class="pv-maplab pv-maplab--mi">Michigan</span>
+                  <span class="pv-maplab pv-maplab--in">Indiana</span>
+                  <span class="pv-city" style="left:63.0%;top:42.0%"><i></i>Findlay</span>
+                  <span class="pv-city" style="left:86.0%;top:25.0%"><i></i>Fremont</span>
+                  <span class="pv-city" style="left:83.6%;top:38.1%"><i></i>Tiffin</span>
+                  <span class="pv-city" style="left:22.4%;top:47.0%"><i></i>Van Wert</span>
+                  <span class="pv-city" style="left:37.5%;top:64.5%"><i></i>Wapakoneta</span>
+                  <span class="pv-city" style="left:41.7%;top:13.6%"><i></i>Wauseon</span>
+                  <span class="pv-shield pv-shield--i" style="left:40.9%;top:79.0%">75</span>
+                  <span class="pv-shield pv-shield--i" style="left:29.4%;top:9.4%">80/90</span>
+                  <span class="pv-shield pv-shield--u" style="left:71.7%;top:53.9%">30</span>
+                  <span class="pv-shield pv-shield--u" style="left:56.5%;top:13.9%">24</span>
+                  <span class="pv-shield pv-shield--u" style="left:20.4%;top:88.0%">127</span>
+                  <span class="pv-shield pv-shield--u" style="left:63.9%;top:50.0%">68</span>
+                  <span class="pv-shield pv-shield--s" style="left:40.0%;top:41.1%">15</span>
+                  <span class="pv-shield pv-shield--s" style="left:44.8%;top:51.1%">65</span>
+                  <span class="pv-scalebar"><i></i>20 mi</span>
+                </div>
+                {pins.map(s => (
+                  <button class={`pv-pin${s.labelSide === 'left' ? ' pv-pin--l' : ''}`} type="button" data-p={s.slug} aria-pressed="false" aria-controls="pv-panel" style={`left:${s.mapX}%;top:${s.mapY}%`}>
+                    <i aria-hidden="true"></i><b>{s.label}</b>
+                  </button>
+                ))}
+              </div>
+              <p class="pv-plotnote">Schematic of the service area, drawn to scale. Addresses and phone numbers are as published; pin positions are projected from each clinic’s city, so they are close but not survey-accurate.</p>
+            </div>
+            <div class="pv-panel" id="pv-panel">
+              {pins.map((s, i) => (
+                <div class="pv-site" data-site={s.slug} hidden={i !== 0}>
+                  <h3 class="pv-site__name">{s.name}</h3>
+                  <p class="pv-site__sub">{s.region}</p>
+                  <address class="pv-site__addr">
+                    <span>{s.address}</span>
+                    {s.showCity && <span>{s.city}</span>}
+                    {s.phone && <a href={phoneLink(s.phone)}>{s.phone}</a>}
+                  </address>
+                  {s.providers.length
+                    ? <ul class="pv-plist">{s.providers.map(d => <li><a class="pv-prow" href={`/providers/${d.slug}`}><span>{displayName(d)}</span><em>{credential(d)}</em></a></li>)}</ul>
+                    : <p class="pv-plist pv-plist--empty">No providers have been assigned to this location yet.</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pv-sect" data-group="md" aria-labelledby="pv-md-title">
+      <div class="rh-wrap pv-sect__inner">
+        <div class="pv-sect-head">
+          <div>
+            <p class="pv-kicker">Physicians</p>
+            <h2 id="pv-md-title">Expert Physicians. Exceptional Care.</h2>
+          </div>
+          <p>Our team of dedicated urologists combines advanced clinical expertise, innovative technology, and a compassionate, personalized approach for every patient we treat.</p>
+        </div>
+        <ul class="pv-grid pv-grid--md">
+          {physicians.map(d => (
+            <li class="pv-item" data-r="md" data-s={(d.sites ?? []).join(' ')}>
+              <a class="pv-card" href={`/providers/${d.slug}`}>
+                <span class="pv-shot"><img src={photo(d)} alt={displayName(d)} width="620" height="827" loading="lazy" decoding="async" /></span>
+                <span class="pv-rule"></span>
+                <span class="pv-nm">{displayName(d)}</span>
+                <span class="pv-cr">{credential(d)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="pv-sect pv-sect--alt" data-group="app" aria-labelledby="pv-app-title">
+      <div class="rh-wrap pv-sect__inner">
+        <div class="pv-sect-head">
+          <div>
+            <p class="pv-kicker">Advanced practice</p>
+            <h2 id="pv-app-title">Nurse practitioners and physician assistants</h2>
+          </div>
+          <p>Our advanced practice providers manage continuity of care between surgical visits, at every clinic in the network.</p>
+        </div>
+        <ul class="pv-grid">
+          {apps.map(d => (
+            <li class="pv-item" data-r="app" data-s={(d.sites ?? []).join(' ')}>
+              <a class="pv-card" href={`/providers/${d.slug}`}>
+                <span class="pv-shot"><img src={photo(d)} alt={displayName(d)} width="440" height="440" loading="lazy" decoding="async" /></span>
+                <span class="pv-rule"></span>
+                <span class="pv-nm">{displayName(d)}</span>
+                <span class="pv-cr">{credential(d)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <p class="rh-wrap pv-empty" id="pv-empty" hidden>No providers match that filter.</p>
+  </main>
+
+  <HomeFooter />
+</HomeLayout>
+
+<script>
+  /* Provider directory filters: mode tabs, role/location chips, map pins. */
+  const root = document.querySelector<HTMLElement>('.rh-pv');
+  if (root) {
+    const $$ = <T extends Element>(sel: string) => Array.from(root.querySelectorAll<T>(sel));
+    const items = $$<HTMLElement>('.pv-item');
+    const sects = $$<HTMLElement>('.pv-sect');
+    const roleChips = $$<HTMLButtonElement>('[data-f]');
+    const locChips = $$<HTMLButtonElement>('[data-l]');
+    const pins = $$<HTMLButtonElement>('.pv-pin');
+    const panels = $$<HTMLElement>('.pv-site');
+    const modes = $$<HTMLButtonElement>('.pv-mode');
+    const countEl = document.getElementById('pv-count')!;
+    const emptyEl = document.getElementById('pv-empty')!;
+    const names: Record<string, string> = {};
+    locChips.forEach(ch => { names[ch.dataset.l!] = ch.textContent!.trim(); });
+    const state = { role: 'all', site: 'all' };
+    let mapOnly = false;
+
+    const apply = () => {
+      let shown = 0;
+      items.forEach(it => {
+        const on = (state.role === 'all' || it.dataset.r === state.role)
+          && (state.site === 'all' || (it.dataset.s || '').split(' ').includes(state.site));
+        it.hidden = !on;
+        if (on) shown++;
+      });
+      sects.forEach(sec => { sec.hidden = mapOnly || !sec.querySelector('.pv-item:not([hidden])'); });
+      emptyEl.hidden = mapOnly || shown > 0;
+      if (shown === 0) emptyEl.textContent = state.site === 'all'
+        ? 'No providers match that filter.'
+        : `No providers are listed at ${names[state.site]} yet.`;
+      const label = ({ all: 'providers', md: 'physicians', app: 'advanced practice providers' } as Record<string, string>)[state.role];
+      let txt = `Showing ${state.role === 'all' && state.site === 'all' ? 'all ' : ''}${shown} ${label}`;
+      if (state.site !== 'all') txt += ` at ${names[state.site]}`;
+      countEl.textContent = txt;
+      roleChips.forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.f === state.role)));
+      locChips.forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.l === state.site)));
+      pins.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.p === state.site)));
+    };
+    const showSite = (key: string) => panels.forEach(p => { p.hidden = p.dataset.site !== key; });
+    const selectSite = (key: string) => { state.site = key; if (key !== 'all') showSite(key); apply(); };
+
+    roleChips.forEach(ch => ch.addEventListener('click', () => { state.role = ch.dataset.f!; apply(); }));
+    locChips.forEach(ch => ch.addEventListener('click', () => selectSite(ch.dataset.l!)));
+    pins.forEach(p => p.addEventListener('click', () => selectSite(p.dataset.p!)));
+
+    const setMode = (m: string, focus = false) => {
+      modes.forEach(t => {
+        const on = t.dataset.m === m;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+        if (on && focus) t.focus();
+      });
+      mapOnly = m === 'map';
+      /* each mode owns one filter dimension */
+      if (m === 'name') state.site = 'all'; else state.role = 'all';
+      apply();
+    };
+    modes.forEach((t, i) => {
+      t.addEventListener('click', () => setMode(t.dataset.m!));
+      t.addEventListener('keydown', e => {
+        const k = e.key;
+        let n = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % modes.length;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + modes.length) % modes.length;
+        else if (k === 'Home') n = 0;
+        else if (k === 'End') n = modes.length - 1;
+        if (n < 0) return;
+        e.preventDefault();
+        setMode(modes[n].dataset.m!, true);
+      });
+    });
+    apply();
+  }
+</script>

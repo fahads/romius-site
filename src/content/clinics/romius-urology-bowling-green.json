@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 3,
   "city": "Bowling Green",
-  "image": "010119118423-689f3de37508c500c51cae2d_bowling_green.webp"
+  "image": "010119118423-689f3de37508c500c51cae2d_bowling_green.webp",
+  "chipName": "Bowling Green",
+  "mapX": 62.4,
+  "mapY": 26.5,
+  "labelSide": "right"
 }

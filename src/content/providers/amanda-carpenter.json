@@ -1,0 +1,25 @@
+{
+  "name": "Amanda Carpenter",
+  "slug": "amanda-carpenter",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "type": "NP",
+  "location": "",
+  "bio": "",
+  "image": "provider-card-amanda-carpenter.webp",
+  "thumbnail": "provider-card-amanda-carpenter.webp",
+  "order": 25,
+  "education": {},
+  "displayName": "Amanda Carpenter",
+  "cardPhoto": "provider-card-amanda-carpenter.webp",
+  "sites": [
+    "mercy-health-st-ritas-urology",
+    "mary-rutan-urology",
+    "mary-rutan-urology-hospital",
+    "mary-rutan-urology-kenton",
+    "mary-rutan-urology-russells-point"
+  ]
+}

@@ -20,5 +20,11 @@
     "Certifications": "American Board of Urology 2020",
     "Clinical Interests": "Robotic-Assisted Urologic Surgery, Complex Urethral Reconstruction, Kidney Stone Management and Prevention, Female Voiding Dysfunction and Incontinence, Complex Prostate Cancer Care, and Management of Benign Prostate Enlargement, Restoration of male sexual health and male incontinence."
   },
-  "homeImage": "/images/buck-backdrop.webp"
+  "homeImage": "/images/buck-backdrop.webp",
+  "displayName": "Dr. Bradley Buck",
+  "cardPhoto": "provider-card-bradley-buck.webp",
+  "sites": [
+    "romius-urology-main-office",
+    "romius-urology-port-clinton"
+  ]
 }

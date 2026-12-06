@@ -20,5 +20,14 @@
     "Certifications": "American Board of Urology 2020",
     "Clinical Interests": "Robotic-assisted surgery, Prostate diseases, Kidney Stones including complex stone disease, Urologic Cancers, Minimally Invasive Prostate and Kidney Surgery, Female Urology, Incontinence, Erectile Dysfunction."
   },
-  "homeImage": "/images/murtagh-crop.webp"
+  "homeImage": "/images/murtagh-crop.webp",
+  "displayName": "Dr. Daniel Murtagh Jr.",
+  "cardPhoto": "provider-card-daniel-murtagh.webp",
+  "sites": [
+    "romius-urology-main-office",
+    "mercy-health-st-vincent-urology",
+    "mercy-health-henry-county-urology",
+    "mercy-health-defiance-urology",
+    "mercy-health-st-ritas-urology"
+  ]
 }

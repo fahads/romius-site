@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 1,
   "city": "Toledo",
-  "image": "f8f33d786db8-689f538e87246cb82fe69ab9_romius_main.webp"
+  "image": "f8f33d786db8-689f538e87246cb82fe69ab9_romius_main.webp",
+  "chipName": "RoMIUS Toledo",
+  "mapX": 60.9,
+  "mapY": 6,
+  "labelSide": "left"
 }

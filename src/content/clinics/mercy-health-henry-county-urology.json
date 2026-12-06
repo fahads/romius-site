@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 8,
   "city": "Napoleon",
-  "image": "f4f53fa59a73-6886960269e8f4233a78683b_napoleon.webp"
+  "image": "f4f53fa59a73-6886960269e8f4233a78683b_napoleon.webp",
+  "chipName": "Henry County",
+  "mapX": 43,
+  "mapY": 21,
+  "labelSide": "right"
 }

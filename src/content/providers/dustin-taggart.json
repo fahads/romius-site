@@ -1,0 +1,21 @@
+{
+  "name": "Dustin Taggart",
+  "slug": "dustin-taggart",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "type": "NP",
+  "location": "",
+  "bio": "",
+  "image": "provider-card-dustin-taggart.webp",
+  "thumbnail": "provider-card-dustin-taggart.webp",
+  "order": 24,
+  "education": {},
+  "displayName": "Dustin Taggart",
+  "cardPhoto": "provider-card-dustin-taggart.webp",
+  "sites": [
+    "romius-urology-port-clinton"
+  ]
+}
