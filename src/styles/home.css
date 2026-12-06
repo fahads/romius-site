@@ -1,6 +1,6 @@
 /*
  * Homepage design (client 2026 redesign). Imported only by HomeLayout, which is
- * used only by src/pages/index.astro. Every selector is namespaced under the
+ * used only by src/pages/index.astro and src/pages/about.astro. Every selector is namespaced under the
  * `rh` body class or an `rh-` prefixed class so nothing can leak to other pages.
  * Fonts: Poppins (SIL Open Font License), latin subset, weights 300–600, from the
  * client's design package.
@@ -94,6 +94,7 @@ body.rh {
 .rh-nav__list { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 26px); flex-wrap: wrap; }
 .rh a.rh-nav__link { display: inline-block; padding: 6px 0; font-size: 13.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid transparent; }
 .rh a.rh-nav__link:hover { color: var(--rh-gold); border-bottom-color: var(--rh-gold); }
+@media (min-width: 1200px) { .rh a.rh-nav__link[aria-current='page'] { border-bottom-color: var(--rh-gold); } }
 .rh-nav__phone { min-height: 40px; padding: 8px 20px; font-size: 14px; }
 .rh-menu-toggle { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; margin-right: -8px; border: 0; background: transparent; color: var(--rh-navy); cursor: pointer; border-radius: 8px; }
 .rh-menu-toggle__bars { position: relative; display: block; width: 24px; height: 18px; }

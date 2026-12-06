@@ -1,0 +1,43 @@
+---
+/*
+ * Skip link + header for pages using the new homepage design (HomeLayout).
+ * `current` marks the first nav item whose href matches the page path.
+ */
+import { nav, mainPhone, mainTel } from '../lib/home';
+interface Props { current?: string; }
+const { current = '/' } = Astro.props;
+const currentIndex = nav.findIndex(n => n.href === current);
+---
+<a class="rh-skip" href="#main-content">Skip to content</a>
+
+<header class="rh-header">
+  <a class="rh-header__logo" href="/" aria-label="RoMIUS Institute home">
+    <img src="/images/home/romius-institute-logo.webp" alt="RoMIUS Institute" width="414" height="138" />
+  </a>
+  <button class="rh-menu-toggle" type="button" aria-expanded="false" aria-controls="rh-nav">
+    <span class="rh-sr">Menu</span>
+    <span class="rh-menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <nav class="rh-nav" id="rh-nav" aria-label="Primary">
+    <ul class="rh-nav__list">
+      {nav.map((n, i) => <li><a class="rh-nav__link" href={n.href} aria-current={i === currentIndex ? 'page' : undefined}>{n.label}</a></li>)}
+    </ul>
+    <a class="rh-btn rh-btn--navy rh-nav__phone" href={mainTel}><span class="rh-sr">Call </span>{mainPhone}</a>
+  </nav>
+</header>
+
+<script>
+  /* Mobile navigation disclosure */
+  const toggle = document.querySelector<HTMLButtonElement>('.rh-menu-toggle');
+  const nav = document.getElementById('rh-nav');
+  const setMenu = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+  };
+  toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+  });
+  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+</script>

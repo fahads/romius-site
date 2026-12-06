@@ -5,7 +5,10 @@
  * fact on this page is taken from existing approved site content.
  */
 import HomeLayout from '../layouts/HomeLayout.astro';
-import { content, asset, phoneLink } from '../lib/site';
+import HomeHeader from '../components/HomeHeader.astro';
+import HomeFooter from '../components/HomeFooter.astro';
+import { content, asset } from '../lib/site';
+import { mainPhone, mainTel } from '../lib/home';
 import metadata from '../templates/metadata.json';
 
 const all = await content();
@@ -52,23 +55,11 @@ const variant = (src: string, w: number) =>
 const srcset = (src: string, widths: number[], full: number) =>
   [...widths.map(w => [variant(src, w), w] as const).filter(([v]) => v !== src).map(([v, w]) => `${v} ${w}w`), `${src} ${full}w`].join(', ');
 
-/* Contact facts: identical to the current shared header/footer and the UroPharm page. */
-const mainPhone = '(419) 725-6850';
-const mainTel = phoneLink(mainPhone);
+/* Contact facts: identical to the current shared header/footer and the UroPharm page (main phone in lib/home.ts). */
 const pharmacyPhone = '419-517-1984';
 const pharmacyTel = 'tel:+14195171984';
 const pharmacyFax = '567-389-5921';
 const googleReviews = 'https://www.google.com/maps/place/Romius+Urology+Toledo+Clinic+Baig,+Zafar,+Santacroce,+Khan,+Mostafa,+Buck,+Murtagh+Jr/@41.678151,-83.716325,15z/data=!4m18!1m9!3m8!1s0x883c7c7395f89961:0xe283ea20658d86c2!2sRomius+Urology+Toledo+Clinic+Baig,+Zafar,+Santacroce,+Khan,+Mostafa,+Buck,+Murtagh+Jr!8m2!3d41.678151!4d-83.716325!9m1!1b1!16s%2Fg%2F1hc2m_5yx!3m7!1s0x883c7c7395f89961:0xe283ea20658d86c2!8m2!3d41.678151!4d-83.716325!9m1!1b1!16s%2Fg%2F1hc2m_5yx?entry=ttu';
-
-const nav = [
-  { href: '/about', label: 'About' },
-  { href: '/providers', label: 'Providers' },
-  { href: '/patient-resources', label: 'Patient Resources' },
-  { href: '/contact', label: 'Schedule Appointment' },
-  { href: '/uropharm', label: 'Uro Pharmacy' },
-  // Temporary placeholder: client-authorized interim link to /about until the nwoIR website URL is provided.
-  { href: '/about', label: 'nwoIR' }
-];
 
 /* Physicians (full roster from the providers collection, in collection order). */
 const physicians = all.providers.filter(r => r.data.type === 'Physician').map(({ data: d }) => {
@@ -153,26 +144,9 @@ const bphProcedures = [
   { title: 'Robotic Simple Prostatectomy', note: 'For very large glands or severe obstruction.' }
 ];
 
-const year = new Date().getFullYear();
 ---
 <HomeLayout title={meta.title} description={meta.description}>
-  <a class="rh-skip" href="#main-content">Skip to content</a>
-
-  <header class="rh-header">
-    <a class="rh-header__logo" href="/" aria-label="RoMIUS Institute home">
-      <img src="/images/home/romius-institute-logo.webp" alt="RoMIUS Institute" width="414" height="138" />
-    </a>
-    <button class="rh-menu-toggle" type="button" aria-expanded="false" aria-controls="rh-nav">
-      <span class="rh-sr">Menu</span>
-      <span class="rh-menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
-    <nav class="rh-nav" id="rh-nav" aria-label="Primary">
-      <ul class="rh-nav__list">
-        {nav.map(n => <li><a class="rh-nav__link" href={n.href}>{n.label}</a></li>)}
-      </ul>
-      <a class="rh-btn rh-btn--navy rh-nav__phone" href={mainTel}><span class="rh-sr">Call </span>{mainPhone}</a>
-    </nav>
-  </header>
+  <HomeHeader />
 
   <main id="main-content" tabindex="-1">
     <!-- Hero -->
@@ -449,40 +423,10 @@ const year = new Date().getFullYear();
     </section>
   </main>
 
-  <footer class="rh-footer">
-    <div class="rh-wrap rh-footer__inner">
-      <a href="/" class="rh-footer__logo"><img src="/images/romiusLogo3.png" alt="RoMIUS Urology home" width="512" height="153" loading="lazy" /></a>
-      <nav aria-label="Footer">
-        <ul class="rh-footer__nav">
-          <li><a href="/about">About</a></li>
-          <li><a href="/providers">Providers</a></li>
-          <li><a href="/clinic-locations">Clinic locations</a></li>
-          <li><a href="/surgery-locations">Surgery locations</a></li>
-          <li><a href="/patient-resources">Patient resources</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li><a href="/uropharm">UroPharm</a></li>
-        </ul>
-      </nav>
-      <p class="rh-footer__copy">© {year} RoMIUS Institute · Toledo, Ohio</p>
-    </div>
-  </footer>
+  <HomeFooter />
 
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    /* Mobile navigation disclosure */
-    const toggle = document.querySelector<HTMLButtonElement>('.rh-menu-toggle');
-    const nav = document.getElementById('rh-nav');
-    const setMenu = (open: boolean) => {
-      toggle?.setAttribute('aria-expanded', String(open));
-      nav?.classList.toggle('is-open', open);
-    };
-    toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
-    });
-    nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
     /* Conditions: Men / Women disclosures; one open at a time, both closed initially (as in the design). */
     const condButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-cond-toggle]')];

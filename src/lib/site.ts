@@ -86,7 +86,7 @@ export async function renderPage(name:string,entry?:CollectionEntry<'providers'>
   }
   if(name==='contact') slot(0,`<div class="w-dyn-items w-row location-grid" role="list">${all.clinics.map(r=>contactCard(r.data)).join('')}</div>`);
   if(name==='providers') slot(0,`<div class="careers-jobs-list w-dyn-items" role="list">${all.providers.map(r=>providerCard(r.data)).join('')}</div>`);
-  if(name==='index' || name==='about') {
+  if(name==='index') {
     for(const [i,category] of ['Men','Women'].entries()) slot(i,`<div class="expertise-list w-dyn-items" role="list">${conditionList(all.conditions.filter(r=>r.data.category===category),true)}</div>`);
   }
   if(name==='index') $('[data-team-slot]').html(all.providers.filter(r=>r.data.type==='Physician').map(({data:d})=>{
