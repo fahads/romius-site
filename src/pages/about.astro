@@ -1,22 +1,16 @@
 ---
 /*
  * About page in the new homepage design language (HomeLayout + rh-* styles).
- * Copy is carried over verbatim from the previous about template; condition
- * lists come from the conditions collection (Men / Women categories, as before).
+ * Copy is carried over verbatim from the previous about template, with the
+ * client's later edits (title, physician quotes, location count).
  */
 import HomeLayout from '../layouts/HomeLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import HomeFooter from '../components/HomeFooter.astro';
-import { content } from '../lib/site';
 import metadata from '../templates/metadata.json';
 import '../styles/about.css';
 
-const all = await content();
 const meta = metadata.about;
-const conditions = (category: string) =>
-  all.conditions.filter(r => r.data.category === category).map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }));
-const men = conditions('Men');
-const women = conditions('Women');
 ---
 <HomeLayout title={meta.title} description={meta.description}>
   <HomeHeader current="/about" />
@@ -28,7 +22,7 @@ const women = conditions('Women');
       <div class="rh-phero__rule"></div>
       <div class="rh-wrap rh-phero__inner">
         <p class="rh-kicker rh-kicker--light">About</p>
-        <h1 class="rh-phero__title" id="rh-about-title">About RoMIUS Urology</h1>
+        <h1 class="rh-phero__title" id="rh-about-title">RoMIUS Urology</h1>
       </div>
     </section>
 
@@ -41,35 +35,23 @@ const women = conditions('Women');
             sizes="(max-width: 899px) 100vw, 50vw" width="3600" height="2400" alt="" loading="eager" decoding="async" />
           <figure class="rh-ab-quote">
             <img class="rh-ab-quote__icon" src="/images/icon-quote-primary.svg" alt="" width="39" height="30" loading="lazy" />
-            <blockquote><p class="rh-ab-quote__text">We're dedicated to empowering your growth journey every step.</p></blockquote>
-            <img class="rh-ab-quote__sig" src="/images/signature-michael-primary.svg" alt="Signature" width="238" height="38" loading="lazy" />
+            <blockquote><p class="rh-ab-quote__text">“Every patient deserves to be heard, understood, and treated with the same compassion and dedication I would want for my own family.”</p></blockquote>
+            <figcaption class="rh-ab-quote__by">Bradley Buck, MD</figcaption>
           </figure>
         </div>
         <div class="rh-ab-copy">
           <h2 class="rh-h2 rh-ab-h2" id="rh-founded-title">Founded in 2005</h2>
           <div class="rh-body rh-body--lg rh-ab-rich">by Drs. <strong>Ronney Abaza, Mirza Baig, and Saleem Zafar</strong>, RoMIUS Urology was built on deep Northwest Ohio roots and a shared vision of elevating urologic care across the region. As <strong>pioneers of robotic surgery in Northwest Ohio</strong>, the founders were among the earliest adopters of robotic techniques in the Midwest and went on to create some of the <strong>most advanced and robust robotic surgery programs</strong> in the region. Their leadership has extended far beyond the operating room—they have served as distinguished surgical educators for the <strong>University of Toledo urology residency program</strong>, training generations of future urologists.<br/><br/>RoMIUS Urology is committed to meeting the urologic needs of communities throughout <strong>Northwest and West Central Ohio</strong> by recruiting highly skilled providers, investing in cutting-edge technology, and maintaining a culture of compassionate, patient-centered care. Our board-certified physicians and clinical staff span nearly every discipline within urology, allowing us to offer comprehensive services ranging from men’s and women’s health to advanced cancer care, stone disease management, minimally invasive surgery, and state-of-the-art robotic procedures.<br/></div>
-          <div class="rh-ab-cond">
-            <h3 class="rh-ab-label" id="rh-ab-men">conditions we treat (men)<span class="rh-ab-label__line" aria-hidden="true"></span></h3>
-            <ul class="rh-cond__list rh-ab-cond__list" aria-labelledby="rh-ab-men">
-              {men.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
-            </ul>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- With 17 Locations across the region -->
+    <!-- With 19 Locations across the region -->
     <section class="rh-band rh-band--white rh-ab-band--reverse" aria-labelledby="rh-locations-title">
       <div class="rh-wrap rh-ab-split">
         <div class="rh-ab-copy">
-          <h2 class="rh-h2 rh-ab-h2" id="rh-locations-title">With 17 Locations across the region,</h2>
+          <h2 class="rh-h2 rh-ab-h2" id="rh-locations-title">With 19 Locations across the region,</h2>
           <div class="rh-body rh-body--lg rh-ab-rich">RoMIUS Urology provides convenient access to modern diagnostics and treatment options. Our sites incorporate on-site testing and imaging services, streamlined electronic medical records, and coordinated scheduling so that patients can be seen at any of our locations with seamless continuity of care.<br/><br/>In addition to clinical excellence, RoMIUS Urology remains dedicated to <strong>education, innovation, and community partnerships</strong>. Our physicians actively participate in continuing medical education, mentor trainees from the University of Toledo, and collaborate with hospitals across Northwest and West Central Ohio to expand access to high-quality specialty care.<br/><br/>RoMIUS Urology is proud to continue expanding its footprint to serve patients with accessible, leading-edge urologic care—delivered with the expertise of a regional center and the compassion of a local practice.</div>
-          <div class="rh-ab-cond">
-            <h3 class="rh-ab-label" id="rh-ab-women">conditions we treat (women)<span class="rh-ab-label__line" aria-hidden="true"></span></h3>
-            <ul class="rh-cond__list rh-ab-cond__list" aria-labelledby="rh-ab-women">
-              {women.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
-            </ul>
-          </div>
         </div>
         <div class="rh-ab-media">
           <img class="rh-ab-media__img" src="/images/providers-p-1080.webp"
@@ -77,8 +59,8 @@ const women = conditions('Women');
             sizes="(max-width: 899px) 100vw, 50vw" width="5472" height="3648" alt="" loading="lazy" decoding="async" />
           <figure class="rh-ab-quote">
             <img class="rh-ab-quote__icon" src="/images/icon-quote-primary.svg" alt="" width="39" height="30" loading="lazy" />
-            <blockquote><p class="rh-ab-quote__text">We're committed to helping you build a secure and prosperous future.</p></blockquote>
-            <img class="rh-ab-quote__sig" src="/images/signature-jessica-primary.svg" alt="Signature" width="228" height="38" loading="lazy" />
+            <blockquote><p class="rh-ab-quote__text">“My commitment extends beyond treating a urologic condition—it is about restoring quality of life, preserving dignity, and helping patients regain confidence in their health.”</p></blockquote>
+            <figcaption class="rh-ab-quote__by">Daniel Murtagh, Jr., MD</figcaption>
           </figure>
         </div>
       </div>

@@ -26,8 +26,8 @@
 .rh-about .rh-ab-quote { position: absolute; left: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); max-width: 440px; padding: clamp(22px, 2.4vw, 34px); border-radius: 2px; background: linear-gradient(180deg, #12274a 0%, var(--rh-deep) 100%); color: #fff; box-shadow: 0 24px 48px -28px rgba(6, 15, 34, 0.8); }
 .rh-about .rh-ab-quote::before { content: ''; position: absolute; top: 0; left: 0; width: 64px; height: 2px; background: var(--rh-gold); }
 .rh-about .rh-ab-quote__icon { display: block; width: 30px; height: auto; margin-bottom: 18px; }
-.rh-about .rh-ab-quote__text { font-weight: 300; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; letter-spacing: -0.01em; color: #fff; margin-bottom: 16px; text-wrap: pretty; }
-.rh-about .rh-ab-quote__sig { display: block; height: 30px; width: auto; }
+.rh-about .rh-ab-quote__text { font-weight: 300; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.01em; color: #fff; margin-bottom: 16px; text-wrap: pretty; }
+.rh-about .rh-ab-quote__by { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.78); }
 @media (max-width: 599px) {
   .rh-about .rh-ab-quote { position: relative; left: auto; right: auto; bottom: auto; margin: -48px 16px 0; max-width: none; }
 }
@@ -36,9 +36,3 @@
 .rh-about .rh-ab-h2 { margin-bottom: 22px; }
 .rh-about .rh-ab-rich { max-width: 62ch; }
 .rh-about .rh-ab-rich strong { font-weight: 500; color: var(--rh-navy); }
-
-/* Condition lists (homepage rh-cond style) */
-.rh-about .rh-ab-cond { margin-top: clamp(36px, 4vw, 52px); }
-.rh-about .rh-ab-label { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rh-navy); margin: 0 0 6px; }
-.rh-about .rh-ab-label__line { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--rh-gold) 0%, var(--rh-line) 40%); }
-.rh-about .rh-ab-cond__list { columns: 1; }
