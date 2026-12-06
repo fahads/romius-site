@@ -115,7 +115,7 @@ const groups = (['Men', 'Women'] as const).map(category => ({
 const otherConditions = all.conditions.filter(r => r.data.category !== 'Men' && r.data.category !== 'Women')
   .map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }));
 
-const marqueeLogos = ['henry.png','paulding-white.png','maryRutanHealthWhite.png','woodcounty-white.png','magruder-white.png','promedica-white.png','limaMemorialWhite.png','grand-lake-white.png','wilson-white.png','toledo-clinic-white.png','stRitasWhite.png']
+const marqueeLogos = ['henry.png','paulding-white.png','maryRutanHealthWhite.png','woodcounty-white.png','magruder-white.png','promedica-white.png','limaMemorialWhite.png','grand-lake-white.png','wilson-white.png','toledo-clinic-white.png','stRitasWhite.png','ohiohealth-van-wert-white.png']
   .map(f => variant(`/images/${f}`, 500));
 
 const partners = [
@@ -130,7 +130,8 @@ const partners = [
   ['wilson-dark.png', 'Wilson Health', 758, 254],
   ['maryRutanHealth-dark.png', 'Mary Rutan Health', 1344, 464],
   ['magruder-dark.png', 'Magruder Hospital', 1674, 453],
-  ['wayneDark.png', 'Wayne HealthCare', 261, 90]
+  ['wayneDark.png', 'Wayne HealthCare', 261, 90],
+  ['ohiohealth-van-wert-dark.png', 'OhioHealth Van Wert Hospital', 1007, 277]
 ].map(([f, name, w, h]) => ({ src: variant(`/images/${f}`, 500), name: name as string, w: w as number, h: h as number }));
 
 /* Accreditation logos as on the current homepage. Alt text repeats only the wording legible in each
