@@ -48,6 +48,10 @@ const VARIANTS: Record<string, number[]> = {
   'wilson-white.png': [500],
   'woodcounty-dark.png': [500, 800, 1080],
   'woodcounty-white.png': [500, 800, 1080],
+  'home/coe-oab.webp': [500, 800],
+  'home/coe-incontinence.webp': [500, 800],
+  'home/coe-ed-implant.webp': [500, 800],
+  'home/coe-robotics.webp': [500, 800],
 };
 /* Use an existing responsive variant when one exists; otherwise the original file. */
 const variant = (src: string, w: number) =>
@@ -86,16 +90,19 @@ const quickLinks = [
     frames: physicians.slice(0, FRAMES).map(p => p.src) }
 ];
 
-/* Centers of Excellence — the seven areas listed on the current homepage's Center of Excellence graphic. */
-const centers = [
-  { name: 'Robotic Surgery', href: '/about' },
+/* Centers of Excellence — the seven areas listed on the current homepage's Center of Excellence graphic.
+   Client-supplied photos (localized webp) for four of the cards; the others stay text-only. */
+type CenterPhoto = { src: string; width: number; height: number; alt: string; pos?: string };
+const coePhoto = (file: string, width: number, height: number, alt: string, pos?: string): CenterPhoto => ({ src: `/images/home/${file}`, width, height, alt, pos });
+const centers = ([
+  { name: 'Robotic Surgery', href: '/about', photo: coePhoto('coe-robotics.webp', 1254, 1254, 'Surgical robot arm') },
   { name: 'Advanced Prostate Cancer', href: '/condition/cancer-men' },
   { name: 'Kidney Stone Treatment', href: '/condition/kidney-stones' },
   { name: 'BPH Treatment', href: '/condition/urinary-problems' },
-  { name: 'Overactive Bladder (OAB)', href: '/condition/urinary-problems-women' },
-  { name: 'Incontinence', href: '/condition/urinary-problems-women' },
-  { name: 'ED & Penile Implant', href: '/condition/sexual-health' }
-].map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
+  { name: 'Overactive Bladder (OAB)', href: '/condition/urinary-problems-women', photo: coePhoto('coe-oab.webp', 1280, 720, 'Person holding lower abdomen in a living room', '62% 50%') },
+  { name: 'Incontinence', href: '/condition/urinary-problems-women', photo: coePhoto('coe-incontinence.webp', 1280, 720, 'Illustration of a sacral neuromodulation device', '68% 50%') },
+  { name: 'ED & Penile Implant', href: '/condition/sexual-health', photo: coePhoto('coe-ed-implant.webp', 1280, 720, 'Penile implant components illustration', '62% 50%') }
+] as { name: string; href: string; photo?: CenterPhoto }[]).map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
 
 /* Conditions grouped by existing collection category. */
 const groups = (['Men', 'Women'] as const).map(category => ({
@@ -231,7 +238,10 @@ const bphProcedures = [
         <ul class="rh-coe__track rh-track" id="rh-coe-track" aria-label="Centers of Excellence">
           {centers.map(c => (
             <li class="rh-coe__item">
-              <a class="rh-coe__card" href={c.href}>
+              <a class={c.photo ? 'rh-coe__card rh-coe__card--photo' : 'rh-coe__card'} href={c.href}>
+                {c.photo && (
+                  <img class="rh-coe__img" src={variant(c.photo.src, 500)} srcset={srcset(c.photo.src, [500, 800], c.photo.width)} sizes="(max-width: 900px) 260px, 320px" width={c.photo.width} height={c.photo.height} alt={c.photo.alt} loading="lazy" decoding="async" style={c.photo.pos ? `--rh-coe-pos: ${c.photo.pos}` : undefined} />
+                )}
                 <span class="rh-coe__num" aria-hidden="true">{c.num}</span>
                 <span class="rh-coe__name">{c.name}</span>
                 <span class="rh-coe__more" aria-hidden="true">Learn more<span class="rh-line"></span></span>
