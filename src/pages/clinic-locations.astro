@@ -14,6 +14,7 @@ import HomeFooter from '../components/HomeFooter.astro';
 import OhioMapSchematic from '../components/OhioMapSchematic.astro';
 import metadata from '../templates/metadata.json';
 import { content, asset, phoneLink } from '../lib/site';
+import { numberWord } from '../lib/home';
 import '../styles/providers.css';
 import '../styles/clinic-locations.css';
 
@@ -32,9 +33,6 @@ for (const d of roster) for (const s of d.sites ?? []) {
   if (!clinicSlugs.has(s)) throw new Error(`Provider ${d.slug} references unknown clinic: ${s}`);
 }
 
-const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-const numberWord = (n: number) => n < 20 ? words[n] : n < 100 ? tens[Math.floor(n / 10)] + (n % 10 ? '-' + words[n % 10].toLowerCase() : '') : String(n);
 
 const hasCity = (c: Clinic) => !!c.city && c.address.toLowerCase().includes(c.city.toLowerCase());
 const cityLine = (c: Clinic) => c.city ? `${c.city}, OH` : '';

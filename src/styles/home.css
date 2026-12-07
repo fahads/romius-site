@@ -116,13 +116,15 @@ body.rh {
   .rh-js .rh-nav__phone { margin-top: 18px; min-height: 48px; }
   html:not(.rh-js) .rh-header { flex-wrap: wrap; }
 }
-/* Seven-item desktop nav: keep labels on one line and tighten gaps/size at narrower desktop widths. */
+/* Eight-item desktop nav: keep labels on one line; from 1200px to 1439px tighten gaps, size,
+   tracking and the phone pill so the row fits beside the logo (hamburger menu below 1200px). */
 @media (min-width: 1200px) {
   .rh a.rh-nav__link { white-space: nowrap; }
 }
-@media (min-width: 1200px) and (max-width: 1365px) {
-  .rh-nav, .rh-nav__list { gap: 12px; }
-  .rh a.rh-nav__link { font-size: 12.5px; }
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .rh-nav, .rh-nav__list { gap: clamp(10px, 1.1vw, 16px); }
+  .rh a.rh-nav__link { font-size: 12px; letter-spacing: 0.04em; }
+  .rh-nav__phone { padding: 8px 16px; white-space: nowrap; }
 }
 
 /* Hero */

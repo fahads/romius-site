@@ -19,7 +19,9 @@ const clinicMap = {
 };
 export const collections = {
   clinics: defineCollection({loader: glob({pattern:'*.json', base:'./src/content/clinics'}), schema:location.extend({fax:z.string(), ...clinicMap})}),
-  surgeryLocations: defineCollection({loader: glob({pattern:'*.json', base:'./src/content/surgeryLocations'}), schema:location.extend({metro:z.boolean()})}),
+  surgeryLocations: defineCollection({loader: glob({pattern:'*.json', base:'./src/content/surgeryLocations'}), schema:location.extend({metro:z.boolean(), ...clinicMap,
+    /* /surgery-locations page: display name (name stays untouched) and facility type (missing = Hospital). */
+    displayName:z.string().optional(), facilityType:z.string().optional()})}),
   providers: defineCollection({loader: glob({pattern:'*.json', base:'./src/content/providers'}), schema:base.extend({
     type:z.string(), location:z.string(), bio:z.string(), image:z.string(), thumbnail:z.string(),
     order:z.number(), education:z.record(z.string(),z.string()), homeImage:z.string().optional(),

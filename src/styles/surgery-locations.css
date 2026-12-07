@@ -1,0 +1,18 @@
+/*
+ * Surgery locations (client design 2026-12-07). Imported only by
+ * src/pages/surgery-locations.astro, whose main element is `.rh-pv.rh-cl.rh-sl`:
+ * hero, selector, map plot and pins come from providers.css (.rh-pv); region cards
+ * and the map detail panel come from clinic-locations.css (.rh-cl). Page-only
+ * additions below are scoped under `.rh-sl`.
+ */
+
+/* Facility type line on cards (design `.team` slot, used here for the facility type). */
+.rh-sl .cl-team { color: var(--rh-muted); }
+
+/* Facility website link in the map detail panel. */
+.rh-sl .cl-who a.sl-site-link { display: inline-block; margin-top: 8px; padding: 4px 0; color: var(--rh-gold-light); border-bottom: 1px solid rgba(220, 160, 99, 0.4); }
+.rh-sl .cl-who a.sl-site-link:hover { color: #fff; border-bottom-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-sl *, .rh-sl *::before, .rh-sl *::after { transition: none !important; animation: none !important; }
+}

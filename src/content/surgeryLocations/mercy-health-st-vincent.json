@@ -14,5 +14,11 @@
   "metro": true,
   "order": 0,
   "city": "Downtown Toledo",
-  "image": "50fd685ccb17-688560786ef73f6e48bc7283_stvincent.webp"
+  "image": "50fd685ccb17-688560786ef73f6e48bc7283_stvincent.webp",
+  "displayName": "Mercy Health St. Vincent",
+  "facilityType": "Hospital",
+  "chipName": "St. Vincent",
+  "mapX": 64,
+  "mapY": 16.4,
+  "labelSide": "left"
 }

@@ -14,5 +14,10 @@
   "metro": false,
   "order": 14,
   "city": "Sidney",
-  "image": "e7a3a073d613-688678e13122161d64cf27ac_wilson.webp"
+  "image": "e7a3a073d613-688678e13122161d64cf27ac_wilson.webp",
+  "facilityType": "Hospital",
+  "chipName": "Wilson Health",
+  "mapX": 40.4,
+  "mapY": 84.1,
+  "labelSide": "left"
 }
