@@ -8,6 +8,7 @@ export const mainTel = phoneLink(mainPhone);
 export const nav = [
   { href: '/about', label: 'About' },
   { href: '/providers', label: 'Providers' },
+  { href: '/clinic-locations', label: 'Locations' },
   { href: '/patient-resources', label: 'Patient Resources' },
   { href: '/contact', label: 'Schedule Appointment' },
   { href: '/uropharm', label: 'Uro Pharmacy' },

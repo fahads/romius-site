@@ -1,0 +1,220 @@
+---
+/*
+ * Clinic locations in the new design language (client design 2026-12-07).
+ * Every clinic fact (name, address, city, phone, fax, directions, photo, region,
+ * chip label, pin position) comes from the clinics collection; the providers at
+ * each clinic come from provider `sites` relationships (physicians first).
+ * Counts and the hero number word are derived from collection lengths.
+ * Shares the hero/selector/map styling of /providers (providers.css, scoped under
+ * .rh-pv) and adds page-only rules in clinic-locations.css (scoped under .rh-cl).
+ */
+import HomeLayout from '../layouts/HomeLayout.astro';
+import HomeHeader from '../components/HomeHeader.astro';
+import HomeFooter from '../components/HomeFooter.astro';
+import OhioMapSchematic from '../components/OhioMapSchematic.astro';
+import metadata from '../templates/metadata.json';
+import { content, asset, phoneLink } from '../lib/site';
+import '../styles/providers.css';
+import '../styles/clinic-locations.css';
+
+const meta = metadata['clinic-locations'];
+const data = await content();
+
+type Provider = (typeof data.providers)[number]['data'];
+type Clinic = (typeof data.clinics)[number]['data'];
+const isMd = (d: Provider) => d.type === 'Physician';
+const roster = [
+  ...data.providers.filter(p => isMd(p.data)),
+  ...data.providers.filter(p => !isMd(p.data))
+].map(p => p.data);
+const clinicSlugs = new Set(data.clinics.map(c => c.data.slug));
+for (const d of roster) for (const s of d.sites ?? []) {
+  if (!clinicSlugs.has(s)) throw new Error(`Provider ${d.slug} references unknown clinic: ${s}`);
+}
+
+const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+const numberWord = (n: number) => n < 20 ? words[n] : n < 100 ? tens[Math.floor(n / 10)] + (n % 10 ? '-' + words[n % 10].toLowerCase() : '') : String(n);
+
+const hasCity = (c: Clinic) => !!c.city && c.address.toLowerCase().includes(c.city.toLowerCase());
+const cityLine = (c: Clinic) => c.city ? `${c.city}, OH` : '';
+const directions = (c: Clinic) => c.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(hasCity(c) || !c.city ? c.address : `${c.address}, ${cityLine(c)}`);
+
+const clinics = data.clinics.map(({ data: c }) => ({
+  ...c,
+  label: c.chipName || c.city || c.name,
+  region: c.northwest ? 'Northwest Ohio' : 'West Central Ohio',
+  cityLine: hasCity(c) ? '' : cityLine(c),
+  photo: c.image ? asset(c.image) : '',
+  directions: directions(c),
+  team: roster.filter(d => d.sites?.includes(c.slug)).map(d => d.displayName || d.name).join(' · ')
+}));
+const nw = clinics.filter(c => c.northwest);
+const wc = clinics.filter(c => !c.northwest);
+const total = clinics.length;
+const pins = clinics.filter(c => typeof c.mapX === 'number' && typeof c.mapY === 'number');
+/* Design opens the map on the main office: the first clinic (by order) that has a photo. */
+const initialPin = (pins.find(c => c.photo) ?? pins[0])?.slug;
+
+const regions = [
+  { key: 'nw', name: 'Northwest Ohio', list: nw,
+    title: 'Toledo, the lakeshore and the Maumee valley',
+    blurb: `${nw.length} clinics from Port Clinton west to Paulding`,
+    desc: `${nw.length} clinics between Port Clinton and Paulding, anchored by the main office on Meijer Drive and the Toledo Clinic campus.` },
+  { key: 'wc', name: 'West Central Ohio', list: wc,
+    title: 'Lima south to Greenville and Bellefontaine',
+    blurb: `${wc.length} clinics from Lima south to Greenville`,
+    desc: `${wc.length} clinics across the rural counties, most within a half hour of home.` }
+];
+---
+<HomeLayout title={meta.title} description={meta.description}>
+  <HomeHeader current="/clinic-locations" />
+
+  <main id="main-content" tabindex="-1" class="rh-pv rh-cl">
+    <section class="pv-hero" aria-labelledby="cl-title">
+      <div class="pv-hero__glow"></div>
+      <div class="rh-wrap pv-hero__inner">
+        <p class="pv-kicker pv-kicker--light">Clinic locations</p>
+        <h1 class="pv-hero__title" id="cl-title">{numberWord(total)} clinics, one standard of care.</h1>
+        <p class="pv-hero__lede">Urology care from Toledo and Port Clinton south to Bellefontaine and Greenville &mdash; on the I&#8209;75, US&#8209;24 and US&#8209;127 corridors, at the hospitals our communities already use.</p>
+      </div>
+    </section>
+
+    <section class="pv-selector" aria-labelledby="cl-browse-title">
+      <div class="rh-wrap pv-selector__inner">
+        <div class="pv-sel-head">
+          <h2 class="pv-kicker pv-kicker--light" id="cl-browse-title">Browse clinics</h2>
+          <p class="pv-count" id="cl-count" aria-live="polite">{total} clinics across northwest and west-central Ohio</p>
+        </div>
+        <div class="pv-modes" role="tablist" aria-label="How to find a clinic">
+          {regions.map((r, i) => (
+            <button class="pv-mode" type="button" role="tab" id={`cl-tab-${r.key}`} data-m={r.key} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`cl-pane-${r.key}`} tabindex={i === 0 ? undefined : '-1'}>
+              <span class="pv-mode__n">{r.name}</span>
+              <span class="pv-mode__d">{r.blurb}</span>
+            </button>
+          ))}
+          <button class="pv-mode" type="button" role="tab" id="cl-tab-map" data-m="map" aria-selected="false" aria-controls="cl-pane-map" tabindex="-1">
+            <span class="pv-mode__n">By visual map</span>
+            <span class="pv-mode__d">Find the clinic nearest you on the map</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    {regions.map((r, i) => (
+      <section class="cl-region" id={`cl-pane-${r.key}`} role="tabpanel" aria-labelledby={`cl-tab-${r.key}`} hidden={i !== 0}>
+        <div class="rh-wrap cl-region__inner">
+          <div class="pv-sect-head">
+            <div>
+              <p class="pv-kicker">{r.name}</p>
+              <h2>{r.title}</h2>
+            </div>
+            <p>{r.desc}</p>
+          </div>
+          <ul class="cl-grid location-grid">
+            {r.list.map(c => (
+              <li class="cl-loc w-dyn-item" id={`loc-${c.slug}`}>
+                <div class="cl-ph">
+                  {c.photo
+                    ? <img src={c.photo} alt={c.name} width="800" height="450" loading="lazy" decoding="async" />
+                    : <span>{c.city || c.name}</span>}
+                </div>
+                <div class="cl-bd">
+                  {c.city && <p class="cl-cty">{c.city}</p>}
+                  <h3 class="cl-nm">{c.name}</h3>
+                  <address>{c.address}{c.cityLine && <><br />{c.cityLine}</>}</address>
+                  {c.phone && <p class="cl-tel"><b>Tel</b><a href={phoneLink(c.phone)}>{c.phone}</a></p>}
+                  {c.fax && <p class="cl-tel"><b>Fax</b>{c.fax}</p>}
+                  {c.team && <p class="cl-team"><span class="rh-sr">Providers: </span>{c.team}</p>}
+                  <p class="cl-lk"><a href={c.directions} target="_blank" rel="noopener">Directions<span class="rh-sr"> to {c.name} (opens in a new tab)</span></a></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <section class="cl-map" id="cl-pane-map" role="tabpanel" aria-labelledby="cl-tab-map" hidden>
+      <div class="rh-wrap cl-map__inner">
+        <div class="cl-map__head">
+          <p class="pv-kicker pv-kicker--light">Our footprint</p>
+          <h2>Every clinic on one map</h2>
+          <p class="pv-maphint">{numberWord(pins.length)} clinics plotted across the service area. Select one for its address, phone number and the providers who practice there.</p>
+        </div>
+        <div class="pv-map-grid">
+          <div>
+            <div class="pv-plot" role="group" aria-label="Clinic locations map">
+              <OhioMapSchematic />
+              {pins.map(c => (
+                <button class={`pv-pin${c.labelSide === 'left' ? ' pv-pin--l' : ''}`} type="button" data-p={c.slug} aria-pressed={c.slug === initialPin ? 'true' : 'false'} aria-controls="cl-detail" style={`left:${c.mapX}%;top:${c.mapY}%`}>
+                  <i aria-hidden="true"></i><b>{c.label}</b>
+                </button>
+              ))}
+            </div>
+            <p class="pv-plotnote">Schematic of the service area, drawn to scale. Addresses and phone numbers are as published; pin positions are projected from each clinic’s city, so they are close but not survey-accurate.</p>
+          </div>
+          <div class="cl-detail" id="cl-detail">
+            {pins.map(c => (
+              <div class="cl-site" data-site={c.slug} hidden={c.slug !== initialPin}>
+                {c.photo && <img src={c.photo} alt={c.name} width="800" height="450" loading="lazy" decoding="async" />}
+                <h3>{c.name}</h3>
+                <p class="cl-reg">{c.region}</p>
+                <address>
+                  <span>{c.address}</span>
+                  {c.cityLine && <span>{c.cityLine}</span>}
+                  {c.phone && <a href={phoneLink(c.phone)}>{c.phone}</a>}
+                  {c.fax && <span>Fax {c.fax}</span>}
+                </address>
+                <a class="cl-dirbtn" href={c.directions} target="_blank" rel="noopener">Get directions<span class="rh-sr"> to {c.name} (opens in a new tab)</span></a>
+                <p class="cl-who"><b>Providers at this clinic</b>{c.team || 'Not yet listed.'}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <HomeFooter />
+</HomeLayout>
+
+<script>
+  /* Clinic locations: region/map mode tabs and map pins. */
+  const root = document.querySelector<HTMLElement>('.rh-cl');
+  if (root) {
+    const modes = Array.from(root.querySelectorAll<HTMLButtonElement>('.pv-mode'));
+    const pins = Array.from(root.querySelectorAll<HTMLButtonElement>('.pv-pin'));
+    const sites = Array.from(root.querySelectorAll<HTMLElement>('.cl-site'));
+
+    const setMode = (m: string, focus = false) => {
+      modes.forEach(t => {
+        const on = t.dataset.m === m;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+        if (on && focus) t.focus();
+      });
+    };
+    modes.forEach((t, i) => {
+      t.addEventListener('click', () => setMode(t.dataset.m!));
+      t.addEventListener('keydown', e => {
+        let n = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % modes.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + modes.length) % modes.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = modes.length - 1;
+        if (n < 0) return;
+        e.preventDefault();
+        setMode(modes[n].dataset.m!, true);
+      });
+    });
+
+    const show = (key: string) => {
+      sites.forEach(s => { s.hidden = s.dataset.site !== key; });
+      pins.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.p === key)));
+    };
+    pins.forEach(p => p.addEventListener('click', () => show(p.dataset.p!)));
+  }
+</script>

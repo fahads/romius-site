@@ -9,6 +9,7 @@
 import HomeLayout from '../layouts/HomeLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import HomeFooter from '../components/HomeFooter.astro';
+import OhioMapSchematic from '../components/OhioMapSchematic.astro';
 import metadata from '../templates/metadata.json';
 import { content, asset, phoneLink } from '../lib/site';
 import '../styles/providers.css';
@@ -102,55 +103,7 @@ const total = roster.length;
           <div class="pv-map-grid">
             <div>
               <div class="pv-plot" role="group" aria-label="Clinic locations map">
-                <svg viewBox="0 0 400 426" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <path d="M51.3 23.7 L292 23.7 C320 40, 345 55, 376 64 C388 67, 395 62, 400 58 L400 426 L51.3 426 Z" fill="rgba(255,255,255,.07)"></path>
-                  <path d="M292 23.7 C320 40, 345 55, 376 64 C388 67, 395 62, 400 58 L400 0 L292 0 Z" fill="rgba(79,126,176,.28)"></path>
-                  <g stroke="rgba(255,255,255,.05)" stroke-width="1">
-                    <line x1="191.3" y1="0" x2="191.3" y2="426"></line>
-                    <line x1="365.2" y1="0" x2="365.2" y2="426"></line>
-                    <line x1="0" y1="189.3" x2="400" y2="189.3"></line>
-                    <line x1="0" y1="307.7" x2="400" y2="307.7"></line>
-                  </g>
-                  <path d="M266 28 C250 45, 240 52, 235 59 C228 72, 222 82, 216 90 C200 96, 182 95, 169 97 C152 104, 138 115, 129 123 C110 133, 75 143, 51.3 149" fill="none" stroke="rgba(150,190,232,.26)" stroke-width="1"></path>
-                  <ellipse cx="107" cy="297" rx="13" ry="4.1" fill="rgba(93,137,184,.30)" stroke="rgba(150,190,232,.32)" stroke-width="0.8"></ellipse>
-                  <g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.1" stroke-linecap="round">
-                    <path d="M43.5 220 L90.4 220 L132.2 225 L173.9 232 L260.9 230 L400 232"></path>
-                    <path d="M260.9 35.5 L205.2 73.4 L163.5 89.9 L123.5 115.9 L52.2 142"></path>
-                    <path d="M88.7 156 L90.4 220 L92.2 294 L81.7 402 L80 426"></path>
-                    <path d="M267.8 33.1 L257.4 66.3 L252.2 100.6 L247 146.7 L252.2 179.9 L257.4 236.7 L259.1 272.9 L247 307.7 L233 340.6 L233 390.5"></path>
-                  </g>
-                  <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="0.9" stroke-linecap="round">
-                    <path d="M132.3 121.9 L144.3 165.7 L183.1 185.1"></path>
-                    <path d="M183.1 185.1 L181.2 208.7 L170.8 249.2"></path>
-                  </g>
-                  <g fill="none" stroke="rgba(255,255,255,.26)" stroke-width="1.7" stroke-linecap="round">
-                    <path d="M267.8 23.7 L255.7 61.5 L253 101.8 L251.1 179.9 L211.1 213 L178.1 248.5 L158.9 291.1 L164.2 357.3 L154.8 426"></path>
-                    <path d="M52.2 18.9 L139.1 47.3 L191.3 56.8 L243.5 52.1 L313 63.9 L382.6 85.2 L400 94.7"></path>
-                  </g>
-                  <line x1="51.3" y1="23.7" x2="51.3" y2="426" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="4 5"></line>
-                  <line x1="51.3" y1="23.7" x2="292" y2="23.7" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="4 5"></line>
-                  <path d="M292 23.7 C320 40, 345 55, 376 64 C388 67, 395 62, 400 58" fill="none" stroke="rgba(150,190,232,.45)" stroke-width="1.3"></path>
-                </svg>
-                <div class="pv-plot__deco" aria-hidden="true">
-                  <span class="pv-maplab pv-maplab--lake">Lake Erie</span>
-                  <span class="pv-maplab pv-maplab--mi">Michigan</span>
-                  <span class="pv-maplab pv-maplab--in">Indiana</span>
-                  <span class="pv-city" style="left:63.0%;top:42.0%"><i></i>Findlay</span>
-                  <span class="pv-city" style="left:86.0%;top:25.0%"><i></i>Fremont</span>
-                  <span class="pv-city" style="left:83.6%;top:38.1%"><i></i>Tiffin</span>
-                  <span class="pv-city" style="left:22.4%;top:47.0%"><i></i>Van Wert</span>
-                  <span class="pv-city" style="left:37.5%;top:64.5%"><i></i>Wapakoneta</span>
-                  <span class="pv-city" style="left:41.7%;top:13.6%"><i></i>Wauseon</span>
-                  <span class="pv-shield pv-shield--i" style="left:40.9%;top:79.0%">75</span>
-                  <span class="pv-shield pv-shield--i" style="left:29.4%;top:9.4%">80/90</span>
-                  <span class="pv-shield pv-shield--u" style="left:71.7%;top:53.9%">30</span>
-                  <span class="pv-shield pv-shield--u" style="left:56.5%;top:13.9%">24</span>
-                  <span class="pv-shield pv-shield--u" style="left:20.4%;top:88.0%">127</span>
-                  <span class="pv-shield pv-shield--u" style="left:63.9%;top:50.0%">68</span>
-                  <span class="pv-shield pv-shield--s" style="left:40.0%;top:41.1%">15</span>
-                  <span class="pv-shield pv-shield--s" style="left:44.8%;top:51.1%">65</span>
-                  <span class="pv-scalebar"><i></i>20 mi</span>
-                </div>
+                <OhioMapSchematic />
                 {pins.map(s => (
                   <button class={`pv-pin${s.labelSide === 'left' ? ' pv-pin--l' : ''}`} type="button" data-p={s.slug} aria-pressed="false" aria-controls="pv-panel" style={`left:${s.mapX}%;top:${s.mapY}%`}>
                     <i aria-hidden="true"></i><b>{s.label}</b>

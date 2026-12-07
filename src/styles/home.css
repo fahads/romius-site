@@ -116,12 +116,13 @@ body.rh {
   .rh-js .rh-nav__phone { margin-top: 18px; min-height: 48px; }
   html:not(.rh-js) .rh-header { flex-wrap: wrap; }
 }
-/* Six-item desktop nav: keep labels on one line and tighten gaps at narrower desktop widths. */
+/* Seven-item desktop nav: keep labels on one line and tighten gaps/size at narrower desktop widths. */
 @media (min-width: 1200px) {
   .rh a.rh-nav__link { white-space: nowrap; }
 }
 @media (min-width: 1200px) and (max-width: 1365px) {
-  .rh-nav, .rh-nav__list { gap: 14px; }
+  .rh-nav, .rh-nav__list { gap: 12px; }
+  .rh a.rh-nav__link { font-size: 12.5px; }
 }
 
 /* Hero */
