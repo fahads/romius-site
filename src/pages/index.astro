@@ -54,6 +54,7 @@ const VARIANTS: Record<string, number[]> = {
   'home/coe-robotics.webp': [500, 800],
   'home/coe-apc.webp': [500, 800],
   'home/coe-bph.webp': [500, 800],
+  'home/coe-kidney.webp': [500, 800],
 };
 /* Use an existing responsive variant when one exists; otherwise the original file. */
 const variant = (src: string, w: number) =>
@@ -99,7 +100,7 @@ const coePhoto = (file: string, width: number, height: number, alt: string, pos?
 const centers = ([
   { name: 'Robotic Surgery', href: '/about', photo: coePhoto('coe-robotics.webp', 1254, 1254, 'Surgical robot arm') },
   { name: 'Advanced Prostate Cancer', href: '/condition/cancer-men', photo: coePhoto('coe-apc.webp', 1280, 720, 'Two medication tablets on a dark surface', '72% 50%') },
-  { name: 'Kidney Stone Treatment', href: '/condition/kidney-stones' },
+  { name: 'Kidney Stone Treatment', href: '/condition/kidney-stones', photo: coePhoto('coe-kidney.webp', 1280, 720, 'Illustration of a laser fiber fragmenting a kidney stone inside a ureter', '75% 45%') },
   { name: 'BPH Treatment', href: '/condition/urinary-problems', photo: coePhoto('coe-bph.webp', 1280, 728, 'Illustration of a laser fiber and scope', '50% 30%') },
   { name: 'Overactive Bladder (OAB)', href: '/condition/urinary-problems-women', photo: coePhoto('coe-oab.webp', 1280, 720, 'Medication vial and catheter in front of a glowing bladder illustration', '80% 50%') },
   { name: 'Incontinence', href: '/condition/urinary-problems-women', photo: coePhoto('coe-incontinence.webp', 1280, 720, 'Illustration of a sacral neuromodulation device', '68% 50%') },
