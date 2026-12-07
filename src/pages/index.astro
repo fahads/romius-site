@@ -52,6 +52,8 @@ const VARIANTS: Record<string, number[]> = {
   'home/coe-incontinence.webp': [500, 800],
   'home/coe-ed-implant.webp': [500, 800],
   'home/coe-robotics.webp': [500, 800],
+  'home/coe-apc.webp': [500, 800],
+  'home/coe-bph.webp': [500, 800],
 };
 /* Use an existing responsive variant when one exists; otherwise the original file. */
 const variant = (src: string, w: number) =>
@@ -96,9 +98,9 @@ type CenterPhoto = { src: string; width: number; height: number; alt: string; po
 const coePhoto = (file: string, width: number, height: number, alt: string, pos?: string): CenterPhoto => ({ src: `/images/home/${file}`, width, height, alt, pos });
 const centers = ([
   { name: 'Robotic Surgery', href: '/about', photo: coePhoto('coe-robotics.webp', 1254, 1254, 'Surgical robot arm') },
-  { name: 'Advanced Prostate Cancer', href: '/condition/cancer-men' },
+  { name: 'Advanced Prostate Cancer', href: '/condition/cancer-men', photo: coePhoto('coe-apc.webp', 1280, 720, 'Two medication tablets on a dark surface', '72% 50%') },
   { name: 'Kidney Stone Treatment', href: '/condition/kidney-stones' },
-  { name: 'BPH Treatment', href: '/condition/urinary-problems' },
+  { name: 'BPH Treatment', href: '/condition/urinary-problems', photo: coePhoto('coe-bph.webp', 1280, 728, 'Illustration of a laser fiber and scope', '50% 30%') },
   { name: 'Overactive Bladder (OAB)', href: '/condition/urinary-problems-women', photo: coePhoto('coe-oab.webp', 1280, 720, 'Person holding lower abdomen in a living room', '62% 50%') },
   { name: 'Incontinence', href: '/condition/urinary-problems-women', photo: coePhoto('coe-incontinence.webp', 1280, 720, 'Illustration of a sacral neuromodulation device', '68% 50%') },
   { name: 'ED & Penile Implant', href: '/condition/sexual-health', photo: coePhoto('coe-ed-implant.webp', 1280, 720, 'Penile implant components illustration', '62% 50%') }
