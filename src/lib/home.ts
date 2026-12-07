@@ -13,8 +13,8 @@ export const nav = [
   { href: '/patient-resources', label: 'Patient Resources' },
   { href: '/contact', label: 'Schedule Appointment' },
   { href: '/uropharm', label: 'Uro Pharmacy' },
-  // Temporary placeholder: client-authorized interim link to /about until the nwoIR website URL is provided.
-  { href: '/about', label: 'nwoIR' }
+  // nwoIR: NWO Interventional Radiology page (client chose the label and the /nwoir URL, 2026-12-07).
+  { href: '/nwoir', label: 'nwoIR' }
 ];
 
 /* English number word for derived counts in hero/hint copy (e.g. 17 -> "Seventeen"). */
