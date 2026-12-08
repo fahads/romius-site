@@ -55,6 +55,8 @@ const VARIANTS: Record<string, number[]> = {
   'home/coe-apc.webp': [500, 800],
   'home/coe-bph.webp': [500, 800],
   'home/coe-kidney.webp': [500, 800],
+  'home/cond-men.webp': [500, 800],
+  'home/cond-women.webp': [500, 800],
 };
 /* Use an existing responsive variant when one exists; otherwise the original file. */
 const variant = (src: string, w: number) =>
@@ -108,9 +110,15 @@ const centers = ([
 ] as { name: string; href: string; photo?: CenterPhoto }[]).map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
 
 /* Conditions grouped by existing collection category. */
+/* Client-supplied portraits for the Men / Women toggles (1280x720 webp + -p-500/-p-800 variants). */
+const condPhotos = {
+  Men: { src: '/images/home/cond-men.webp', width: 1280, height: 720, alt: 'Smiling man in a blue sweater' },
+  Women: { src: '/images/home/cond-women.webp', width: 1280, height: 720, alt: 'Smiling woman in a cream cardigan' }
+} as const;
 const groups = (['Men', 'Women'] as const).map(category => ({
   id: category.toLowerCase(),
   label: category,
+  photo: condPhotos[category],
   items: all.conditions.filter(r => r.data.category === category).map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }))
 })).filter(g => g.items.length);
 const otherConditions = all.conditions.filter(r => r.data.category !== 'Men' && r.data.category !== 'Women')
@@ -262,9 +270,14 @@ const bphProcedures = [
         <h2 class="rh-h2 rh-cond__title" id="rh-cond-title">Conditions we treat</h2>
         <div class="rh-cond__tabs">
           {groups.map(g => (
-            <button type="button" class="rh-cond__toggle" id={`rh-cond-btn-${g.id}`} aria-expanded="true" aria-controls={`rh-cond-${g.id}`} data-cond-toggle>
-              <span>{g.label}<span class="rh-sr"> — {g.items.length} conditions</span></span>
-              <span class="rh-cond__sign" aria-hidden="true"></span>
+            <button type="button" class="rh-cond__toggle rh-cond__toggle--photo" id={`rh-cond-btn-${g.id}`} aria-expanded="true" aria-controls={`rh-cond-${g.id}`} data-cond-toggle>
+              <span class="rh-cond__label">
+                <span>{g.label}<span class="rh-sr"> — {g.items.length} conditions</span></span>
+                <span class="rh-cond__sign" aria-hidden="true"></span>
+              </span>
+              <span class="rh-cond__media">
+                <img class="rh-cond__img" src={variant(g.photo.src, 500)} srcset={srcset(g.photo.src, [500, 800], g.photo.width)} sizes="(max-width: 1240px) 50vw, 600px" width={g.photo.width} height={g.photo.height} alt={g.photo.alt} loading="lazy" decoding="async" />
+              </span>
             </button>
           ))}
         </div>
