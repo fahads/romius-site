@@ -64,13 +64,6 @@ function contactCard(d:Place) {
   $('[class]').each((_,el)=>{$(el).removeClass('w-dyn-bind-empty');});
   return $.html();
 }
-function providerCard(d:CollectionEntry<'providers'>['data']) {
-  const $=load(template('cards/providers-0'),null,false);
-  $('a').attr('href',`/providers/${d.slug}`);$('h2').text(d.name);$('.text-meta').text(d.type);
-  $('img').attr('src',asset(d.thumbnail || d.image)).attr('alt',d.name);
-  $('[class]').each((_,el)=>{$(el).removeClass('w-dyn-bind-empty');});
-  return $.html();
-}
 function conditionList(entries:Data['conditions'],home=false) {
   return entries.map(({data:d})=> home
     ? `<div class="collection-item w-dyn-item" role="listitem"><a class="expertise-list-item w-inline-block" href="/condition/${d.slug}"><div class="expertise-list-item-inner"><div class="expertise-list-item-line"></div><h3 class="heading-style-h4">${escape(d.name)}</h3></div><div class="expertise-list-item-icon-wrapper"><div class="expertise-list-item-icon">&#8594;</div></div></a></div>`
@@ -85,8 +78,7 @@ export async function renderPage(name:string,entry?:CollectionEntry<'providers'>
     for(const [i,northwest] of [true,false].entries()) slot(i,`<div class="w-dyn-items w-row location-grid" role="list">${rows.filter(r=>r.data.northwest===northwest).map(r=>locationCard(r.data,name,i)).join('')}</div>`);
   }
   if(name==='contact') slot(0,`<div class="w-dyn-items w-row location-grid" role="list">${all.clinics.map(r=>contactCard(r.data)).join('')}</div>`);
-  if(name==='providers') slot(0,`<div class="careers-jobs-list w-dyn-items" role="list">${all.providers.map(r=>providerCard(r.data)).join('')}</div>`);
-  if(name==='index' || name==='about') {
+  if(name==='index') {
     for(const [i,category] of ['Men','Women'].entries()) slot(i,`<div class="expertise-list w-dyn-items" role="list">${conditionList(all.conditions.filter(r=>r.data.category===category),true)}</div>`);
   }
   if(name==='index') $('[data-team-slot]').html(all.providers.filter(r=>r.data.type==='Physician').map(({data:d})=>{

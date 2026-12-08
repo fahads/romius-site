@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 4,
   "city": "Oregon",
-  "image": "00d632b56f8c-689f3e2f9bb376ed6e4cce3e_stcharles.webp"
+  "image": "00d632b56f8c-689f3e2f9bb376ed6e4cce3e_stcharles.webp",
+  "chipName": "St. Charles",
+  "mapX": 75,
+  "mapY": 6.5,
+  "labelSide": "right"
 }

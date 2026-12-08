@@ -14,5 +14,11 @@
   "metro": true,
   "order": 3,
   "city": "Toledo",
-  "image": "303592c13fbc-68868fe8f384dd4d61fc622b_stanne.webp"
+  "image": "303592c13fbc-68868fe8f384dd4d61fc622b_stanne.webp",
+  "displayName": "Mercy Health St. Anne",
+  "facilityType": "Hospital",
+  "chipName": "St. Anne",
+  "mapX": 61,
+  "mapY": 12,
+  "labelSide": "left"
 }

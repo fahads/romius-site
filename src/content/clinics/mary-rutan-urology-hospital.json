@@ -1,0 +1,22 @@
+{
+  "name": "Mary Rutan Urology — Main Campus",
+  "slug": "mary-rutan-urology-hospital",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "address": "Mary Rutan Hospital, 205 E. Palmer Rd., Bellefontaine, OH 43311",
+  "phone": "937-593-0070",
+  "fax": "",
+  "website": "",
+  "mapUrl": "",
+  "northwest": false,
+  "order": 18,
+  "city": "Bellefontaine",
+  "image": "2d71a7a566be-689f51082a57d00b20b22804_maryrutan.webp",
+  "chipName": "Mary Rutan Hospital",
+  "mapX": 62,
+  "mapY": 79.5,
+  "labelSide": "right"
+}

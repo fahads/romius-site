@@ -20,5 +20,15 @@
     "Certifications": "American Board of Urology 2019",
     "Clinical Interests": "Robotic-assisted surgery, Urologic Cancers, Robotic Prostatectomy, Robotic Nephrectomy, Robotic Partial Nephrectomy, Robotic Nephroureterectomy, Robotic Cystectomy, Robotic Pyeloplasty, Robotic Ureteral Reconstruction"
   },
-  "homeImage": "/images/hesham-backdrop.webp"
+  "homeImage": "/images/hesham-backdrop.webp",
+  "displayName": "Dr. Hesham Mostafa",
+  "cardPhoto": "provider-card-hesham-mostafa.webp",
+  "sites": [
+    "romius-urology-main-office",
+    "mercy-health-st-vincent-urology",
+    "romius-urology-bowling-green",
+    "mercy-health-defiance-urology",
+    "mercy-health-st-ritas-urology",
+    "toledo-clinic-campus"
+  ]
 }

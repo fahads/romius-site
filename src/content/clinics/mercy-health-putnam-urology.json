@@ -14,5 +14,9 @@
   "northwest": false,
   "order": 11,
   "city": "Ottawa",
-  "image": "a075fa42ac7a-689f4ffee4776c29a240ece7_putnam.webp"
+  "image": "a075fa42ac7a-689f4ffee4776c29a240ece7_putnam.webp",
+  "chipName": "Putnam",
+  "mapX": 45.8,
+  "mapY": 43.4,
+  "labelSide": "right"
 }

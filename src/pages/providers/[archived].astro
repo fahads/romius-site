@@ -1,0 +1,31 @@
+---
+/*
+ * Redirect stubs for archived (previously published) provider profiles, so
+ * their old URLs keep resolving and forward visitors to the /providers
+ * directory. Active profiles are rendered by [...path].astro; drafts never
+ * had a public URL and are not included.
+ */
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const archived = await getCollection('providers', e => e.data.archived && !e.data.draft);
+  return archived.map(e => ({ params: { archived: e.data.slug } }));
+}
+const target = '/providers';
+const canonical = new URL(target, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our providers | RoMIUS Urology</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={canonical} />
+  <meta http-equiv="refresh" content={`0; url=${target}`} />
+</head>
+<body>
+  <main>
+    <p>This page has moved. <a href={target}>View our providers</a>.</p>
+  </main>
+</body>
+</html>

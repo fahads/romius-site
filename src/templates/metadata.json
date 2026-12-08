@@ -11,12 +11,12 @@
   },
   "clinic-locations": {
     "title": "Clinic Locations",
-    "description": "",
+    "description": "RoMIUS Institute clinic locations across northwest and west-central Ohio.",
     "image": ""
   },
   "surgery-locations": {
-    "title": "surgery-locations",
-    "description": "",
+    "title": "Surgery Locations",
+    "description": "RoMIUS Institute surgery locations across northwest and west-central Ohio.",
     "image": ""
   },
   "providers": {
@@ -57,6 +57,11 @@
   "detail_condition": {
     "title": "Romius Beta v2",
     "description": "",
+    "image": ""
+  },
+  "nwoir": {
+    "title": "Prostate Artery Embolization — NWO Interventional Radiology",
+    "description": "Prostate artery embolization for an enlarged prostate — outpatient, no general anesthetic, ejaculation preserved. NWO Interventional Radiology.",
     "image": ""
   }
 }

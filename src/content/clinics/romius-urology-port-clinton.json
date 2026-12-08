@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 6,
   "city": "Port Clinton",
-  "image": "479d507bee05-689f3e9bccbe22980d968939_magruder.webp"
+  "image": "479d507bee05-689f3e9bccbe22980d968939_magruder.webp",
+  "chipName": "Magruder",
+  "mapX": 94,
+  "mapY": 18.5,
+  "labelSide": "left"
 }

@@ -20,5 +20,12 @@
     "Certifications": "American Board of Urology 2012",
     "Clinical Interests": "Laparoscopy, Robotic-assisted surgery, Prostate Diseases, Kidney Stones, Urologic Cancers, Minimally Invasive Prostate and Kidney Surgery, Female Urology, Incontinence, Erectile Dysfunction.​"
   },
-  "homeImage": "/images/dino-backdrop.webp"
+  "homeImage": "/images/dino-backdrop.webp",
+  "displayName": "Dr. Dino Santacroce",
+  "cardPhoto": "provider-card-dino-santacroce.webp",
+  "sites": [
+    "romius-urology-main-office",
+    "mercy-health-st-charles-urology",
+    "romius-urology-bowling-green"
+  ]
 }

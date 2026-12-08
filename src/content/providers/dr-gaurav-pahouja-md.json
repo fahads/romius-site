@@ -1,0 +1,27 @@
+{
+  "name": "Gaurav Pahouja MD",
+  "slug": "dr-gaurav-pahouja-md",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Sun Dec 06 2026 16:34:41 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Sun Dec 06 2026 16:34:41 GMT+0000 (Coordinated Universal Time)",
+  "type": "Physician",
+  "location": "",
+  "bio": "",
+  "image": "gaurav-pahouja-md.webp",
+  "thumbnail": "gaurav-pahouja-md.webp",
+  "order": 23,
+  "education": {},
+  "displayName": "Dr. Gaurav Pahouja",
+  "cardPhoto": "provider-card-gaurav-pahouja.webp",
+  "sites": [
+    "grand-lake-urology",
+    "mary-rutan-urology",
+    "mary-rutan-urology-hospital",
+    "mary-rutan-urology-kenton",
+    "mary-rutan-urology-russells-point",
+    "wilson-health-urology",
+    "wayne-healthcare-urology"
+  ]
+}

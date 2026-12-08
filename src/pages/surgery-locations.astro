@@ -1,0 +1,219 @@
+---
+/*
+ * Surgery locations in the new design language (client design 2026-12-07).
+ * Every facility fact (name/displayName, address, city, phone, website, directions,
+ * photo, region, facility type, chip label, pin position) comes from the
+ * surgeryLocations collection. Counts and number words are derived from it.
+ * Reuses the /providers hero/selector/map styling (providers.css, .rh-pv) and the
+ * /clinic-locations card/panel styling (clinic-locations.css, .rh-cl); page-only
+ * rules live in surgery-locations.css (scoped under .rh-sl).
+ */
+import HomeLayout from '../layouts/HomeLayout.astro';
+import HomeHeader from '../components/HomeHeader.astro';
+import HomeFooter from '../components/HomeFooter.astro';
+import OhioMapSchematic from '../components/OhioMapSchematic.astro';
+import metadata from '../templates/metadata.json';
+import { content, asset, phoneLink } from '../lib/site';
+import { numberWord } from '../lib/home';
+import '../styles/providers.css';
+import '../styles/clinic-locations.css';
+import '../styles/surgery-locations.css';
+
+const meta = metadata['surgery-locations'];
+const data = await content();
+
+type Site = (typeof data.surgeryLocations)[number]['data'];
+const ASC = 'Ambulatory surgery center';
+/* Address already names the locality (ignoring punctuation, e.g. "St Marys" vs "St. Marys";
+   or its last segment sits inside the city, e.g. "Toledo" in "Downtown Toledo"): skip the "City, OH" line. */
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const hasCity = (c: Site) => {
+  if (!c.city) return false;
+  const addr = norm(c.address), city = norm(c.city), last = norm(c.address.split(',').pop() ?? '');
+  return addr.includes(city) || (c.address.includes(',') && !!last && city.includes(last));
+};
+const cityLine = (c: Site) => c.city ? `${c.city}, OH` : '';
+const directions = (c: Site) => c.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(hasCity(c) || !c.city ? c.address : `${c.address}, ${cityLine(c)}`);
+
+const sites = data.surgeryLocations.map(({ data: c }) => ({
+  ...c,
+  title: c.displayName || c.name,
+  type: c.facilityType || 'Hospital',
+  label: c.chipName || c.city || c.name,
+  region: c.northwest ? 'Northwest Ohio' : 'West Central Ohio',
+  cityLine: hasCity(c) ? '' : cityLine(c),
+  photo: c.image ? asset(c.image) : '',
+  directions: directions(c)
+}));
+const nw = sites.filter(c => c.northwest);
+const wc = sites.filter(c => !c.northwest);
+const total = sites.length;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const nAsc = (list: typeof sites) => list.filter(c => c.type === ASC).length;
+const pins = sites.filter(c => typeof c.mapX === 'number' && typeof c.mapY === 'number');
+/* Design opens the map on Mercy Health St. Vincent. */
+const initialPin = (pins.find(c => c.slug === 'mercy-health-st-vincent') ?? pins[0])?.slug;
+
+const regions = [
+  { key: 'nw', name: 'Northwest Ohio', list: nw,
+    title: 'Toledo, the lakeshore and the Maumee valley',
+    blurb: `${nw.length} sites from Port Clinton west to Paulding`,
+    desc: `${nw.length} surgical sites between Port Clinton and Paulding — ${plural(nw.length - nAsc(nw), 'hospital', 'hospitals')} and ${plural(nAsc(nw), 'ambulatory surgery center', 'ambulatory surgery centers')}.` },
+  { key: 'wc', name: 'West Central Ohio', list: wc,
+    title: 'Lima south to Greenville and Bellefontaine',
+    blurb: `${wc.length} sites from Lima south to Greenville and Bellefontaine`,
+    desc: `${nAsc(wc) ? `${wc.length} surgical sites` : plural(wc.length, 'hospital', 'hospitals')} across the rural counties, most within a half hour of home.` }
+];
+---
+<HomeLayout title={meta.title} description={meta.description}>
+  <HomeHeader current="/surgery-locations" />
+
+  <main id="main-content" tabindex="-1" class="rh-pv rh-cl rh-sl">
+    <section class="pv-hero" aria-labelledby="sl-title">
+      <div class="pv-hero__glow"></div>
+      <div class="rh-wrap pv-hero__inner">
+        <p class="pv-kicker pv-kicker--light">Surgery locations</p>
+        <h1 class="pv-hero__title" id="sl-title">{numberWord(total)} surgical sites, one standard of care.</h1>
+        <p class="pv-hero__lede">Our surgeons operate at hospitals and ambulatory surgery centers from Port Clinton and Toledo south to Greenville and Bellefontaine &mdash; so your procedure happens close to home, in a facility your care team already works in every week.</p>
+      </div>
+    </section>
+
+    <section class="pv-selector" aria-labelledby="sl-browse-title">
+      <div class="rh-wrap pv-selector__inner">
+        <div class="pv-sel-head">
+          <h2 class="pv-kicker pv-kicker--light" id="sl-browse-title">Browse surgical sites</h2>
+          <p class="pv-count" id="sl-count" aria-live="polite">{total} surgical sites across northwest and west-central Ohio</p>
+        </div>
+        <div class="pv-modes" role="tablist" aria-label="How to find a surgical site">
+          {regions.map((r, i) => (
+            <button class="pv-mode" type="button" role="tab" id={`sl-tab-${r.key}`} data-m={r.key} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`sl-pane-${r.key}`} tabindex={i === 0 ? undefined : '-1'}>
+              <span class="pv-mode__n">{r.name}</span>
+              <span class="pv-mode__d">{r.blurb}</span>
+            </button>
+          ))}
+          <button class="pv-mode" type="button" role="tab" id="sl-tab-map" data-m="map" aria-selected="false" aria-controls="sl-pane-map" tabindex="-1">
+            <span class="pv-mode__n">By visual map</span>
+            <span class="pv-mode__d">Find the surgical site nearest you on the map</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    {regions.map((r, i) => (
+      <section class="cl-region" id={`sl-pane-${r.key}`} role="tabpanel" aria-labelledby={`sl-tab-${r.key}`} hidden={i !== 0}>
+        <div class="rh-wrap cl-region__inner">
+          <div class="pv-sect-head">
+            <div>
+              <p class="pv-kicker">{r.name}</p>
+              <h2>{r.title}</h2>
+            </div>
+            <p>{r.desc}</p>
+          </div>
+          <ul class="cl-grid location-grid">
+            {r.list.map(c => (
+              <li class="cl-loc w-dyn-item" id={`loc-${c.slug}`}>
+                <div class="cl-ph">
+                  {c.photo
+                    ? <img src={c.photo} alt={c.title} width="800" height="450" loading="lazy" decoding="async" />
+                    : <span>{c.city || c.title}</span>}
+                </div>
+                <div class="cl-bd">
+                  {c.city && <p class="cl-cty">{c.city}</p>}
+                  <h3 class="cl-nm">{c.title}</h3>
+                  <address>{c.address}{c.cityLine && <><br />{c.cityLine}</>}</address>
+                  {c.phone && <p class="cl-tel"><b>Tel</b><a href={phoneLink(c.phone)}>{c.phone}</a></p>}
+                  <p class="cl-team"><span class="rh-sr">Facility type: </span>{c.type}</p>
+                  <p class="cl-lk">
+                    <a href={c.directions} target="_blank" rel="noopener">Directions<span class="rh-sr"> to {c.title} (opens in a new tab)</span></a>
+                    {c.website && <a href={c.website} target="_blank" rel="noopener">Facility site<span class="rh-sr"> for {c.title} (opens in a new tab)</span></a>}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <section class="cl-map" id="sl-pane-map" role="tabpanel" aria-labelledby="sl-tab-map" hidden>
+      <div class="rh-wrap cl-map__inner">
+        <div class="cl-map__head">
+          <p class="pv-kicker pv-kicker--light">Our footprint</p>
+          <h2>Every surgical site on one map</h2>
+          <p class="pv-maphint">{numberWord(pins.length)} surgical sites plotted across the service area. Select one for its address, phone number and what kind of facility it is.</p>
+        </div>
+        <div class="pv-map-grid">
+          <div>
+            <div class="pv-plot" role="group" aria-label="Surgical sites map">
+              <OhioMapSchematic />
+              {pins.map(c => (
+                <button class={`pv-pin${c.labelSide === 'left' ? ' pv-pin--l' : ''}`} type="button" data-p={c.slug} aria-pressed={c.slug === initialPin ? 'true' : 'false'} aria-controls="sl-detail" style={`left:${c.mapX}%;top:${c.mapY}%`}>
+                  <i aria-hidden="true"></i><b>{c.label}</b>
+                </button>
+              ))}
+            </div>
+            <p class="pv-plotnote">Schematic of the service area, drawn to scale. Addresses and phone numbers are as published; pin positions are projected from each facility’s street address, so they are close but not survey-accurate. Several Toledo-area sites sit within a mile or two of one another and have been nudged apart so their labels stay readable.</p>
+          </div>
+          <div class="cl-detail" id="sl-detail">
+            {pins.map(c => (
+              <div class="cl-site" data-site={c.slug} hidden={c.slug !== initialPin}>
+                {c.photo && <img src={c.photo} alt={c.title} width="800" height="450" loading="lazy" decoding="async" />}
+                <h3>{c.title}</h3>
+                <p class="cl-reg">{c.region}</p>
+                <address>
+                  <span>{c.address}</span>
+                  {c.cityLine && <span>{c.cityLine}</span>}
+                  {c.phone && <a href={phoneLink(c.phone)}>{c.phone}</a>}
+                </address>
+                <a class="cl-dirbtn" href={c.directions} target="_blank" rel="noopener">Get directions<span class="rh-sr"> to {c.title} (opens in a new tab)</span></a>
+                <p class="cl-who"><b>Facility</b>{c.type}{c.website && <><br /><a class="sl-site-link" href={c.website} target="_blank" rel="noopener">Facility website<span class="rh-sr"> for {c.title} (opens in a new tab)</span></a></>}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <HomeFooter />
+</HomeLayout>
+
+<script>
+  /* Surgery locations: region/map mode tabs and map pins. */
+  const root = document.querySelector<HTMLElement>('.rh-sl');
+  if (root) {
+    const modes = Array.from(root.querySelectorAll<HTMLButtonElement>('.pv-mode'));
+    const pins = Array.from(root.querySelectorAll<HTMLButtonElement>('.pv-pin'));
+    const sites = Array.from(root.querySelectorAll<HTMLElement>('.cl-site'));
+
+    const setMode = (m: string, focus = false) => {
+      modes.forEach(t => {
+        const on = t.dataset.m === m;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+        if (on && focus) t.focus();
+      });
+    };
+    modes.forEach((t, i) => {
+      t.addEventListener('click', () => setMode(t.dataset.m!));
+      t.addEventListener('keydown', e => {
+        let n = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % modes.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + modes.length) % modes.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = modes.length - 1;
+        if (n < 0) return;
+        e.preventDefault();
+        setMode(modes[n].dataset.m!, true);
+      });
+    });
+
+    const show = (key: string) => {
+      sites.forEach(s => { s.hidden = s.dataset.site !== key; });
+      pins.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.p === key)));
+    };
+    pins.forEach(p => p.addEventListener('click', () => show(p.dataset.p!)));
+  }
+</script>

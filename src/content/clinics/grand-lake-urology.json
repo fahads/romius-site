@@ -14,5 +14,9 @@
   "northwest": false,
   "order": 14,
   "city": "St Mary's",
-  "image": "c6d6f176aaee-689f5066e95a5c3bee7efa74_grandlake.webp"
+  "image": "c6d6f176aaee-689f5066e95a5c3bee7efa74_grandlake.webp",
+  "chipName": "Grand Lake",
+  "mapX": 30.9,
+  "mapY": 72.8,
+  "labelSide": "right"
 }

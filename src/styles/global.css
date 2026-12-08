@@ -2,3 +2,6 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+/* The homepage uses its own scoped stylesheet (src/styles/home.css); keep its markup/script out of the shared utility scan. */
+@source not "../pages/index.astro";
+@source not "../layouts/HomeLayout.astro";

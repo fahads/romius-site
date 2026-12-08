@@ -14,5 +14,11 @@
   "metro": true,
   "order": 2,
   "city": "Toledo",
-  "image": "1bc88611ac2c-68868ebfe86dfdfbedfcd760_regencyPark.webp"
+  "image": "1bc88611ac2c-68868ebfe86dfdfbedfcd760_regencyPark.webp",
+  "displayName": "Surgery Center at Regency",
+  "facilityType": "Ambulatory surgery center",
+  "chipName": "Regency",
+  "mapX": 63,
+  "mapY": 7.6,
+  "labelSide": "right"
 }

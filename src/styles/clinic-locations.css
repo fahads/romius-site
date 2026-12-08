@@ -1,0 +1,59 @@
+/*
+ * Clinic locations (client design 2026-12-07). Imported only by
+ * src/pages/clinic-locations.astro, whose main element is `.rh-pv.rh-cl`:
+ * the hero, selector, map plot and pins reuse providers.css (scoped under
+ * .rh-pv); everything below is scoped under `.rh-cl`.
+ * Design accent mapping: rust = --rh-gold, gold = --rh-gold-light.
+ */
+
+/* Without JavaScript the tabs are hidden (providers.css): list both regions, skip the map. */
+html:not(.rh-js) .rh-cl .cl-region[hidden] { display: block !important; }
+html:not(.rh-js) .rh-cl .cl-map { display: none !important; }
+
+/* Region card grid */
+.rh-cl .cl-region__inner { padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(36px, 5vw, 64px); }
+.rh-cl .cl-region + .cl-region { border-top: 1px solid var(--rh-line); }
+.rh-cl .cl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: clamp(18px, 2.2vw, 28px); }
+.rh-cl .cl-loc { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--rh-line); border-radius: 2px; overflow: hidden; transition: box-shadow 0.35s ease, border-color 0.35s ease; }
+.rh-cl .cl-loc:hover { border-color: #cfc9bb; box-shadow: 0 16px 36px -26px rgba(13, 31, 60, 0.5); }
+.rh-cl .cl-ph { position: relative; width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(140deg, #17305a 0%, var(--rh-deep) 100%); overflow: hidden; }
+.rh-cl .cl-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rh-cl .cl-ph span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 16px; text-align: center; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(220, 160, 99, 0.85); }
+.rh-cl .cl-bd { padding: 20px clamp(16px, 1.6vw, 22px) 22px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.rh-cl .cl-cty { font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rh-gold); }
+.rh-cl .cl-nm { font-size: clamp(17px, 1.5vw, 19px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--rh-navy); }
+.rh-cl .cl-loc address { font-style: normal; font-size: 14.5px; line-height: 1.55; font-weight: 300; color: var(--rh-muted); overflow-wrap: anywhere; }
+.rh-cl .cl-tel { font-size: 14.5px; font-weight: 300; color: var(--rh-navy); font-variant-numeric: tabular-nums; }
+.rh-cl .cl-tel a { display: inline-block; padding: 3px 0; color: var(--rh-navy); }
+.rh-cl .cl-tel a:hover { color: var(--rh-gold); }
+.rh-cl .cl-tel b { font-weight: 400; color: var(--rh-quiet); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
+.rh-cl .cl-team { font-size: 13.5px; line-height: 1.55; font-weight: 300; color: var(--rh-quiet); }
+.rh-cl .cl-lk { margin-top: auto; padding-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.rh-cl .cl-lk a { display: inline-block; padding: 6px 0 3px; color: var(--rh-navy); border-bottom: 1px solid var(--rh-line); font-weight: 500; }
+.rh-cl .cl-lk a:hover { color: var(--rh-gold); border-bottom-color: var(--rh-gold); }
+
+/* Map mode */
+.rh-cl .cl-map { background: var(--rh-deep); color: #fff; }
+.rh-cl .cl-map :focus-visible { outline-color: var(--rh-gold-light); }
+.rh-cl .cl-map__inner { padding-top: clamp(32px, 4vw, 56px); padding-bottom: clamp(32px, 4vw, 56px); }
+.rh-cl .cl-map__head { margin-bottom: clamp(18px, 2.2vw, 26px); }
+.rh-cl .cl-map__head h2 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; margin-top: 6px; color: #fff; }
+.rh-cl .cl-map__head .pv-maphint { margin: 12px 0 0; }
+.rh-cl .cl-detail { border-top: 1px solid rgba(199, 124, 52, 0.34); padding-top: 20px; min-width: 0; }
+.rh-cl .cl-site img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2px; display: block; margin-bottom: 18px; background: #16294a; }
+.rh-cl .cl-site h3 { font-size: clamp(21px, 2.2vw, 27px); line-height: 1.2; font-weight: 300; letter-spacing: -0.015em; color: #fff; }
+.rh-cl .cl-reg { margin-top: 8px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rh-gold-light); }
+.rh-cl .cl-site address { display: flex; flex-direction: column; gap: 3px; margin-top: 16px; font-style: normal; font-size: 15.5px; line-height: 1.55; font-weight: 300; color: rgba(255, 255, 255, 0.72); overflow-wrap: anywhere; }
+.rh-cl .cl-site address a { color: var(--rh-gold-light); align-self: flex-start; padding: 4px 0; }
+.rh-cl .cl-site address a:hover { color: #fff; }
+.rh-cl a.cl-dirbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; margin-top: 18px; border-radius: 999px; background: #fff; color: var(--rh-navy); font-size: 14px; font-weight: 600; transition: background 0.25s ease; }
+.rh-cl a.cl-dirbtn:hover { background: var(--rh-gold-light); }
+.rh-cl .cl-who { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 14.5px; line-height: 1.6; font-weight: 300; color: rgba(255, 255, 255, 0.7); }
+.rh-cl .cl-who b { display: block; font-weight: 500; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin-bottom: 7px; }
+
+@media (max-width: 480px) {
+  .rh-cl .cl-map__inner { padding-left: calc(var(--rh-pad-x) / 2); padding-right: calc(var(--rh-pad-x) / 2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rh-cl *, .rh-cl *::before, .rh-cl *::after { transition: none !important; animation: none !important; }
+}
