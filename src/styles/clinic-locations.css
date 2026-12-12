@@ -11,9 +11,9 @@ html:not(.rh-js) .rh-cl .cl-region[hidden] { display: block !important; }
 html:not(.rh-js) .rh-cl .cl-map { display: none !important; }
 
 /* Region card grid */
-.rh-cl .cl-region__inner { padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(36px, 5vw, 64px); }
+.rh-cl .cl-region__inner { padding-top: var(--rh-section-y-md); padding-bottom: var(--rh-section-y-md); }
 .rh-cl .cl-region + .cl-region { border-top: 1px solid var(--rh-line); }
-.rh-cl .cl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: clamp(18px, 2.2vw, 28px); }
+.rh-cl .cl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: var(--rh-gutter); }
 .rh-cl .cl-loc { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--rh-line); border-radius: 2px; overflow: hidden; transition: box-shadow 0.35s ease, border-color 0.35s ease; }
 .rh-cl .cl-loc:hover { border-color: #cfc9bb; box-shadow: 0 16px 36px -26px rgba(13, 31, 60, 0.5); }
 .rh-cl .cl-ph { position: relative; width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(140deg, #17305a 0%, var(--rh-deep) 100%); overflow: hidden; }
@@ -51,7 +51,7 @@ html:not(.rh-js) .rh-cl .cl-map { display: none !important; }
 .rh-cl .cl-who { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 14.5px; line-height: 1.6; font-weight: 300; color: rgba(255, 255, 255, 0.7); }
 .rh-cl .cl-who b { display: block; font-weight: 500; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin-bottom: 7px; }
 
-@media (max-width: 480px) {
+@media (max-width: 479px) {
   .rh-cl .cl-map__inner { padding-left: calc(var(--rh-pad-x) / 2); padding-right: calc(var(--rh-pad-x) / 2); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@
 :focus-visible { outline: 3px solid #b07017; outline-offset: 4px; }
 .skip-link {position:fixed;left:1rem;top:-10rem;padding:1rem;background:white;color:#111;z-index:9999;}
 .skip-link:focus {top:1rem;}
-.location-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;}
+.location-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.667vw,2rem);}
 .location-grid::before,.location-grid::after {display:none;}
 .location-grid>.w-col {width:auto;float:none;padding:0;min-width:0;}
 .location-grid .job-cta {height:100%;}
@@ -12,6 +12,10 @@
 .careers-jobs-item-title .post-author-image {object-fit:cover;}
 .text-size-large {white-space:pre-line;}
 .w-richtext {overflow-wrap:anywhere;}
+/* Fluid page gutter for the legacy (Webflow) pages: the same container pattern as the new design
+   (.container-* max-width, centered) with side padding that shrinks progressively from 4rem at
+   >=1200px to 1.5rem on phones instead of Webflow's fixed 4 / 3 / 2.5 / 1.5rem steps. */
+.padding-global {padding-left:clamp(1.5rem,5.334vw,4rem);padding-right:clamp(1.5rem,5.334vw,4rem);}
 .accordion summary {cursor:pointer;list-style:none;}
 .accordion summary::-webkit-details-marker {display:none;}
 .accordion[open] .accordion-icon {transform:rotate(45deg);}
@@ -29,7 +33,8 @@
 .contact-close {position:absolute;right:12px;top:12px;z-index:10;background:white;color:#222;border:1px solid #777;padding:8px 16px;cursor:pointer;}
 .job-sidebar .image-cover {max-height:700px;object-fit:cover;}
 @media(max-width:991px){.location-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.mobile-menu-toggle{display:block;}}
-@media(max-width:600px){.location-grid{grid-template-columns:1fr;}.contact-slide-button{max-width:45vw;}}
+@media(max-width:600px){.contact-slide-button{max-width:45vw;}}
+@media(max-width:479px){.location-grid{grid-template-columns:minmax(0,1fr);}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important;}}
 /* Stable image boxes avoid zero-height lazy-loaded portraits. */
 .team-item-image-wrapper {aspect-ratio: 1 / 1.15;}

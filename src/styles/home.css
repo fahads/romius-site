@@ -4,6 +4,23 @@
  * `rh` body class or an `rh-` prefixed class so nothing can leak to other pages.
  * Fonts: Poppins (SIL Open Font License), latin subset, weights 300–600, from the
  * client's design package.
+ *
+ * Responsive layout system (shared by every HomeLayout page: /, /about, /providers,
+ * /clinic-locations, /surgery-locations, /nwoir):
+ * - One centered container, .rh-wrap: max-width var(--rh-max) (1440px) with fluid
+ *   clamp() side padding (--rh-pad-x), so exterior margins shrink progressively.
+ * - Fluid vertical rhythm tokens (--rh-section-y*, --rh-gutter) shrink section
+ *   spacing and gutters with the viewport instead of jumping at breakpoints.
+ * - Grid tracks use minmax(0, 1fr) / min() so columns narrow before they wrap.
+ * - Shared breakpoint ladder (max-width queries use the value minus 1px):
+ *     1440  container max width (wider screens only grow the outer margin)
+ *     1200  desktop nav row ↔ menu button (1199)
+ *     1024  large-tablet column step-downs (1023)
+ *      768  tablet → phone: two-column splits stack (767)
+ *      480  small-phone tightening (479)
+ *      360  minimum supported width (no rules needed below it)
+ *   Page stylesheets (about/providers/clinic-locations/surgery-locations/nwoir) use
+ *   the same ladder. The legacy Webflow pages keep Webflow's own 992/768/480 steps.
  */
 @font-face { font-family: 'RH Poppins'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/home/poppins-latin-300.woff2') format('woff2'); }
 @font-face { font-family: 'RH Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/home/poppins-latin-400.woff2') format('woff2'); }
@@ -20,7 +37,13 @@ body.rh {
   --rh-line: #e2ded4;
   --rh-muted: #4a5a72;
   --rh-quiet: #5b6880;
+  --rh-max: 1440px;
   --rh-pad-x: clamp(20px, 4vw, 64px);
+  --rh-section-y: clamp(48px, 6vw, 88px);
+  --rh-section-y-lg: clamp(48px, 6vw, 96px);
+  --rh-section-y-md: clamp(36px, 5vw, 64px);
+  --rh-section-y-sm: clamp(40px, 5vw, 72px);
+  --rh-gutter: clamp(18px, 2.2vw, 28px);
   --rh-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   margin: 0;
   background: var(--rh-paper);
@@ -30,7 +53,6 @@ body.rh {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
 }
 .rh *, .rh *::before, .rh *::after { box-sizing: border-box; }
 /* Element resets carry zero class specificity so component classes always win. */
@@ -51,7 +73,7 @@ body.rh {
 .rh-skip { position: fixed; left: 16px; top: -100px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: #fff; color: var(--rh-navy); font-weight: 500; box-shadow: 0 6px 20px rgba(11, 26, 51, 0.3); }
 .rh-skip:focus { top: 12px; }
 
-.rh-wrap { max-width: 1440px; margin: 0 auto; padding-left: var(--rh-pad-x); padding-right: var(--rh-pad-x); }
+.rh-wrap { width: 100%; max-width: var(--rh-max); margin: 0 auto; padding-left: var(--rh-pad-x); padding-right: var(--rh-pad-x); }
 .rh-line { display: block; width: 24px; height: 1px; background: currentColor; flex: none; }
 .rh-line--lg { width: 28px; background: var(--rh-gold); }
 
@@ -151,7 +173,7 @@ body.rh {
 @keyframes rh-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Quick links */
-.rh-quick { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(40px, 5vw, 72px); }
+.rh-quick { padding-top: var(--rh-section-y-sm); padding-bottom: var(--rh-section-y-sm); }
 .rh-quick__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rh-line); }
 .rh a.rh-ql { position: relative; overflow: hidden; isolation: isolate; background: var(--rh-deep); padding: 38px 30px 32px; display: flex; flex-direction: column; gap: 10px; min-height: 260px; justify-content: flex-end; color: #fff; transition: box-shadow 420ms ease; }
 .rh a.rh-ql:hover { color: #fff; box-shadow: 0 18px 40px -26px rgba(13, 31, 60, 0.55); }
@@ -171,12 +193,12 @@ body.rh {
 .rh-ql__cta { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rh-gold-light); }
 
 /* Bands and splits */
-.rh-band { padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(48px, 6vw, 88px); }
+.rh-band { padding-top: var(--rh-section-y); padding-bottom: var(--rh-section-y); }
 .rh-band--beige { background: var(--rh-beige); border-top: 1px solid var(--rh-line); border-bottom: 1px solid var(--rh-line); }
 .rh-band--white { background: #fff; border-top: 1px solid var(--rh-line); }
 .rh-band--paper { background: var(--rh-paper); }
 .rh-band--rule { border-top: 1px solid var(--rh-line); }
-.rh-band--navy { background: var(--rh-navy); color: #fff; padding-top: clamp(48px, 6vw, 96px); padding-bottom: clamp(48px, 6vw, 96px); }
+.rh-band--navy { background: var(--rh-navy); color: #fff; padding-top: var(--rh-section-y-lg); padding-bottom: var(--rh-section-y-lg); }
 .rh-band--deep { background: var(--rh-deep); color: #fff; }
 .rh-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: clamp(32px, 5vw, 68px); align-items: center; }
 .rh-split > * { min-width: 0; }
@@ -222,7 +244,7 @@ body.rh {
 
 /* Conditions */
 .rh-cond__title { margin-bottom: 28px; }
-.rh-cond__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.4vw, 18px); margin-bottom: clamp(32px, 4vw, 48px); }
+.rh-cond__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-bottom: clamp(32px, 4vw, 48px); }
 .rh-cond__toggle { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; font-weight: 500; font-size: clamp(24px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; padding: clamp(22px, 4vw, 52px) clamp(14px, 3vw, 40px); border-radius: 8px; border: 1px solid var(--rh-line); background: var(--rh-paper); color: var(--rh-navy); transition: background 320ms ease, color 320ms ease, border-color 320ms ease; }
 .rh-cond__toggle:hover { border-color: var(--rh-navy); }
 .rh-cond__toggle[aria-expanded='true'] { background: var(--rh-navy); color: #fff; border-color: var(--rh-navy); }
@@ -257,7 +279,7 @@ body.rh {
 .rh-band--navy .rh-btn--md { min-height: 48px; padding: 10px 24px; font-size: 14.5px; }
 
 /* Team */
-.rh-band--paper:has(.rh-team__track) { padding-top: clamp(48px, 6vw, 96px); padding-bottom: clamp(48px, 6vw, 96px); }
+.rh-band--paper:has(.rh-team__track) { padding-top: var(--rh-section-y-lg); padding-bottom: var(--rh-section-y-lg); }
 .rh-team__title { max-width: 14ch; line-height: 1.1; }
 .rh-team__track { gap: 18px; padding-bottom: 8px; }
 .rh-team__item { flex: 0 0 auto; width: clamp(190px, 22vw, 236px); scroll-snap-align: start; }
@@ -331,11 +353,20 @@ body.rh {
 .rh .rh-footer__nav a:hover { color: var(--rh-gold-light); }
 .rh-footer__copy { font-size: 13px; color: rgba(255, 255, 255, 0.62); }
 
-/* Responsive */
-@media (max-width: 899px) { .rh-quick__grid { grid-template-columns: minmax(0, 1fr); } .rh a.rh-ql { min-height: 230px; } }
-@media (max-width: 1023px) { .rh-partners { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 639px) { .rh-partners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Responsive (shared ladder: 1199 / 1023 / 767 / 479) */
+@media (max-width: 1023px) {
+  .rh-partners { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rh a.rh-ql { padding-left: clamp(20px, 2.6vw, 30px); padding-right: clamp(20px, 2.6vw, 30px); }
+  .rh-ql__num { left: clamp(20px, 2.6vw, 30px); }
+}
 @media (max-width: 767px) {
+  .rh-quick__grid { grid-template-columns: minmax(0, 1fr); }
+  .rh a.rh-ql { min-height: 230px; }
+  .rh-partners { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Two-column splits stack; their photos switch from fixed heights to a stable 4:3 frame. */
+  .rh-split { grid-template-columns: minmax(0, 1fr); }
+  .rh-who__img { height: auto; aspect-ratio: 3 / 2; }
+  .rh-review__img, .rh-contact__img { height: auto; aspect-ratio: 4 / 3; }
   .rh-cond__list { columns: 1; }
   .rh-cond__media { aspect-ratio: 1 / 1; }
   .rh-head__side { max-width: none; width: 100%; }
