@@ -14,5 +14,11 @@
   "metro": false,
   "order": 15,
   "city": "Bellefontaine",
-  "image": "1b710e0ed2e2-689bf83ad157d55a9181a6e9_bellefontaine.webp"
+  "image": "1b710e0ed2e2-689bf83ad157d55a9181a6e9_bellefontaine.webp",
+  "displayName": "Mary Rutan Hospital",
+  "facilityType": "Hospital",
+  "chipName": "Mary Rutan",
+  "mapX": 62,
+  "mapY": 79.5,
+  "labelSide": "right"
 }

@@ -11,7 +11,7 @@
   "bio": "",
   "image": "",
   "thumbnail": "2ef1e401f7ee-692287b8336d232181a0d2e8_kali.webp",
-  "order": 11,
+  "order": 10,
   "education": {
     "Bachelor's": "",
     "MD Degree": "",
@@ -19,5 +19,12 @@
     "Residency": "",
     "Certifications": "",
     "Clinical Interests": ""
-  }
+  },
+  "displayName": "Kali Stidham",
+  "cardPhoto": "provider-card-kali-stidham.webp",
+  "sites": [
+    "romius-urology-main-office",
+    "mercy-health-st-charles-urology",
+    "romius-urology-bowling-green"
+  ]
 }

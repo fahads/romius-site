@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 5,
   "city": "Toledo",
-  "image": "312c9e5c97a2-689f3e415bbb9dfa6a2c9421_stvincent.webp"
+  "image": "312c9e5c97a2-689f3e415bbb9dfa6a2c9421_stvincent.webp",
+  "chipName": "St. Vincent",
+  "mapX": 67.8,
+  "mapY": 13.5,
+  "labelSide": "right"
 }

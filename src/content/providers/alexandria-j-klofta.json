@@ -19,5 +19,14 @@
     "Residency": "",
     "Certifications": "",
     "Clinical Interests": ""
-  }
+  },
+  "displayName": "Alexandria J. Klofta",
+  "cardPhoto": "provider-card-alexandria-j-klofta.webp",
+  "sites": [
+    "mercy-health-putnam-urology",
+    "mercy-health-delphos-urology",
+    "mercy-health-st-ritas-urology",
+    "mercy-health-celina-urology",
+    "wilson-health-urology"
+  ]
 }

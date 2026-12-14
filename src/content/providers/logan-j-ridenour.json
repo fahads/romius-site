@@ -19,5 +19,12 @@
     "Residency": "",
     "Certifications": "",
     "Clinical Interests": ""
-  }
+  },
+  "displayName": "Logan J. Ridenour",
+  "cardPhoto": "provider-card-logan-j-ridenour.webp",
+  "sites": [
+    "mercy-health-putnam-urology",
+    "mercy-health-st-ritas-urology",
+    "grand-lake-urology"
+  ]
 }

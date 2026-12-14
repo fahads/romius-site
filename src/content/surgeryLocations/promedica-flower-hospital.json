@@ -14,5 +14,11 @@
   "metro": false,
   "order": 4,
   "city": "Sylvania",
-  "image": "a3fedee8a478-6895526c9342359e1f4df1fe_sylvania_hospital.webp"
+  "image": "a3fedee8a478-6895526c9342359e1f4df1fe_sylvania_hospital.webp",
+  "displayName": "ProMedica Flower Hospital",
+  "facilityType": "Hospital",
+  "chipName": "Flower",
+  "mapX": 57,
+  "mapY": 7.6,
+  "labelSide": "left"
 }

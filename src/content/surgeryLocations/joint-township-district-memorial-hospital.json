@@ -14,5 +14,11 @@
   "metro": false,
   "order": 13,
   "city": "St. Marys",
-  "image": "1e8395c94acf-68869d6540d710d7fc9b7ded_joint.webp"
+  "image": "1e8395c94acf-68869d6540d710d7fc9b7ded_joint.webp",
+  "displayName": "Joint Township District Memorial Hospital",
+  "facilityType": "Hospital",
+  "chipName": "Joint Township",
+  "mapX": 31.7,
+  "mapY": 69.7,
+  "labelSide": "left"
 }

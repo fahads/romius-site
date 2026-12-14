@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 9,
   "city": "Paulding",
-  "image": "65e88bde0aa2-689f4f755f532a6a72257ffb_paulding.webp"
+  "image": "65e88bde0aa2-689f4f755f532a6a72257ffb_paulding.webp",
+  "chipName": "Paulding",
+  "mapX": 22.1,
+  "mapY": 36.7,
+  "labelSide": "right"
 }

@@ -14,5 +14,10 @@
   "metro": true,
   "order": 11,
   "city": "Defiance",
-  "image": "606f99dc810f-6886961c49596497c6903ae5_mercyDefiance.webp"
+  "image": "606f99dc810f-6886961c49596497c6903ae5_mercyDefiance.webp",
+  "facilityType": "Hospital",
+  "chipName": "Mercy Defiance",
+  "mapX": 33,
+  "mapY": 28.7,
+  "labelSide": "left"
 }

@@ -14,5 +14,9 @@
   "northwest": false,
   "order": 12,
   "city": "Delphos",
-  "image": "9d52c650b7f4-689f50267bbdee5d16130b9a_delphons.webp"
+  "image": "9d52c650b7f4-689f50267bbdee5d16130b9a_delphons.webp",
+  "chipName": "Delphos",
+  "mapX": 33.8,
+  "mapY": 53.2,
+  "labelSide": "left"
 }

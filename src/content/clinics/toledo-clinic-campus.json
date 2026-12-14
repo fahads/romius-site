@@ -1,0 +1,22 @@
+{
+  "name": "Toledo Clinic Campus",
+  "slug": "toledo-clinic-campus",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Mon Dec 07 2026 02:00:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Mon Dec 07 2026 02:00:00 GMT+0000 (Coordinated Universal Time)",
+  "address": "4235 Secor Rd, Bldg 3, Flr 3",
+  "phone": "419-725-6850",
+  "fax": "",
+  "website": "",
+  "mapUrl": "",
+  "northwest": true,
+  "order": 0,
+  "city": "Toledo",
+  "image": "",
+  "chipName": "Toledo Clinic Campus",
+  "mapX": 64.5,
+  "mapY": 4,
+  "labelSide": "left"
+}

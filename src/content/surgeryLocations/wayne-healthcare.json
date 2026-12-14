@@ -1,0 +1,23 @@
+{
+  "name": "Wayne HealthCare",
+  "slug": "wayne-healthcare",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Mon Dec 07 2026 03:00:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Mon Dec 07 2026 03:00:00 GMT+0000 (Coordinated Universal Time)",
+  "address": "835 Sweitzer St, Greenville",
+  "phone": "(937) 548-1141",
+  "website": "https://www.waynehealthcare.org/",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=835+Sweitzer+St,+Greenville,+OH+45331",
+  "northwest": false,
+  "metro": false,
+  "order": 16,
+  "city": "Greenville",
+  "image": "",
+  "facilityType": "Hospital",
+  "chipName": "Wayne HealthCare",
+  "mapX": 20.3,
+  "mapY": 94.3,
+  "labelSide": "right"
+}

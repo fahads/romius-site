@@ -1,0 +1,24 @@
+{
+  "name": "Jennifer Rittenhouse",
+  "slug": "jennifer-rittenhouse",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Sun Dec 06 2026 22:15:00 GMT+0000 (Coordinated Universal Time)",
+  "type": "NP",
+  "location": "",
+  "bio": "",
+  "image": "provider-card-jennifer-rittenhouse.webp",
+  "thumbnail": "provider-card-jennifer-rittenhouse.webp",
+  "order": 26,
+  "education": {},
+  "displayName": "Jennifer Rittenhouse",
+  "cardPhoto": "provider-card-jennifer-rittenhouse.webp",
+  "sites": [
+    "mercy-health-henry-county-urology",
+    "mercy-health-defiance-urology",
+    "paulding-county-hospital-urology",
+    "mercy-health-st-ritas-urology"
+  ]
+}

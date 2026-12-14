@@ -14,5 +14,9 @@
   "northwest": false,
   "order": 13,
   "city": "Celina",
-  "image": "2c1f518c69c7-689f5053a8af73f32465fd25_celina.webp"
+  "image": "2c1f518c69c7-689f5053a8af73f32465fd25_celina.webp",
+  "chipName": "Celina",
+  "mapX": 23.9,
+  "mapY": 67.3,
+  "labelSide": "left"
 }

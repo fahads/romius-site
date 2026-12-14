@@ -14,5 +14,9 @@
   "northwest": true,
   "order": 7,
   "city": "Defiance",
-  "image": "606f99dc810f-6886961c49596497c6903ae5_mercyDefiance.webp"
+  "image": "606f99dc810f-6886961c49596497c6903ae5_mercyDefiance.webp",
+  "chipName": "Mercy Defiance",
+  "mapX": 33.1,
+  "mapY": 28.6,
+  "labelSide": "left"
 }

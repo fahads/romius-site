@@ -14,5 +14,9 @@
   "northwest": false,
   "order": 15,
   "city": "Sidney",
-  "image": "c28f640ee72a-689f50953880c9bac6252125_wilson.webp"
+  "image": "c28f640ee72a-689f50953880c9bac6252125_wilson.webp",
+  "chipName": "Wilson Health",
+  "mapX": 40.5,
+  "mapY": 84,
+  "labelSide": "left"
 }

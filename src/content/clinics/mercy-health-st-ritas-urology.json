@@ -14,5 +14,9 @@
   "northwest": false,
   "order": 10,
   "city": "Lima",
-  "image": "6f31d286ef90-689f4fd78aad61547c5dac40_stritas.webp"
+  "image": "6f31d286ef90-689f4fd78aad61547c5dac40_stritas.webp",
+  "chipName": "St. Rita's",
+  "mapX": 42.7,
+  "mapY": 58.5,
+  "labelSide": "right"
 }

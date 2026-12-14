@@ -14,5 +14,11 @@
   "metro": true,
   "order": 1,
   "city": "Toledo",
-  "image": "d7bfd134458c-68868e216aa97547b75192f6_toledoAmbulatory.webp"
+  "image": "d7bfd134458c-68868e216aa97547b75192f6_toledoAmbulatory.webp",
+  "displayName": "Toledo Clinic Ambulatory Surgery Center",
+  "facilityType": "Ambulatory surgery center",
+  "chipName": "Toledo Clinic",
+  "mapX": 68,
+  "mapY": 12,
+  "labelSide": "right"
 }
