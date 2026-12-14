@@ -6,6 +6,25 @@
  * additions below are scoped under `.rh-sl`.
  */
 
+/*
+ * Soft-UI (client request 2026-12): this page states the shared radius tokens from
+ * tokens.css explicitly, so it keeps the rounded system even if the shared
+ * providers/clinic styles change. Scoped to .rh-sl only.
+ */
+/* Mode tabs (Northwest / West Central / By visual map): pill-shaped. */
+.rh-sl .pv-mode { border-radius: var(--rh-r-pill); }
+/* Region cards and their photo / placeholder tiles: 22px corners, image clipped by the card. */
+.rh-sl .cl-loc { border-radius: var(--rh-r-lg); overflow: hidden; }
+.rh-sl .cl-ph { border-radius: var(--rh-r-lg) var(--rh-r-lg) 0 0; }
+/* Map detail panel: rounded with a subtle 1px outline; its facility photo keeps 22px corners. */
+.rh-sl .cl-detail { border: 1px solid rgba(220, 160, 99, 0.3); border-radius: var(--rh-r-lg); padding: clamp(16px, 2vw, 24px); background: rgba(255, 255, 255, 0.03); }
+.rh-sl .cl-site img { border-radius: var(--rh-r-lg); }
+/* Buttons and pins: pill. Map shields: small rounded-square badges. */
+.rh-sl a.cl-dirbtn, .rh-sl .pv-pin { border-radius: var(--rh-r-pill); }
+.rh-sl .pv-shield { border-radius: 6px; }
+/* Card links (Directions / Facility site) get a pill-shaped focus ring. */
+.rh-sl .cl-lk a:focus-visible, .rh-sl .cl-tel a:focus-visible { border-radius: var(--rh-r-pill); outline-offset: 3px; }
+
 /* Facility type line on cards (design `.team` slot, used here for the facility type). */
 .rh-sl .cl-team { color: var(--rh-muted); }
 
