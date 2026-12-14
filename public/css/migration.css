@@ -12,10 +12,14 @@
 .careers-jobs-item-title .post-author-image {object-fit:cover;}
 .text-size-large {white-space:pre-line;}
 .w-richtext {overflow-wrap:anywhere;}
-/* Fluid page gutter for the legacy (Webflow) pages: the same container pattern as the new design
-   (.container-* max-width, centered) with side padding that shrinks progressively from 4rem at
-   >=1200px to 1.5rem on phones instead of Webflow's fixed 4 / 3 / 2.5 / 1.5rem steps. */
-.padding-global {padding-left:clamp(1.5rem,5.334vw,4rem);padding-right:clamp(1.5rem,5.334vw,4rem);}
+/* Fluid page gutter for the legacy (Webflow) pages: the same container pattern and tokens as the
+   new design (src/styles/tokens.css, loaded on every page via global.css): side padding
+   var(--rh-pad-x) = clamp(16px,3vw,48px), never below 24px from 768px, and wide containers capped
+   so content aligns with the 1440px container (1440px minus the gutters) on every page. */
+.padding-global {padding-left:var(--rh-pad-x,1.5rem);padding-right:var(--rh-pad-x,1.5rem);}
+.container-large,.container-xlarge,.container-xxlarge {max-width:min(100%,calc(var(--rh-max,1440px) - 2 * var(--rh-pad-x,48px)));}
+/* Full-bleed header bars: background spans the viewport, contents align with the container. */
+.topbar,.navbar {padding-left:max(var(--rh-pad-x,1.5rem),calc((100% - var(--rh-max,1440px)) / 2 + var(--rh-pad-x,1.5rem)));padding-right:max(var(--rh-pad-x,1.5rem),calc((100% - var(--rh-max,1440px)) / 2 + var(--rh-pad-x,1.5rem)));}
 .accordion summary {cursor:pointer;list-style:none;}
 .accordion summary::-webkit-details-marker {display:none;}
 .accordion[open] .accordion-icon {transform:rotate(45deg);}
@@ -32,9 +36,12 @@
 .contact-dialog .contact-slide-wrapper {position:relative;max-width:none;width:100%;height:auto;transform:none;}
 .contact-close {position:absolute;right:12px;top:12px;z-index:10;background:white;color:#222;border:1px solid #777;padding:8px 16px;cursor:pointer;}
 .job-sidebar .image-cover {max-height:700px;object-fit:cover;}
-@media(max-width:991px){.location-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.mobile-menu-toggle{display:block;}}
-@media(max-width:600px){.contact-slide-button{max-width:45vw;}}
-@media(max-width:479px){.location-grid{grid-template-columns:minmax(0,1fr);}}
+/* Bands (tokens.css): tablet <=1023px two office columns; mobile <=767px two columns that drop to
+   one on small phones as cards reach 260px (auto-fit, no extra breakpoint). The menu toggle stays
+   on Webflow's compiled 991px navbar step (framework exception). */
+@media(max-width:1023px){.location-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:991px){.mobile-menu-toggle{display:block;}}
+@media(max-width:767px){.location-grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));}.contact-slide-button{max-width:45vw;}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important;}}
 /* Stable image boxes avoid zero-height lazy-loaded portraits. */
 .team-item-image-wrapper {aspect-ratio: 1 / 1.15;}
@@ -104,3 +111,20 @@
   .up-call {width:100%;padding-inline:1.25rem;}
 }
 @media(forced-colors:active){.up-call{border-color:ButtonText;}.up-page::before{background:CanvasText;}}
+/* Soft UI (client request 2026-12): rounded photos, cards and image containers (--rh-r-lg 22px),
+   pill buttons, circular icon/arrow containers, 12-16px form fields. Tokens from tokens.css. */
+.image-wrapper,.team-item-image-wrapper,.home-quote-image-wrapper,.services-service-image-wrapper,.project-preview-image-wrapper,.careers-hero-image-wrapper,.home-hero-image-wrapper {border-radius:var(--rh-r-lg,22px);overflow:hidden;}
+.card {border-radius:var(--rh-r-lg,22px);}
+/* Composite image + panel cards: round the outer box once; inner parts stay square-edged. */
+.job-cta,.expertise-item-cta {border-radius:var(--rh-r-lg,22px);overflow:hidden;}
+.job-cta>.image-wrapper,.expertise-item-cta>.image-wrapper,.job-cta>.card,.expertise-item-cta>.card {border-radius:0;}
+.location-grid .job-cta {overflow:visible;border-radius:0;}
+.location-grid .job-cta>.image-wrapper {border-radius:var(--rh-r-lg,22px);}
+.location-grid .contact-office-image-content .card {border-radius:var(--rh-r-md,16px);}
+.w-richtext img,.text-rich-text img {border-radius:var(--rh-r-lg,22px);}
+.post-author-image {border-radius:50%;}
+.button,.contact-close,.skip-link {border-radius:var(--rh-r-pill,999px);}
+.mobile-menu-toggle {border-radius:50%;}
+.contact-dialog {border-radius:var(--rh-r-lg,22px);}
+.list-item>.icon-1x1-default {box-sizing:content-box;padding:6px;border-radius:50%;background:rgb(176 112 23 / .08);}
+.form-input,.w-input,.w-select,input[type=search] {border-radius:var(--rh-r-md,16px);}

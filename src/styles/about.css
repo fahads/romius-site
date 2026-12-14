@@ -14,13 +14,13 @@
 /* Split image / copy bands */
 .rh-about .rh-ab-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .rh-about .rh-ab-split > * { min-width: 0; }
-/* Shared ladder (home.css): two columns from 1024px; below that the bands stack. */
+/* Bands (tokens.css): two columns from 1024px (desktop); tablet and mobile stack. */
 @media (min-width: 1024px) {
   .rh-about .rh-ab-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rh-about .rh-ab-media { position: sticky; top: 104px; }
 }
 .rh-about .rh-ab-media { position: relative; }
-.rh-about .rh-ab-media__img { display: block; width: 100%; height: clamp(300px, 44vw, 640px); object-fit: cover; border-radius: 2px; }
+.rh-about .rh-ab-media__img { display: block; width: 100%; height: clamp(300px, 44vw, 640px); object-fit: cover; border-radius: var(--rh-r-lg); }
 .rh-about .rh-ab-band--reverse .rh-ab-media__img { object-position: 50% 30%; }
 /* Stacked (tablet/phone): the photo keeps a stable 3:2 frame and the quote card sits
    below it (overlapping the bottom edge) instead of covering the people in the photo. */
@@ -29,9 +29,11 @@
 }
 
 /* Quote card overlay */
-.rh-about .rh-ab-quote { position: absolute; left: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); max-width: 440px; padding: clamp(22px, 2.4vw, 34px); border-radius: 2px; background: linear-gradient(180deg, #12274a 0%, var(--rh-deep) 100%); color: #fff; box-shadow: 0 24px 48px -28px rgba(6, 15, 34, 0.8); }
-.rh-about .rh-ab-quote::before { content: ''; position: absolute; top: 0; left: 0; width: 64px; height: 2px; background: var(--rh-gold); }
-.rh-about .rh-ab-quote__icon { display: block; width: 30px; height: auto; margin-bottom: 18px; }
+.rh-about .rh-ab-quote { position: absolute; left: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); max-width: 440px; padding: clamp(22px, 2.4vw, 34px); border-radius: var(--rh-r-lg); background: linear-gradient(180deg, #12274a 0%, var(--rh-deep) 100%); color: #fff; box-shadow: 0 24px 48px -28px rgba(6, 15, 34, 0.8); }
+/* Gold rule starts after the rounded corner so it sits on the straight top edge. */
+.rh-about .rh-ab-quote::before { content: ''; position: absolute; top: 0; left: var(--rh-r-lg); width: 64px; height: 2px; background: var(--rh-gold); }
+/* Quote icon in a circular container (soft UI). */
+.rh-about .rh-ab-quote__icon { display: block; box-sizing: content-box; width: 24px; height: 24px; padding: 12px; object-fit: contain; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); margin-bottom: 18px; }
 .rh-about .rh-ab-quote__text { font-weight: 300; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.01em; color: #fff; margin-bottom: 16px; text-wrap: pretty; }
 .rh-about .rh-ab-quote__by { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.78); }
 @media (max-width: 1023px) {

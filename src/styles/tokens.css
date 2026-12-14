@@ -1,0 +1,30 @@
+/*
+ * Site-wide layout + soft-UI tokens (client requests 2026-12: fluid CNN-style layout and
+ * softer rounded UI). Imported by global.css (legacy SiteLayout pages; also read by
+ * public/css/migration.css) and by home.css (HomeLayout pages), so every page and any
+ * future page inherits the same container, gutters and corner radii.
+ *
+ * Responsive bands (shared by every stylesheet; max-width queries use the value minus 1px):
+ *   >= 1440px    full desktop: content centered in the 1440px container, outer margins grow
+ *   1024–1439px  fluid desktop: same composition, spacing/columns shrink via clamp()
+ *    768–1023px  tablet
+ *      < 768px   mobile: two-column splits stack
+ * Documented component exceptions: the eight-item header nav collapses below 1120px (the
+ * full row needs ~1080px), and the legacy Webflow framework CSS keeps its compiled steps.
+ */
+:root {
+  /* Container: 1440px max, centered; side padding never below 16px (mobile) / 24px (>=768px). */
+  --rh-max: 1440px;
+  --rh-pad-x: clamp(16px, 3vw, 48px);
+  /* Corner radii */
+  --rh-r-lg: 22px;   /* photos, cards, content boxes, image containers, panels */
+  --rh-r-md: 16px;   /* form fields, search inputs, small panels */
+  --rh-r-sm: 12px;   /* compact boxes, badges inside dense layouts */
+  --rh-r-pill: 999px; /* buttons, tabs, chips, toggles */
+}
+@media (min-width: 768px) {
+  :root { --rh-pad-x: clamp(24px, 3vw, 48px); }
+}
+
+/* Form fields and search bars (none exist today; future forms inherit this): 12–16px radius. */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), select, textarea { border-radius: var(--rh-r-md); }

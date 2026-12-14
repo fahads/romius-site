@@ -39,5 +39,5 @@ const currentIndex = nav.findIndex(n => n.href === current);
     if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
   });
   nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  window.matchMedia('(min-width: 1120px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 </script>
