@@ -16,8 +16,9 @@ const meta = metadata.index;
 
 /* Existing exported responsive variants (name-p-WIDTH.ext) in public/images. */
 const VARIANTS: Record<string, number[]> = {
-  '_90A5970.jpg': [500, 800, 1080, 1600, 2000],
-  'destination_toledo_cover.jpeg': [500, 800, 1080, 1600, 2000, 2600],
+  /* webp sets (no -p-500 webp exists; the 500w jpg variant is listed explicitly where used). */
+  '_90A5970.webp': [800, 1080, 1600, 2000],
+  'destination_toledo_cover.webp': [800, 1080, 1600, 2000, 2600],
   'auaWhite.png': [500],
   'baig-backdrop.webp': [500, 800, 1080],
   'buck-backdrop.webp': [500, 800, 1080],
@@ -170,8 +171,8 @@ const bphProcedures = [
     <!-- Hero -->
     <section class="rh-hero" aria-labelledby="rh-hero-title">
       <div class="rh-hero__media">
-        <img class="rh-hero__img" src="/images/destination_toledo_cover-p-2000.jpeg"
-          srcset={srcset('/images/destination_toledo_cover.jpeg', [800, 1080, 1600, 2000, 2600], 3200)}
+        <img class="rh-hero__img" src="/images/destination_toledo_cover-p-2000.webp"
+          srcset={srcset('/images/destination_toledo_cover.webp', [800, 1080, 1600, 2000, 2600], 3200)}
           sizes="100vw" width="3200" height="1600" alt="Toledo, Ohio" loading="eager" fetchpriority="high" />
         <div class="rh-hero__vignette"></div>
         <div class="rh-hero__wash"></div>
@@ -219,7 +220,7 @@ const bphProcedures = [
     <!-- Who we are -->
     <section class="rh-band rh-band--beige" aria-labelledby="rh-who-title">
       <div class="rh-wrap rh-split rh-split--wide">
-        <img class="rh-who__img" src="/images/_90A5970-p-1080.jpg" srcset={srcset('/images/_90A5970.jpg', [500, 800, 1080, 1600, 2000], 3600)}
+        <img class="rh-who__img" src="/images/_90A5970-p-1080.webp" srcset={`/images/_90A5970-p-500.jpg 500w, ${srcset('/images/_90A5970.webp', [800, 1080, 1600, 2000], 3600)}`}
           sizes="(max-width: 767px) 100vw, 50vw" width="3600" height="2400" alt="A group of RoMIUS Urology doctors" loading="lazy" decoding="async" />
         <div>
           <p class="rh-kicker">Who we are</p>
@@ -314,7 +315,7 @@ const bphProcedures = [
           </figure>
           <a class="rh-btn rh-btn--ghost rh-btn--md" href={googleReviews} target="_blank" rel="noopener noreferrer">Read reviews on Google<span class="rh-sr"> (opens in a new tab)</span></a>
         </div>
-        <img class="rh-review__img" src="/images/womanWithDog-p-500.png" srcset="/images/womanWithDog-p-500.png 500w, /images/womanWithDog.png 614w"
+        <img class="rh-review__img" src="/images/womanWithDog-p-500.webp" srcset="/images/womanWithDog-p-500.webp 500w, /images/womanWithDog.webp 614w"
           sizes="(max-width: 767px) 100vw, 50vw" width="614" height="725" alt="Woman smiling with her dog" loading="lazy" decoding="async" />
       </div>
     </section>
