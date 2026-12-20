@@ -116,12 +116,25 @@ const condPhotos = {
   Men: { src: '/images/home/cond-men.webp', width: 1280, height: 720, alt: 'Smiling man in a blue sweater' },
   Women: { src: '/images/home/cond-women.webp', width: 1280, height: 720, alt: 'Smiling woman in a cream cardigan' }
 } as const;
-const groups = (['Men', 'Women'] as const).map(category => ({
+/* Client-specified display lists (verbatim, in order). A label links only when it
+   matches an existing condition name (case-insensitive) in the same category or an
+   uncategorised entry; otherwise it renders as plain text. */
+const condLists: Record<'Men' | 'Women', string[]> = {
+  Men: ['Cancer', 'Urinary health', 'Sexual health', 'Pelvic and testicular pain', 'Family planning and vasectomy', 'Blood in the urine', 'Kidney stones'],
+  Women: ['Cancer', 'Urinary health', 'Sexual health', 'Pelvic pain and interstitial cystitis', 'Recurrent UTI', 'Blood in the urine', 'Pelvic organ prolapse', 'Kidney stones']
+};
+const condHref = (category: string, label: string) => {
+  const match = all.conditions.find(r => r.data.name.trim().toLowerCase() === label.toLowerCase() && (r.data.category === category || !r.data.category));
+  return match ? `/condition/${match.data.slug}` : undefined;
+};
+const groups = (['Men', 'Women'] as const).map((category, col) => ({
   id: category.toLowerCase(),
   label: category,
+  col: col + 1,
   photo: condPhotos[category],
-  items: all.conditions.filter(r => r.data.category === category).map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }))
-})).filter(g => g.items.length);
+  items: condLists[category].map((name, i) => ({ name, num: String(i + 1).padStart(2, '0'), href: condHref(category, name) }))
+}));
+const condRows = Math.max(...groups.map(g => g.items.length));
 const otherConditions = all.conditions.filter(r => r.data.category !== 'Men' && r.data.category !== 'Women')
   .map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }));
 
@@ -269,11 +282,11 @@ const bphProcedures = [
       <div class="rh-wrap">
         <p class="rh-kicker">Our expertise</p>
         <h2 class="rh-h2 rh-cond__title" id="rh-cond-title">Conditions we treat</h2>
-        <div class="rh-cond__tabs">
-          {groups.map(g => (
-            <button type="button" class="rh-cond__toggle rh-cond__toggle--photo" id={`rh-cond-btn-${g.id}`} aria-expanded="true" aria-controls={`rh-cond-${g.id}`} data-cond-toggle>
+        <div class="rh-cond__tabs" role="tablist" aria-label="Conditions we treat by patient group">
+          {groups.map((g, i) => (
+            <button type="button" role="tab" class="rh-cond__toggle rh-cond__toggle--photo" id={`rh-cond-btn-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`rh-cond-${g.id}`} tabindex={i === 0 ? '0' : '-1'} data-cond-tab>
               <span class="rh-cond__label">
-                <span>{g.label}<span class="rh-sr"> — {g.items.length} conditions</span></span>
+                <span>{g.label}<span class="rh-cond__count"> — {g.items.length} conditions</span></span>
                 <span class="rh-cond__sign" aria-hidden="true"></span>
               </span>
               <span class="rh-cond__media">
@@ -282,13 +295,26 @@ const bphProcedures = [
             </button>
           ))}
         </div>
-        {groups.map(g => (
-          <div class="rh-cond__panel" id={`rh-cond-${g.id}`} role="region" aria-labelledby={`rh-cond-btn-${g.id}`} data-cond-panel>
-            <ul class="rh-cond__list">
-              {g.items.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
-            </ul>
-          </div>
-        ))}
+        <div class="rh-cond__grid" style={`--rh-cond-rows: ${condRows}`}>
+          {groups.map((g, i) => (
+            <div class={`rh-cond__panel rh-cond__col${g.col}`} id={`rh-cond-${g.id}`} role="tabpanel" aria-labelledby={`rh-cond-btn-${g.id}`} tabindex="0" hidden={i !== 0} data-cond-panel>
+              <ol class="rh-cond__nlist">
+                {g.items.map(item => (
+                  <li>
+                    {item.href
+                      ? <a class="rh-cond__item rh-cond__link" href={item.href}><span class="rh-cond__num" aria-hidden="true">{item.num}</span><span class="rh-cond__name">{item.name}</span><span class="rh-cond__arrow" aria-hidden="true">→</span></a>
+                      : <span class="rh-cond__item"><span class="rh-cond__num" aria-hidden="true">{item.num}</span><span class="rh-cond__name">{item.name}</span></span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+          {groups.map((g, i) => (
+            <div class={`rh-cond__placeholder rh-cond__col${g.col}`} hidden={i === 0} data-cond-placeholder={g.id}>
+              <p>Select {groups[1 - i].label} to see the conditions we treat on that side</p>
+            </div>
+          ))}
+        </div>
         {otherConditions.length > 0 && (
           <div class="rh-cond__other">
             <h3 class="rh-cond__other-title">Also treated</h3>
@@ -455,18 +481,31 @@ const bphProcedures = [
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    /* Conditions: Men / Women disclosures; one open at a time, both closed initially (as in the design). */
-    const condButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-cond-toggle]')];
-    const showCond = (target: HTMLButtonElement | null) => {
-      condButtons.forEach(b => {
-        const open = b === target;
-        b.setAttribute('aria-expanded', String(open));
-        const panel = document.getElementById(b.getAttribute('aria-controls') || '');
-        if (panel) panel.hidden = !open;
+    /* Conditions: Men / Women tabs. Exactly one panel is shown (hidden attribute);
+       the empty grid column shows the placeholder for the other side. */
+    const condTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-cond-tab]')];
+    const selectCond = (target: HTMLButtonElement) => {
+      condTabs.forEach(t => {
+        const on = t === target;
+        const id = t.getAttribute('aria-controls') || '';
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = !on;
+        const ph = document.querySelector<HTMLElement>(`[data-cond-placeholder="${id.replace('rh-cond-', '')}"]`);
+        if (ph) ph.hidden = on;
       });
     };
-    showCond(null);
-    condButtons.forEach(b => b.addEventListener('click', () => showCond(b.getAttribute('aria-expanded') === 'true' ? null : b)));
+    condTabs.forEach((t, i) => {
+      t.addEventListener('click', () => selectCond(t));
+      t.addEventListener('keydown', e => {
+        const n = condTabs.length;
+        const next = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        condTabs[next].focus();
+      });
+    });
 
     /* Carousels: previous/next buttons scroll the native, swipeable list. */
     document.querySelectorAll<HTMLElement>('[data-controls]').forEach(ctrl => {
