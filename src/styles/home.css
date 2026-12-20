@@ -109,8 +109,9 @@ body.rh {
 /* Header */
 /* Full-bleed bar; side padding grows past 1440px so the logo/nav align with .rh-wrap content. */
 .rh-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px max(var(--rh-pad-x), calc((100% - var(--rh-max)) / 2 + var(--rh-pad-x))); background: linear-gradient(180deg, #fff 0%, #f4f4f2 100%); border-bottom: 1px solid #dcd9d1; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 6px 18px -14px rgba(13, 31, 60, 0.45); }
-.rh-header__logo { display: flex; align-items: center; flex: none; }
-.rh-header__logo img { height: clamp(40px, 36px + 1vw, 46px); width: auto; display: block; }
+/* RO monogram: fixed 46px tall at every width so the sticky bar height stays constant. */
+.rh-header__logo { display: flex; align-items: center; flex: none; margin-right: auto; min-height: 46px; }
+.rh-header__logo img { height: 46px; width: auto; max-width: none; display: block; }
 /* Desktop nav row scales continuously: 13.5px type / 26px gaps at 1440px+, down to 11.5px / 10px
    at 1120px, where the full eight-item row still fits beside the logo without clipping. */
 .rh-nav { display: flex; align-items: center; gap: clamp(10px, 4.97vw - 45.6px, 26px); flex-wrap: wrap; justify-content: flex-end; }

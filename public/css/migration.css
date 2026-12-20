@@ -20,6 +20,10 @@
 .container-large,.container-xlarge,.container-xxlarge {max-width:min(100%,calc(var(--rh-max,1440px) - 2 * var(--rh-pad-x,48px)));}
 /* Full-bleed header bars: background spans the viewport, contents align with the container. */
 .topbar,.navbar {padding-left:max(var(--rh-pad-x,1.5rem),calc((100% - var(--rh-max,1440px)) / 2 + var(--rh-pad-x,1.5rem)));padding-right:max(var(--rh-pad-x,1.5rem),calc((100% - var(--rh-max,1440px)) / 2 + var(--rh-pad-x,1.5rem)));}
+/* RO monogram header mark: 46px tall, width auto, far left; constant height at every breakpoint. */
+.navbar-left {justify-self:start;}
+.navbar-logo {align-items:center;min-height:46px;}
+.navbar-logo-image {display:block;height:46px;width:auto;max-width:none;}
 .accordion summary {cursor:pointer;list-style:none;}
 .accordion summary::-webkit-details-marker {display:none;}
 .accordion[open] .accordion-icon {transform:rotate(45deg);}
