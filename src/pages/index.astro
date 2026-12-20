@@ -135,8 +135,6 @@ const groups = (['Men', 'Women'] as const).map((category, col) => ({
   items: condLists[category].map((name, i) => ({ name, num: String(i + 1).padStart(2, '0'), href: condHref(category, name) }))
 }));
 const condRows = Math.max(...groups.map(g => g.items.length));
-const otherConditions = all.conditions.filter(r => r.data.category !== 'Men' && r.data.category !== 'Women')
-  .map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }));
 
 const marqueeLogos = ['henry.png','paulding-white.png','maryRutanHealthWhite.png','woodcounty-white.png','magruder-white.png','promedica-white.png','limaMemorialWhite.png','grand-lake-white.png','wilson-white.png','toledo-clinic-white.png','stRitasWhite.png','ohiohealth-van-wert-white.png']
   .map(f => variant(`/images/${f}`, 500));
@@ -282,20 +280,24 @@ const bphProcedures = [
       <div class="rh-wrap">
         <p class="rh-kicker">Our expertise</p>
         <h2 class="rh-h2 rh-cond__title" id="rh-cond-title">Conditions we treat</h2>
-        <div class="rh-cond__tabs" role="tablist" aria-label="Conditions we treat by patient group">
-          {groups.map((g, i) => (
-            <button type="button" role="tab" class="rh-cond__toggle rh-cond__toggle--photo" id={`rh-cond-btn-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`rh-cond-${g.id}`} tabindex={i === 0 ? '0' : '-1'} data-cond-tab>
-              <span class="rh-cond__label">
-                <span>{g.label}<span class="rh-cond__count"> — {g.items.length} conditions</span></span>
-                <span class="rh-cond__sign" aria-hidden="true"></span>
-              </span>
-              <span class="rh-cond__media">
-                <img class="rh-cond__img" src={variant(g.photo.src, 500)} srcset={srcset(g.photo.src, [500, 800], g.photo.width)} sizes="(max-width: 1240px) 50vw, 600px" width={g.photo.width} height={g.photo.height} alt={g.photo.alt} loading="lazy" decoding="async" />
-              </span>
-            </button>
-          ))}
-        </div>
+        {/* Dropdowns: each photo card is a trigger (role="tab") with its numbered list directly
+             beneath it (role="tabpanel"). The tablist uses display: contents so triggers and panels
+             share one grid: desktop = one column per category, mobile = trigger/panel pairs stacked.
+             Exactly one panel is open at a time; closed panels carry the hidden attribute. */}
         <div class="rh-cond__grid" style={`--rh-cond-rows: ${condRows}`}>
+          <div class="rh-cond__tabs" role="tablist" aria-label="Conditions we treat by patient group">
+            {groups.map((g, i) => (
+              <button type="button" role="tab" class={`rh-cond__toggle rh-cond__toggle--photo rh-cond__trigger rh-cond__col${g.col}`} id={`rh-cond-btn-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`rh-cond-${g.id}`} tabindex={i === 0 ? '0' : '-1'} data-cond-tab>
+                <span class="rh-cond__label">
+                  <span>{g.label}<span class="rh-cond__count"> — {g.items.length} conditions</span></span>
+                  <span class="rh-cond__chevron" aria-hidden="true"></span>
+                </span>
+                <span class="rh-cond__media">
+                  <img class="rh-cond__img" src={variant(g.photo.src, 500)} srcset={srcset(g.photo.src, [500, 800], g.photo.width)} sizes="(max-width: 1240px) 50vw, 600px" width={g.photo.width} height={g.photo.height} alt={g.photo.alt} loading="lazy" decoding="async" />
+                </span>
+              </button>
+            ))}
+          </div>
           {groups.map((g, i) => (
             <div class={`rh-cond__panel rh-cond__col${g.col}`} id={`rh-cond-${g.id}`} role="tabpanel" aria-labelledby={`rh-cond-btn-${g.id}`} tabindex="0" hidden={i !== 0} data-cond-panel>
               <ol class="rh-cond__nlist">
@@ -309,20 +311,7 @@ const bphProcedures = [
               </ol>
             </div>
           ))}
-          {groups.map((g, i) => (
-            <div class={`rh-cond__placeholder rh-cond__col${g.col}`} hidden={i === 0} data-cond-placeholder={g.id}>
-              <p>Select {groups[1 - i].label} to see the conditions we treat on that side</p>
-            </div>
-          ))}
         </div>
-        {otherConditions.length > 0 && (
-          <div class="rh-cond__other">
-            <h3 class="rh-cond__other-title">Also treated</h3>
-            <ul class="rh-cond__list rh-cond__list--other">
-              {otherConditions.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
-            </ul>
-          </div>
-        )}
       </div>
     </section>
 
@@ -481,26 +470,45 @@ const bphProcedures = [
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    /* Conditions: Men / Women tabs. Exactly one panel is shown (hidden attribute);
-       the empty grid column shows the placeholder for the other side. */
+    /* Conditions: Men / Women dropdowns with tab semantics. Exactly one panel is open;
+       closed panels carry the hidden attribute. Open/close animates max-height and
+       opacity unless the user prefers reduced motion. */
     const condTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-cond-tab]')];
+    const condTimers = new WeakMap<HTMLElement, number>();
+    const animatePanel = (panel: HTMLElement, open: boolean) => {
+      window.clearTimeout(condTimers.get(panel));
+      const finish = () => {
+        panel.style.maxHeight = '';
+        panel.style.opacity = '';
+        panel.classList.remove('is-animating');
+        panel.hidden = !open;
+      };
+      if (reduce.matches) { finish(); return; }
+      if (open === !panel.hidden && !panel.classList.contains('is-animating')) return;
+      const from = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+      panel.hidden = false;
+      panel.classList.add('is-animating');
+      panel.style.maxHeight = `${from}px`;
+      panel.style.opacity = open ? '0' : '1';
+      void panel.offsetHeight;
+      panel.style.maxHeight = open ? `${panel.scrollHeight}px` : '0px';
+      panel.style.opacity = open ? '1' : '0';
+      condTimers.set(panel, window.setTimeout(finish, 400));
+    };
     const selectCond = (target: HTMLButtonElement) => {
       condTabs.forEach(t => {
         const on = t === target;
-        const id = t.getAttribute('aria-controls') || '';
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(id);
-        if (panel) panel.hidden = !on;
-        const ph = document.querySelector<HTMLElement>(`[data-cond-placeholder="${id.replace('rh-cond-', '')}"]`);
-        if (ph) ph.hidden = on;
+        const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+        if (panel) animatePanel(panel, on);
       });
     };
     condTabs.forEach((t, i) => {
       t.addEventListener('click', () => selectCond(t));
       t.addEventListener('keydown', e => {
         const n = condTabs.length;
-        const next = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        const next = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
         if (next < 0) return;
         e.preventDefault();
         condTabs[next].focus();

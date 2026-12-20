@@ -240,53 +240,53 @@ body.rh {
 .rh-arrow--light:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .rh-arrow:disabled { opacity: 0.35; cursor: default; }
 
-/* Conditions */
+/* Conditions: two dropdowns (Men / Women). Triggers and panels share one grid via the
+   display: contents tablist: desktop = one column per category (trigger row 1, panel row 2);
+   below 780px each trigger/panel pair stacks. Exactly one panel is open (hidden attribute). */
 .rh-cond__title { margin-bottom: 28px; }
-.rh-cond__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-bottom: clamp(32px, 4vw, 48px); }
+.rh-cond__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(calc(var(--rh-cond-rows, 8) * 57px), auto); column-gap: clamp(20px, 4vw, 60px); row-gap: 0; align-items: start; margin-bottom: clamp(28px, 3vw, 40px); }
+.rh-cond__tabs { display: contents; }
+.rh-cond__grid > *, .rh-cond__tabs > * { min-width: 0; }
+.rh-cond__col1 { grid-column: 1; }
+.rh-cond__col2 { grid-column: 2; }
+.rh-cond__trigger { grid-row: 1; }
+.rh-cond__panel { grid-row: 2; }
 .rh-cond__toggle { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; font-weight: 500; font-size: clamp(24px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; padding: clamp(22px, 4vw, 52px) clamp(14px, 3vw, 40px); border-radius: var(--rh-r-pill); border: 1px solid var(--rh-line); background: var(--rh-paper); color: var(--rh-navy); transition: background 320ms ease, color 320ms ease, border-color 320ms ease; }
 .rh-cond__toggle:hover { border-color: var(--rh-navy); }
 .rh-cond__toggle[aria-selected='true'] { background: var(--rh-navy); color: #fff; border-color: var(--rh-navy); }
-/* +/− affordance sits in a circular icon container. */
-.rh-cond__sign { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; border-radius: 50%; border: 1px solid currentColor; font-weight: 400; font-size: clamp(20px, 2vw, 30px); line-height: 1; color: var(--rh-gold); }
-.rh-cond__sign::before { content: ''; width: 0.36em; height: 0.36em; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform 240ms ease; }
-.rh-cond__toggle[aria-selected='true'] .rh-cond__sign { color: rgba(255, 255, 255, 0.7); }
-.rh-cond__toggle[aria-selected='true'] .rh-cond__sign::before { transform: scale(1); }
 .rh-cond__count { font-size: 0.42em; font-weight: 400; letter-spacing: 0; white-space: nowrap; opacity: 0.8; }
-/* Men / Women toggles as photo cards: the whole card is the disclosure button; label row sits under the portrait. */
+/* Photo card trigger: portrait on top, label row + chevron beneath. */
 .rh-cond__toggle--photo { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; overflow: hidden; border-radius: var(--rh-r-lg); }
 .rh-cond__label { order: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(14px, 2.4vw, 30px) clamp(14px, 3vw, 40px); }
 .rh-cond__media { order: 1; display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--rh-navy); }
 .rh .rh-cond__img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 66% 22%; transition: transform 900ms var(--rh-ease); }
 .rh-cond__toggle--photo:hover .rh-cond__img, .rh-cond__toggle--photo:focus-visible .rh-cond__img { transform: scale(1.04); }
 .rh .rh-cond__toggle--photo:focus-visible { outline-offset: 3px; }
-.rh-cond__panel { animation: rh-fade 460ms ease both; }
-.rh-cond__list { columns: 2; column-gap: 40px; }
-.rh-cond__list li { break-inside: avoid; }
+/* Chevron in a circular container; points down when closed, rotates up when open. */
+.rh-cond__chevron { flex: none; position: relative; display: inline-block; width: clamp(32px, 3.2vw, 46px); height: clamp(32px, 3.2vw, 46px); border-radius: 50%; border: 1px solid currentColor; color: var(--rh-gold); transition: transform 320ms var(--rh-ease), color 320ms ease; }
+.rh-cond__chevron::before { content: ''; position: absolute; left: 50%; top: 50%; width: 28%; height: 28%; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translate(-50%, -70%) rotate(45deg); }
+.rh-cond__toggle[aria-selected='true'] .rh-cond__chevron { color: rgba(255, 255, 255, 0.78); transform: rotate(180deg); }
+/* Dropdown panel directly beneath its trigger. */
+.rh-cond__panel { padding-top: clamp(8px, 1.2vw, 16px); transition: max-height 360ms var(--rh-ease), opacity 300ms ease; }
+.rh .rh-cond__panel:focus-visible { outline-offset: 6px; border-radius: 4px; }
+.rh-cond__panel.is-animating { overflow: hidden; }
 .rh a.rh-cond__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 14px 2px; border-bottom: 1px solid #edeae1; font-size: 17px; font-weight: 300; color: #1f3350; }
 .rh a.rh-cond__link:hover { color: var(--rh-gold); }
 .rh-cond__arrow { color: var(--rh-gold); opacity: 0; transform: translateX(-6px); transition: opacity 240ms ease, transform 240ms ease; }
 .rh-cond__link:hover .rh-cond__arrow, .rh-cond__link:focus-visible .rh-cond__arrow { opacity: 1; transform: none; }
-.rh-cond__panel { margin-bottom: clamp(28px, 3vw, 40px); }
-/* Tab panels: men always column 1, women column 2; the empty column holds a placeholder. */
-.rh-cond__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 60px); align-items: stretch; min-height: calc(var(--rh-cond-rows, 8) * 57px); margin-bottom: clamp(28px, 3vw, 40px); }
-.rh-cond__grid > * { grid-row: 1; min-width: 0; }
-.rh-cond__col1 { grid-column: 1; }
-.rh-cond__col2 { grid-column: 2; }
-.rh-cond__grid .rh-cond__panel { margin-bottom: 0; }
-.rh .rh-cond__panel:focus-visible { outline-offset: 6px; border-radius: 4px; }
 .rh-cond__nlist { list-style: none; margin: 0; padding: 0; }
 .rh-cond__item { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 14px 2px; border-bottom: 1px solid #edeae1; font-size: 17px; font-weight: 300; color: #1f3350; }
 .rh a.rh-cond__item { display: flex; justify-content: flex-start; gap: 16px; min-height: 56px; }
 .rh-cond__name { flex: 1 1 auto; min-width: 0; }
 .rh-cond__num { flex: none; min-width: 2ch; font-size: 14px; font-weight: 400; color: var(--rh-quiet); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
-.rh-cond__placeholder { display: flex; align-items: center; justify-content: center; padding: clamp(20px, 3vw, 40px); border: 2px dashed rgba(20, 40, 74, 0.28); border-radius: var(--rh-r-lg); background: transparent; text-align: center; }
-.rh-cond__placeholder p { max-width: 30ch; margin: 0; font-size: 16px; font-weight: 300; line-height: 1.5; color: var(--rh-quiet); }
 @media (max-width: 779px) {
-  .rh-cond__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .rh-cond__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .rh-cond__col1, .rh-cond__col2 { grid-column: 1; }
-  .rh-cond__placeholder { display: none; }
+  .rh-cond__trigger.rh-cond__col1 { grid-row: 1; }
+  .rh-cond__panel.rh-cond__col1 { grid-row: 2; }
+  .rh-cond__trigger.rh-cond__col2 { grid-row: 3; margin-top: 14px; }
+  .rh-cond__panel.rh-cond__col2 { grid-row: 4; }
 }
-.rh-cond__other-title { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rh-quiet); margin-bottom: 4px; }
 @keyframes rh-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Review */
@@ -393,8 +393,7 @@ body.rh {
   .rh-split { grid-template-columns: minmax(0, 1fr); }
   .rh-who__img { height: auto; aspect-ratio: 3 / 2; }
   .rh-review__img, .rh-contact__img { height: auto; aspect-ratio: 4 / 3; }
-  .rh-cond__list { columns: 1; }
-  .rh-cond__media { aspect-ratio: 1 / 1; }
+  .rh-cond__media { aspect-ratio: 16 / 9; }
   .rh-head__side { max-width: none; width: 100%; }
   .rh-hero__actions { width: 100%; }
   .rh-hero__actions .rh-btn { flex: 1 1 220px; }
