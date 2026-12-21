@@ -23,7 +23,6 @@ const meta = metadata['surgery-locations'];
 const data = await content();
 
 type Site = (typeof data.surgeryLocations)[number]['data'];
-const ASC = 'Ambulatory surgery center';
 /* Address already names the locality (ignoring punctuation, e.g. "St Marys" vs "St. Marys";
    or its last segment sits inside the city, e.g. "Toledo" in "Downtown Toledo"): skip the "City, OH" line. */
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
@@ -49,21 +48,17 @@ const sites = data.surgeryLocations.map(({ data: c }) => ({
 const nw = sites.filter(c => c.northwest);
 const wc = sites.filter(c => !c.northwest);
 const total = sites.length;
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const nAsc = (list: typeof sites) => list.filter(c => c.type === ASC).length;
 const pins = sites.filter(c => typeof c.mapX === 'number' && typeof c.mapY === 'number');
 /* Design opens the map on Mercy Health St. Vincent. */
 const initialPin = (pins.find(c => c.slug === 'mercy-health-st-vincent') ?? pins[0])?.slug;
 
 const regions = [
   { key: 'nw', name: 'Northwest Ohio', list: nw,
-    title: 'Toledo, the lakeshore and the Maumee valley',
-    blurb: `${nw.length} sites from Port Clinton west to Paulding`,
-    desc: `${nw.length} surgical sites between Port Clinton and Paulding — ${plural(nw.length - nAsc(nw), 'hospital', 'hospitals')} and ${plural(nAsc(nw), 'ambulatory surgery center', 'ambulatory surgery centers')}.` },
+    title: 'Surgical sites throughout the region',
+    desc: `${numberWord(nw.length)} surgical sites anchored by the Toledo metropolitan area.` },
   { key: 'wc', name: 'West Central Ohio', list: wc,
-    title: 'Lima south to Greenville and Bellefontaine',
-    blurb: `${wc.length} sites from Lima south to Greenville and Bellefontaine`,
-    desc: `${nAsc(wc) ? `${wc.length} surgical sites` : plural(wc.length, 'hospital', 'hospitals')} across the rural counties, most within a half hour of home.` }
+    title: 'Surgical sites throughout the region',
+    desc: `${numberWord(wc.length)} surgical sites anchored by the Lima metropolitan area.` }
 ];
 ---
 <HomeLayout title={meta.title} description={meta.description}>
@@ -75,7 +70,6 @@ const regions = [
       <div class="rh-wrap pv-hero__inner">
         <p class="pv-kicker pv-kicker--light">Surgery locations</p>
         <h1 class="pv-hero__title" id="sl-title">{numberWord(total)} surgical sites, one standard of care.</h1>
-        <p class="pv-hero__lede">Our surgeons operate at hospitals and ambulatory surgery centers from Port Clinton and Toledo south to Greenville and Bellefontaine &mdash; so your procedure happens close to home, in a facility your care team already works in every week.</p>
       </div>
     </section>
 
@@ -89,12 +83,10 @@ const regions = [
           {regions.map((r, i) => (
             <button class="pv-mode" type="button" role="tab" id={`sl-tab-${r.key}`} data-m={r.key} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`sl-pane-${r.key}`} tabindex={i === 0 ? undefined : '-1'}>
               <span class="pv-mode__n">{r.name}</span>
-              <span class="pv-mode__d">{r.blurb}</span>
             </button>
           ))}
           <button class="pv-mode" type="button" role="tab" id="sl-tab-map" data-m="map" aria-selected="false" aria-controls="sl-pane-map" tabindex="-1">
-            <span class="pv-mode__n">By visual map</span>
-            <span class="pv-mode__d">Find the surgical site nearest you on the map</span>
+            <span class="pv-mode__n">By map</span>
           </button>
         </div>
       </div>
