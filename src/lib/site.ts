@@ -56,7 +56,7 @@ function locationCard(d:Place,kind:string,region:number) {
   $('h3').text(d.city || d.name);
   $('.text-meta').first().text(d.name);
   $('.contact-office-image-content').attr('href',d.website || d.mapUrl || '/contact').attr('aria-label',d.name);
-  $('img').attr('src',asset(d.image)).attr('alt',d.name).removeAttr('srcset');
+  $('img').attr('src',asset(d.image)).attr('alt',d.imageAlt || d.name).removeAttr('srcset');
   const groups=$('.job-details-list .button-group');
   const address=groups.eq(0).find('a');address.attr('href',d.mapUrl || d.website || '/contact').text(d.address);
   const phone=groups.eq(1).find('a, .text-block-3, .text-block-4, .link-5').last();

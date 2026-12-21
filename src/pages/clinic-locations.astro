@@ -55,8 +55,8 @@ const nw = clinics.filter(c => c.northwest);
 const wc = clinics.filter(c => !c.northwest);
 const total = clinics.length;
 const pins = clinics.filter(c => typeof c.mapX === 'number' && typeof c.mapY === 'number');
-/* Design opens the map on the main office: the first clinic (by order) that has a photo. */
-const initialPin = (pins.find(c => c.photo) ?? pins[0])?.slug;
+/* Design opens the map on the main office (fallback: first clinic by order that has a photo). */
+const initialPin = (pins.find(c => c.slug === 'romius-urology-main-office') ?? pins.find(c => c.photo) ?? pins[0])?.slug;
 
 const regions = [
   { key: 'nw', name: 'Northwest Ohio', list: nw,
@@ -113,7 +113,7 @@ const regions = [
               <li class="cl-loc w-dyn-item" id={`loc-${c.slug}`}>
                 <div class="cl-ph">
                   {c.photo
-                    ? <img src={c.photo} alt={c.name} width="800" height="450" loading="lazy" decoding="async" />
+                    ? <img src={c.photo} alt={c.imageAlt || c.name} width="800" height="450" loading="lazy" decoding="async" />
                     : <span>{c.city || c.name}</span>}
                 </div>
                 <div class="cl-bd">
@@ -154,7 +154,7 @@ const regions = [
           <div class="cl-detail" id="cl-detail">
             {pins.map(c => (
               <div class="cl-site" data-site={c.slug} hidden={c.slug !== initialPin}>
-                {c.photo && <img src={c.photo} alt={c.name} width="800" height="450" loading="lazy" decoding="async" />}
+                {c.photo && <img src={c.photo} alt={c.imageAlt || c.name} width="800" height="450" loading="lazy" decoding="async" />}
                 <h3>{c.name}</h3>
                 <p class="cl-reg">{c.region}</p>
                 <address>

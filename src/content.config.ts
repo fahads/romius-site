@@ -9,7 +9,9 @@ const base = z.object({
 });
 const location = base.extend({
   address: z.string(), phone: z.string(), website: z.string(), mapUrl: z.string(),
-  northwest: z.boolean(), order: z.number(), city: z.string(), image: z.string()
+  northwest: z.boolean(), order: z.number(), city: z.string(), image: z.string(),
+  /* Optional descriptive alt text for the location photo (falls back to the name). */
+  imageAlt: z.string().optional()
 });
 /* Optional /providers page fields: short chip label and map pin position (percent of the map box). */
 const clinicMap = {
