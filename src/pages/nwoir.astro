@@ -1,315 +1,239 @@
 ---
 /*
- * nwoIR page: NWO Interventional Radiology — prostate artery embolization
- * (client design 2026-12-07). Static content page; copy is verbatim from the
- * client design. The dashed `.ir-todo` badges are intentional, client-visible
- * placeholders for facts not yet supplied (IR line, fax, sites, hours, physician
- * names, verification notes) — do not replace them with invented values.
- * Hero and section-head styling reuse providers.css (.rh-pv); page-only rules
- * live in nwoir.css (scoped under .rh-ir). No JavaScript: the FAQ uses native
- * details/summary.
+ * nwo IR landing page (/nwoir), client design 2026-12 (nwoir-main.html, nwoir2 package).
+ * Uses the normal site chrome (HomeHeader/HomeFooter, as on /about). Page styles live in
+ * src/styles/nwoir-landing.css, scoped to .ir2/.ir2-* and imported only here; keep that
+ * file in its original rule order (later blocks override earlier ones). The old
+ * nwoir.css/providers.css are not loaded on this page.
+ * Font: the CSS names "Manrope" with a system fallback stack. Manrope is not loaded from
+ * Google Fonts (no remote runtime resources; operator decision 2026-12-21); self-hosting
+ * via @fontsource-variable/manrope is a pending operator-side dependency change.
+ * Markup is the client file verbatim except: the score questions sit in a <div> instead of
+ * a <form> (no forms on this site; nothing is stored or sent) with the inline onsubmit
+ * handler dropped, plus a one-line reset() shim so the client script runs unchanged.
+ * The client scripts (symptom score + hash opener) are kept as local inline JS.
+ * The dashed .ir2-tbd tags are intentional placeholders for facts not yet supplied; do not
+ * replace them with invented values.
  */
-import HomeLayout from '../layouts/HomeLayout.astro';
-import HomeHeader from '../components/HomeHeader.astro';
-import HomeFooter from '../components/HomeFooter.astro';
-import metadata from '../templates/metadata.json';
-import { mainPhone, mainTel } from '../lib/home';
-import '../styles/providers.css';
-import '../styles/nwoir.css';
+import HomeLayout from "../layouts/HomeLayout.astro";
+import HomeHeader from "../components/HomeHeader.astro";
+import HomeFooter from "../components/HomeFooter.astro";
+import metadata from "../templates/metadata.json";
+import "../styles/nwoir-landing.css";
 
 const meta = metadata.nwoir;
 ---
 <HomeLayout title={meta.title} description={meta.description}>
+  <meta slot="head" name="twitter:description" content={meta.description} />
   <HomeHeader current="/nwoir" />
 
-  <main id="main-content" tabindex="-1" class="rh-pv rh-ir">
-    <section class="pv-hero" aria-labelledby="ir-title">
-      <div class="pv-hero__glow"></div>
-      <div class="rh-wrap pv-hero__inner">
-        <p class="pv-kicker pv-kicker--light">NWO Interventional Radiology</p>
-        <h1 class="pv-hero__title" id="ir-title">Treat an enlarged prostate without surgery.</h1>
-        <p class="pv-hero__lede">Prostate artery embolization shrinks the prostate from the inside, through a pinhole in the wrist or groin. No cutting, no general anesthetic, no catheter for most men, and home the same afternoon &mdash; with normal ejaculation preserved in the large majority of patients.</p>
-        <ul class="ir-sub">
-          <li><i aria-hidden="true"></i>Outpatient</li>
-          <li><i aria-hidden="true"></i>Local anesthetic and light sedation</li>
-          <li><i aria-hidden="true"></i>Home the same day</li>
-          <li><i aria-hidden="true"></i>Back to normal in days, not weeks</li>
-        </ul>
-        <div class="ir-herocta">
-          <a class="ir-btn ir-btn--p" href={mainTel}>Ask if you&rsquo;re a candidate</a>
-          <a class="ir-btn ir-btn--s" href="#refer">Refer a patient</a>
-        </div>
-      </div>
-    </section>
+<main id="main-content" tabindex="-1" class="ir2">
+<section class="ir2-hero" aria-labelledby="ir2-title"><div class="ir2-wrap">
+<img class="ir2-hero__logo" src="/images/nwoir-logo-teal.png" width="825" height="216" alt="nwo IR, Northwest Ohio Interventional Radiology">
+<p class="ir2-label">Prostate artery embolization</p>
+<h1 id="ir2-title">Treat an enlarged prostate <span>without surgery.</span></h1>
+<p class="ir2-lead">Prostate artery embolization (PAE) shrinks the prostate from the inside, through a pinhole in the wrist or groin. No cutting, no general anesthetic, no catheter for most men, and home the same afternoon, with normal ejaculation preserved in the large majority of patients.</p>
+<div class="ir2-hero__actions"><a class="ir2-btn ir2-btn--aqua" href="#ir2-score">Check your symptom score</a><a class="ir2-btn ir2-btn--line" href="tel:4197256850">Ask if you&rsquo;re a candidate</a><a class="ir2-btn ir2-btn--line" href="#ir2-refer">Refer a patient</a></div>
+<ul class="ir2-facts"><li><b>Outpatient</b>No hospital admission</li><li><b>Awake, comfortable</b>Local anesthetic and light sedation</li><li><b>Home the same day</b>A bandage, not stitches</li><li><b>Back in days</b>Not weeks</li></ul>
+</div></section>
 
-    <section class="pv-sect" aria-labelledby="ir-why-title">
-      <div class="rh-wrap pv-sect__inner">
-        <div class="pv-sect-head">
-          <div>
-            <p class="pv-kicker">Why men come in</p>
-            <h2 id="ir-why-title">If this is your night, it is worth a conversation</h2>
-          </div>
-          <p>Benign prostatic hyperplasia affects roughly half of men over 50 and most men over 80. It is not cancer, and it is not something you have to live with.</p>
-        </div>
-        <div class="ir-symp">
-          <div class="ir-sy">
-            <h3>Going too often</h3>
-            <ul><li>Up two, three, four times a night</li><li>Always knowing where the bathroom is</li><li>Sudden urgency you can&rsquo;t put off</li><li>Going again twenty minutes later</li></ul>
-          </div>
-          <div class="ir-sy">
-            <h3>Not emptying</h3>
-            <ul><li>A weak or split stream</li><li>Straining or waiting for it to start</li><li>Dribbling at the end</li><li>Feeling like there is still more</li></ul>
-          </div>
-          <div class="ir-sy">
-            <h3>It has gone further</h3>
-            <ul><li>You have been in retention</li><li>You are living with a catheter</li><li>Repeated urinary infections</li><li>Blood in the urine</li><li>Bladder stones or kidney strain</li></ul>
-          </div>
-          <div class="ir-sy">
-            <h3>The medication isn&rsquo;t working</h3>
-            <ul><li>Tamsulosin that stopped helping</li><li>Dizziness or fainting on alpha blockers</li><li>Low libido on finasteride or dutasteride</li><li>You simply don&rsquo;t want pills for life</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="ir2-sec ir2-fold-sec" id="f-why-men-come-in"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">Why men come in</span><span class="ir2-fold__t" role="heading" aria-level="2">If this is your night, it&rsquo;s worth a conversation</span><span class="ir2-fold__d">Getting up at night, a weak stream, or pills that have stopped working.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap">
+<div class="ir2-head">
+<p class="ir2-lead">Benign prostatic hyperplasia (BPH) affects roughly half of men over 50 and most men over 80. It is not cancer, and it is not something you have to live with.</p></div>
+<div class="ir2-cards">
+<article class="ir2-card"><div class="ir2-card__n">01</div><h3>Going too often</h3><ul><li>Up two, three, four times a night</li><li>Always knowing where the bathroom is</li><li>Sudden urgency you can&rsquo;t put off</li><li>Going again twenty minutes later</li></ul></article>
+<article class="ir2-card"><div class="ir2-card__n">02</div><h3>Not emptying</h3><ul><li>A weak or split stream</li><li>Straining or waiting for it to start</li><li>Dribbling at the end</li><li>Feeling like there is still more</li></ul></article>
+<article class="ir2-card"><div class="ir2-card__n">03</div><h3>It has gone further</h3><ul><li>You have been in retention</li><li>You are living with a catheter</li><li>Repeated urinary infections</li><li>Blood in the urine</li><li>Bladder stones or kidney strain</li></ul></article>
+<article class="ir2-card"><div class="ir2-card__n">04</div><h3>The medication isn&rsquo;t working</h3><ul><li>Tamsulosin that stopped helping</li><li>Dizziness or fainting on alpha blockers</li><li>Low libido on finasteride or dutasteride</li><li>You simply don&rsquo;t want pills for life</li></ul></article>
+</div>
+<div class="ir2-cards__cta">Sound familiar? Put a number on it.<a class="ir2-btn ir2-btn--teal" href="#ir2-score">Take the 2-minute symptom score</a></div>
+</div></div></details></section>
 
-    <section class="pv-sect pv-sect--alt" aria-labelledby="ir-proc-title">
-      <div class="rh-wrap pv-sect__inner">
-        <div class="pv-sect-head">
-          <div>
-            <p class="pv-kicker">The procedure</p>
-            <h2 id="ir-proc-title">What prostate artery embolization actually is</h2>
-          </div>
-        </div>
-        <div class="ir-split">
-          <div class="ir-prose">
-            <p>An enlarged prostate is living tissue, and living tissue needs a blood supply. <b>PAE cuts that supply.</b> An interventional radiologist threads a catheter roughly the width of a wire through the radial artery at your wrist, or the femoral artery at the top of your leg, and navigates it under live X-ray to the two small arteries feeding the prostate. Thousands of microscopic beads are released into those vessels and block them.</p>
-            <p>Starved of blood, the overgrown tissue shrinks over the following weeks. The urethra it was squeezing opens back up. Nothing is cut, nothing is burned, nothing is removed through the urethra, and the nerves and muscle that control erection and ejaculation are never touched.</p>
-            <p>You are awake but sedated. The entry point is a puncture, not an incision &mdash; it gets a bandage, not stitches. <b>Most men are home within a few hours and back to desk work in a day or two.</b></p>
-            <p>It was first performed for BPH in 2008, has been studied in randomized trials against both TURP and laser enucleation, and appears in the American Urological Association&rsquo;s BPH guideline <span class="ir-todo">CONFIRM STRENGTH</span> and the European Association of Urology&rsquo;s 2023 guideline.</p>
-          </div>
-          <ul class="ir-expect">
-            <li>Local anesthetic at the wrist or groin, plus light sedation &mdash; no breathing tube, no spinal</li>
-            <li>Typically one to two hours on the table</li>
-            <li>A bandage over a puncture. No incision, no stitches, no scar</li>
-            <li>No tissue removed through the urethra</li>
-            <li>Most men avoid a catheter entirely</li>
-            <li>Home the same day, no hospital admission</li>
-            <li>Symptoms ease over two to twelve weeks as the gland shrinks</li>
-            <li>Works on large glands that make TURP difficult</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<section class="ir2-sec ir2-sec--mist" id="ir2-score" aria-labelledby="ir2-score-title"><div class="ir2-wrap">
+<div class="ir2-head"><p class="ir2-label">Interactive &middot; AUA Symptom Score</p><h2 class="ir2-h2" id="ir2-score-title">What&rsquo;s your symptom score?</h2>
+<p class="ir2-lead">This is the American Urological Association Symptom Index, the same seven questions urologists use to measure BPH symptoms (it&rsquo;s also called the IPSS). Think about the <strong>past month</strong>. Your score updates as you go, so change any answer and watch it move.</p></div>
+<div class="ir2-aua">
+<div class="ir2-aua__qs" id="ir2-aua" role="group" aria-labelledby="ir2-score-title">
+<div class="ir2-presets" aria-label="Try an example">Try an example:<button type="button" data-preset="1,1,0,1,1,0,1,1">Mild</button><button type="button" data-preset="3,3,2,3,3,2,2,4">Moderate</button><button type="button" data-preset="4,5,4,4,5,4,4,5">Severe</button></div>
+<fieldset class="ir2-q" data-kind="v"><legend><small>1. Incomplete emptying</small>How often have you had the sensation of not emptying your bladder completely after you finished urinating?</legend><div class="ir2-q__opts" data-lo="0 = Not at all" data-hi="5 = Almost always"><label class="ir2-opt" title="Not at all"><input type="radio" name="q1" value="0"><span><b>0</b><i>Not at all</i></span></label><label class="ir2-opt" title="Less than 1 time in 5"><input type="radio" name="q1" value="1"><span><b>1</b><i>Less than 1 time in 5</i></span></label><label class="ir2-opt" title="Less than half the time"><input type="radio" name="q1" value="2"><span><b>2</b><i>Less than half the time</i></span></label><label class="ir2-opt" title="About half the time"><input type="radio" name="q1" value="3"><span><b>3</b><i>About half the time</i></span></label><label class="ir2-opt" title="More than half the time"><input type="radio" name="q1" value="4"><span><b>4</b><i>More than half the time</i></span></label><label class="ir2-opt" title="Almost always"><input type="radio" name="q1" value="5"><span><b>5</b><i>Almost always</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset><fieldset class="ir2-q" data-kind="s"><legend><small>2. Frequency</small>How often have you had to urinate again less than two hours after you finished urinating?</legend><div class="ir2-q__opts" data-lo="0 = Not at all" data-hi="5 = Almost always"><label class="ir2-opt" title="Not at all"><input type="radio" name="q2" value="0"><span><b>0</b><i>Not at all</i></span></label><label class="ir2-opt" title="Less than 1 time in 5"><input type="radio" name="q2" value="1"><span><b>1</b><i>Less than 1 time in 5</i></span></label><label class="ir2-opt" title="Less than half the time"><input type="radio" name="q2" value="2"><span><b>2</b><i>Less than half the time</i></span></label><label class="ir2-opt" title="About half the time"><input type="radio" name="q2" value="3"><span><b>3</b><i>About half the time</i></span></label><label class="ir2-opt" title="More than half the time"><input type="radio" name="q2" value="4"><span><b>4</b><i>More than half the time</i></span></label><label class="ir2-opt" title="Almost always"><input type="radio" name="q2" value="5"><span><b>5</b><i>Almost always</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset><fieldset class="ir2-q" data-kind="v"><legend><small>3. Intermittency</small>How often have you found you stopped and started again several times when you urinated?</legend><div class="ir2-q__opts" data-lo="0 = Not at all" data-hi="5 = Almost always"><label class="ir2-opt" title="Not at all"><input type="radio" name="q3" value="0"><span><b>0</b><i>Not at all</i></span></label><label class="ir2-opt" title="Less than 1 time in 5"><input type="radio" name="q3" value="1"><span><b>1</b><i>Less than 1 time in 5</i></span></label><label class="ir2-opt" title="Less than half the time"><input type="radio" name="q3" value="2"><span><b>2</b><i>Less than half the time</i></span></label><label class="ir2-opt" title="About half the time"><input type="radio" name="q3" value="3"><span><b>3</b><i>About half the time</i></span></label><label class="ir2-opt" title="More than half the time"><input type="radio" name="q3" value="4"><span><b>4</b><i>More than half the time</i></span></label><label class="ir2-opt" title="Almost always"><input type="radio" name="q3" value="5"><span><b>5</b><i>Almost always</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset><fieldset class="ir2-q" data-kind="s"><legend><small>4. Urgency</small>How often have you found it difficult to postpone urination?</legend><div class="ir2-q__opts" data-lo="0 = Not at all" data-hi="5 = Almost always"><label class="ir2-opt" title="Not at all"><input type="radio" name="q4" value="0"><span><b>0</b><i>Not at all</i></span></label><label class="ir2-opt" title="Less than 1 time in 5"><input type="radio" name="q4" value="1"><span><b>1</b><i>Less than 1 time in 5</i></span></label><label class="ir2-opt" title="Less than half the time"><input type="radio" name="q4" value="2"><span><b>2</b><i>Less than half the time</i></span></label><label class="ir2-opt" title="About half the time"><input type="radio" name="q4" value="3"><span><b>3</b><i>About half the time</i></span></label><label class="ir2-opt" title="More than half the time"><input type="radio" name="q4" value="4"><span><b>4</b><i>More than half the time</i></span></label><label class="ir2-opt" title="Almost always"><input type="radio" name="q4" value="5"><span><b>5</b><i>Almost always</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset><fieldset class="ir2-q" data-kind="v"><legend><small>5. Weak stream</small>How often have you had a weak urinary stream?</legend><div class="ir2-q__opts" data-lo="0 = Not at all" data-hi="5 = Almost always"><label class="ir2-opt" title="Not at all"><input type="radio" name="q5" value="0"><span><b>0</b><i>Not at all</i></span></label><label class="ir2-opt" title="Less than 1 time in 5"><input type="radio" name="q5" value="1"><span><b>1</b><i>Less than 1 time in 5</i></span></label><label class="ir2-opt" title="Less than half the time"><input type="radio" name="q5" value="2"><span><b>2</b><i>Less than half the time</i></span></label><label class="ir2-opt" title="About half the time"><input type="radio" name="q5" value="3"><span><b>3</b><i>About half the time</i></span></label><label class="ir2-opt" title="More than half the time"><input type="radio" name="q5" value="4"><span><b>4</b><i>More than half the time</i></span></label><label class="ir2-opt" title="Almost always"><input type="radio" name="q5" value="5"><span><b>5</b><i>Almost always</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset><fieldset class="ir2-q" data-kind="v"><legend><small>6. Straining</small>How often have you had to push or strain to begin urination?</legend><div class="ir2-q__opts" data-lo="0 = Not at all" data-hi="5 = Almost always"><label class="ir2-opt" title="Not at all"><input type="radio" name="q6" value="0"><span><b>0</b><i>Not at all</i></span></label><label class="ir2-opt" title="Less than 1 time in 5"><input type="radio" name="q6" value="1"><span><b>1</b><i>Less than 1 time in 5</i></span></label><label class="ir2-opt" title="Less than half the time"><input type="radio" name="q6" value="2"><span><b>2</b><i>Less than half the time</i></span></label><label class="ir2-opt" title="About half the time"><input type="radio" name="q6" value="3"><span><b>3</b><i>About half the time</i></span></label><label class="ir2-opt" title="More than half the time"><input type="radio" name="q6" value="4"><span><b>4</b><i>More than half the time</i></span></label><label class="ir2-opt" title="Almost always"><input type="radio" name="q6" value="5"><span><b>5</b><i>Almost always</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset><fieldset class="ir2-q" data-kind="s"><legend><small>7. Nighttime urination</small>How many times did you most typically get up to urinate from the time you went to bed at night until the time you got up in the morning?</legend><div class="ir2-q__opts" data-lo="0 = None" data-hi="5 = 5 or more times"><label class="ir2-opt" title="None"><input type="radio" name="q7" value="0"><span><b>0</b><i>None</i></span></label><label class="ir2-opt" title="1 time"><input type="radio" name="q7" value="1"><span><b>1</b><i>1 time</i></span></label><label class="ir2-opt" title="2 times"><input type="radio" name="q7" value="2"><span><b>2</b><i>2 times</i></span></label><label class="ir2-opt" title="3 times"><input type="radio" name="q7" value="3"><span><b>3</b><i>3 times</i></span></label><label class="ir2-opt" title="4 times"><input type="radio" name="q7" value="4"><span><b>4</b><i>4 times</i></span></label><label class="ir2-opt" title="5 or more times"><input type="radio" name="q7" value="5"><span><b>5</b><i>5 or more times</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset><fieldset class="ir2-q ir2-q--qol" data-kind="qol"><legend><small>Quality of life</small>If you were to spend the rest of your life with your urinary condition just the way it is now, how would you feel about that?</legend><div class="ir2-q__opts" data-lo="0 = Delighted" data-hi="6 = Terrible"><label class="ir2-opt" title="Delighted"><input type="radio" name="qol" value="0"><span><b>0</b><i>Delighted</i></span></label><label class="ir2-opt" title="Pleased"><input type="radio" name="qol" value="1"><span><b>1</b><i>Pleased</i></span></label><label class="ir2-opt" title="Mostly satisfied"><input type="radio" name="qol" value="2"><span><b>2</b><i>Mostly satisfied</i></span></label><label class="ir2-opt" title="Mixed"><input type="radio" name="qol" value="3"><span><b>3</b><i>Mixed</i></span></label><label class="ir2-opt" title="Mostly dissatisfied"><input type="radio" name="qol" value="4"><span><b>4</b><i>Mostly dissatisfied</i></span></label><label class="ir2-opt" title="Unhappy"><input type="radio" name="qol" value="5"><span><b>5</b><i>Unhappy</i></span></label><label class="ir2-opt" title="Terrible"><input type="radio" name="qol" value="6"><span><b>6</b><i>Terrible</i></span></label></div><p class="ir2-q__pick" aria-hidden="true"></p></fieldset>
+</div>
+<aside class="ir2-panel" aria-live="polite" aria-labelledby="ir2-panel-title">
+<h3 id="ir2-panel-title">Your score</h3>
+<div class="ir2-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="50"/><circle class="bar" id="ir2-bar" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+<div class="ir2-dial__num"><b id="ir2-total">0</b><span>out of 35</span></div></div>
+<p class="ir2-band" id="ir2-band">Start answering</p>
+<p class="ir2-progress" id="ir2-progress">0 of 7 questions answered</p>
+<div class="ir2-scale" aria-hidden="true"><span class="ir2-scale__paetag">PAE often considered &rarr;</span><span class="ir2-scale__pae"></span><div class="ir2-scale__bar"><i></i><i></i><i></i></div><span class="ir2-scale__marker" id="ir2-marker" style="left:0%"></span><div class="ir2-scale__labels"><span>Mild 0&ndash;7</span><span>Moderate 8&ndash;19</span><span>Severe 20&ndash;35</span></div></div>
+<div class="ir2-sub"><div><b id="ir2-void">0</b><span>Emptying symptoms<br>(questions 1, 3, 5, 6)</span></div><div><b id="ir2-store">0</b><span>Storage symptoms<br>(questions 2, 4, 7)</span></div></div>
+<p class="ir2-msg" id="ir2-msg">Answer the seven questions on the left. There are no wrong answers, and nothing you enter leaves this page.</p>
+<p class="ir2-qolout" id="ir2-qolout" hidden></p>
+<div class="ir2-panel__actions"><a class="ir2-btn ir2-btn--aqua" href="tel:4197256850">Talk to us about your score</a><button type="button" class="ir2-btn ir2-btn--line" id="ir2-print">Print for my visit</button><button type="button" class="ir2-btn ir2-btn--line" id="ir2-reset">Start over</button></div>
+<p class="ir2-fine">A screening tool, not a diagnosis. Symptoms like these can have causes other than an enlarged prostate, so bring your score to a visit. If you can&rsquo;t pass urine at all, get care right away.</p>
+</aside>
+</div>
+<a class="ir2-mini" id="ir2-mini" href="#ir2-panel-title" aria-hidden="true" tabindex="-1"><span class="ir2-mini__n" id="ir2-mini-n">0</span><span class="ir2-mini__t"><b id="ir2-mini-b">Your score</b><small id="ir2-mini-p">0 of 7 answered</small></span><span class="ir2-mini__go">See result &darr;</span></a>
+</div></section>
 
-    <section class="ir-stats" aria-labelledby="ir-stats-title">
-      <div class="rh-wrap ir-stats__inner">
-        <p class="pv-kicker pv-kicker--light">The numbers</p>
-        <h2 class="ir-h2" id="ir-stats-title">What the published series show</h2>
-        <div class="ir-sgrid">
-          <div class="ir-st"><b>85&ndash;95%</b><span>of men keep normal ejaculation after PAE. After TURP, retrograde ejaculation is reported in up to 90%.</span></div>
-          <div class="ir-st"><b>22&nbsp;&rarr;&nbsp;10</b><span>average IPSS symptom score before and two years after, in a multicentre series of 1,015 men. A separate 1,075-man series held at 22.6&nbsp;&rarr;&nbsp;10.4 out to five years.</span></div>
-          <div class="ir-st"><b>82&ndash;94%</b><span>of men who came in catheter-dependent were voiding on their own within two to four weeks.</span></div>
-          <div class="ir-st"><b>1&ndash;3%</b><span>major complication rate, against 10&ndash;15% reported for TURP. Minor complications run 5&ndash;10%.</span></div>
-          <div class="ir-st"><b>&gt;85%</b><span>technical success in standard cases &mdash; both prostate arteries found and embolized.</span></div>
-          <div class="ir-st"><b>1&ndash;3 days</b><span>to normal activity, against two to four weeks after TURP, which also usually means two to three nights in hospital.</span></div>
-        </div>
-        <p class="ir-statnote">Figures are drawn from published cohorts, randomized trials and pooled series summarised in the 2025 review cited at the foot of this page. They describe what has been reported in the literature, not a promise about any individual result. Series differ in technique, embolic agent, prostate size and follow-up, and ranges reflect that.</p>
-      </div>
-    </section>
+<section class="ir2-sec ir2-fold-sec" id="f-the-procedure"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">The procedure</span><span class="ir2-fold__t" role="heading" aria-level="2">What prostate artery embolization actually is</span><span class="ir2-fold__d">A pinhole, microscopic beads, and a prostate that shrinks over the following weeks.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap">
+<div class="ir2-split">
+<div>
+<div class="ir2-prose">
+<p>An enlarged prostate is living tissue, and living tissue needs a blood supply. <strong>PAE cuts that supply.</strong> An interventional radiologist threads a catheter roughly the width of a wire through the artery at your wrist or the top of your leg, and guides it under live X-ray to the two small arteries feeding the prostate. Thousands of microscopic beads are released into those vessels and block them.</p>
+<p>Starved of blood, the overgrown tissue shrinks over the following weeks, and the urethra it was squeezing opens back up. Nothing is cut, burned or removed, and the nerves and muscle that control erection and ejaculation are never touched.</p>
+<p>It was first performed for BPH in 2008, has been studied in randomized trials against both TURP and laser enucleation, and appears in the American Urological Association&rsquo;s BPH guideline <span class="ir2-tbd">CONFIRM STRENGTH</span> and the European Association of Urology&rsquo;s 2023 guideline.</p>
+</div></div>
+<figure class="ir2-figure"><img src="/images/nwoir-pae-angiogram.webp" width="1672" height="941" alt="Angiogram of the prostate arteries on a monitor in an interventional radiology suite" loading="lazy" decoding="async"><figcaption>Under live X-ray, the prostate arteries are mapped and then blocked with microscopic beads.</figcaption></figure>
+</div>
+<ul class="ir2-checks"><li>Local anesthetic plus light sedation. No breathing tube, no spinal</li><li>Typically one to two hours on the table</li><li>A bandage over a puncture. No incision, no stitches, no scar</li><li>No tissue removed through the urethra</li><li>Most men avoid a catheter entirely</li><li>Home the same day, no hospital admission</li><li>Symptoms ease over two to twelve weeks</li><li>Works on large glands that make TURP difficult</li></ul>
+</div></div></details></section>
 
-    <section class="pv-sect" aria-labelledby="ir-cmp-title">
-      <div class="rh-wrap pv-sect__inner">
-        <div class="pv-sect-head">
-          <div>
-            <p class="pv-kicker">Honest comparison</p>
-            <h2 id="ir-cmp-title">PAE against the operations</h2>
-          </div>
-          <p>No single treatment wins on every line. Here is where each one is genuinely better, including where PAE is not.</p>
-        </div>
-        <div class="ir-tblwrap" tabindex="0" role="region" aria-labelledby="ir-cmp-title">
-          <table class="ir-cmp">
-            <thead><tr><td></td><th scope="col" class="ir-me">PAE</th><th scope="col">TURP</th><th scope="col">HoLEP</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Anesthesia</th><td class="ir-me">Local plus light sedation</td><td>General or spinal</td><td>General or spinal</td></tr>
-              <tr><th scope="row">Hospital stay</th><td class="ir-me">Home the same day</td><td>Two to three nights</td><td>One to two nights</td></tr>
-              <tr><th scope="row">Back to normal activity</th><td class="ir-me">One to three days</td><td>Two to four weeks</td><td>Two to four weeks</td></tr>
-              <tr><th scope="row">Symptom score drop at 12 months</th><td class="ir-me">12&ndash;15 points</td><td>18&ndash;20 points</td><td>About 17 points</td></tr>
-              <tr><th scope="row">Flow rate gain at 12 months</th><td class="ir-me">6&ndash;8 mL/s</td><td>15&ndash;18 mL/s</td><td>12&ndash;15 mL/s</td></tr>
-              <tr><th scope="row">Retrograde (dry) ejaculation</th><td class="ir-me">5&ndash;10%</td><td>65&ndash;80%</td><td>65&ndash;75%</td></tr>
-              <tr><th scope="row">Major complications</th><td class="ir-me">1&ndash;3%</td><td>10&ndash;15%</td><td>Comparable to TURP</td></tr>
-              <tr><th scope="row">Need for a second procedure by 2 years</th><td class="ir-me">10&ndash;20%</td><td>3&ndash;5%</td><td>Low</td></tr>
-              <tr><th scope="row">Very large glands (over 100 mL)</th><td class="ir-me">Works well; often the better option</td><td>Difficult above 80 mL</td><td>Designed for large glands</td></tr>
-              <tr><th scope="row">Men on blood thinners or unfit for anesthesia</th><td class="ir-me">Usually still possible</td><td>Often not</td><td>Often not</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="ir-honest">
-          <h3>The trade-off, stated plainly</h3>
-          <p>TURP and HoLEP relieve obstruction more completely than PAE does. In head-to-head randomized trials they beat PAE on symptom score and on flow rate, and that gap persists. If what you want is the largest possible improvement in flow and you are fit for an anesthetic, an operation is the better instrument.</p>
-          <p>PAE also needs repeating more often. Roughly one man in five has needed a further procedure within two years, and in five-year follow-up of one randomized trial, cumulative reintervention reached 47%. That is the real cost of a treatment that does not remove tissue.</p>
-          <p>What PAE buys in exchange is the part men tend to care about most: no general anesthetic, no hospital stay, a few days of recovery instead of a month, a much lower major complication rate, and sexual function left alone. For many men that trade is worth making. For some it is not. The point of the consultation is to work out which one you are.</p>
-        </div>
-      </div>
-    </section>
+<section class="ir2-sec ir2-fold-sec ir2-sec--dark" id="f-the-numbers"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">The numbers</span><span class="ir2-fold__t" role="heading" aria-level="2">What the published series show</span><span class="ir2-fold__d">Results, recovery time and complication rates at a glance.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap">
+<div class="ir2-head"></div>
+<div class="ir2-stats">
+<div class="ir2-stat"><b>85&ndash;95%</b><p>of men keep normal ejaculation after PAE. After TURP, retrograde ejaculation is reported in up to 90%.</p></div>
+<div class="ir2-stat"><b>22 &rarr; 10</b><p>average symptom score before and two years after, in a multicentre series of 1,015 men. A separate 1,075-man series held at 22.6 &rarr; 10.4 out to five years.</p></div>
+<div class="ir2-stat"><b>82&ndash;94%</b><p>of men who came in catheter-dependent were voiding on their own within two to four weeks.</p></div>
+<div class="ir2-stat"><b>1&ndash;3%</b><p>major complication rate, against 10&ndash;15% reported for TURP. Minor complications run 5&ndash;10%.</p></div>
+<div class="ir2-stat"><b>&gt;85%</b><p>technical success in standard cases: both prostate arteries found and embolized.</p></div>
+<div class="ir2-stat"><b>1&ndash;3 days</b><p>to normal activity, against two to four weeks after TURP, which also usually means two to three nights in hospital.</p></div>
+</div>
+<p class="ir2-note">Figures are drawn from published cohorts, randomized trials and pooled series summarised in the 2025 review cited at the foot of this page. They describe what has been reported in the literature, not a promise about any individual result. Series differ in technique, embolic agent, prostate size and follow-up, and ranges reflect that.</p>
+</div></div></details></section>
 
-    <section class="pv-sect pv-sect--alt" aria-labelledby="ir-cand-title">
-      <div class="rh-wrap pv-sect__inner">
-        <div class="pv-sect-head">
-          <div>
-            <p class="pv-kicker">Candidacy</p>
-            <h2 id="ir-cand-title">Who this is for</h2>
-          </div>
-          <p>Everyone is evaluated before anything is scheduled &mdash; symptom score, flow study, PSA, and cross-sectional imaging of the pelvic arteries.</p>
-        </div>
-        <div class="ir-two">
-          <div class="ir-yn">
-            <h3><em aria-hidden="true">&#10003;</em>Likely a candidate</h3>
-            <ul>
-              <li>Moderate to severe BPH symptoms, typically an IPSS above 12</li>
-              <li>Prostate roughly 30 to 200 mL &mdash; including the large glands that make TURP hard</li>
-              <li>Medication has failed, or the side effects aren&rsquo;t tolerable</li>
-              <li>You want to avoid a general anesthetic</li>
-              <li>Preserving ejaculation matters to you</li>
-              <li>You are in retention or catheter-dependent</li>
-              <li>Other conditions, or blood thinners, make surgery risky</li>
-            </ul>
-          </div>
-          <div class="ir-yn">
-            <h3><em aria-hidden="true">&#10007;</em>Not a candidate, or not yet</h3>
-            <ul>
-              <li>Untreated prostate cancer &mdash; that is a different pathway</li>
-              <li>An active urinary tract infection, until it is treated</li>
-              <li>Severe atherosclerosis that prevents catheter access to the prostatic arteries</li>
-              <li>A gland over roughly 200 mL, where success rates fall</li>
-              <li>Symptoms coming from the bladder rather than the prostate &mdash; a poorly contracting or overactive bladder will not improve</li>
-              <li>Severe kidney impairment or a contrast allergy that cannot be premedicated</li>
-              <li>Significant renal failure, which limits contrast use</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="ir2-sec ir2-fold-sec" id="f-honest-comparison"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">Honest comparison</span><span class="ir2-fold__t" role="heading" aria-level="2">PAE against the operations</span><span class="ir2-fold__d">How PAE compares with TURP and HoLEP, line by line.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap">
+<div class="ir2-head"><p class="ir2-lead">No single treatment wins on every line. Here is where each one is genuinely better, including where PAE is not.</p></div>
+<div class="ir2-tablewrap"><table class="ir2-table"><thead><tr><th scope="col"><span class="rh-sr">Measure</span></th><th scope="col" class="is-pae">PAE</th><th scope="col">TURP</th><th scope="col">HoLEP</th></tr></thead><tbody>
+<tr><th scope="row">Anesthesia</th><td class="is-pae">Local plus light sedation</td><td>General or spinal</td><td>General or spinal</td></tr>
+<tr><th scope="row">Hospital stay</th><td class="is-pae">Home the same day</td><td>Two to three nights</td><td>One to two nights</td></tr>
+<tr><th scope="row">Back to normal activity</th><td class="is-pae">One to three days</td><td>Two to four weeks</td><td>Two to four weeks</td></tr>
+<tr><th scope="row">Symptom score drop at 12 months</th><td class="is-pae">12&ndash;15 points</td><td>18&ndash;20 points</td><td>About 17 points</td></tr>
+<tr><th scope="row">Flow rate gain at 12 months</th><td class="is-pae">6&ndash;8 mL/s</td><td>15&ndash;18 mL/s</td><td>12&ndash;15 mL/s</td></tr>
+<tr><th scope="row">Retrograde (dry) ejaculation</th><td class="is-pae">5&ndash;10%</td><td>65&ndash;80%</td><td>65&ndash;75%</td></tr>
+<tr><th scope="row">Major complications</th><td class="is-pae">1&ndash;3%</td><td>10&ndash;15%</td><td>Comparable to TURP</td></tr>
+<tr><th scope="row">Second procedure by 2 years</th><td class="is-pae">10&ndash;20%</td><td>3&ndash;5%</td><td>Low</td></tr>
+<tr><th scope="row">Very large glands (over 100 mL)</th><td class="is-pae">Works well; often the better option</td><td>Difficult above 80 mL</td><td>Designed for large glands</td></tr>
+<tr><th scope="row">On blood thinners or unfit for anesthesia</th><td class="is-pae">Usually still possible</td><td>Often not</td><td>Often not</td></tr>
+</tbody></table></div>
+<div class="ir2-trade">
+<div><h3>Where surgery wins</h3><p>TURP and HoLEP relieve obstruction more completely. In head-to-head randomized trials they beat PAE on symptom score and flow rate, and that gap persists. If you want the largest possible improvement and you are fit for an anesthetic, an operation is the better instrument.</p></div>
+<div><h3>The real cost of PAE</h3><p>It needs repeating more often. Roughly one man in five has needed a further procedure within two years, and in five-year follow-up of one randomized trial, cumulative reintervention reached 47%.</p></div>
+<div><h3>What PAE buys</h3><p>No general anesthetic, no hospital stay, a few days of recovery instead of a month, a much lower major complication rate, and sexual function left alone. The point of the consultation is to work out which trade is right for you.</p></div>
+</div>
+</div></div></details></section>
 
-    <section class="pv-sect" aria-labelledby="ir-day-title">
-      <div class="rh-wrap pv-sect__inner">
-        <div class="pv-sect-head">
-          <div>
-            <p class="pv-kicker">The day itself</p>
-            <h2 id="ir-day-title">Start to finish</h2>
-          </div>
-        </div>
-        <ol class="ir-tl">
-          <li><b>Weeks before</b><p>Consultation, symptom score, flow study and PSA. Cross-sectional imaging of the pelvic arteries &mdash; usually CT angiography &mdash; so the anatomy is mapped before you ever get on the table. Prostatic arteries vary a great deal between men, and knowing the map in advance is most of the procedure.</p></li>
-          <li><b>The morning of</b><p>Nothing to eat for a few hours beforehand. You arrive, change, and an IV goes in. Antibiotics and anti-inflammatories are given. You will be awake and able to talk the whole time.</p></li>
-          <li><b>One to two hours</b><p>Local anesthetic at the wrist or groin, then a catheter is guided to the prostatic arteries under live imaging and cone-beam CT. Both sides are embolized. You may feel pressure; it should not hurt.</p></li>
-          <li><b>Afterwards</b><p>A few hours of observation, then home with someone to drive you. Expect some pelvic ache, more frequent urination for a few days, perhaps a little blood in the urine or semen, and sometimes a low-grade fever &mdash; this is post-embolization syndrome, it is expected, and it settles.</p></li>
-          <li><b>Weeks two to twelve</b><p>The gland shrinks and symptoms ease. Improvement is gradual, not overnight &mdash; most men notice a change within the first few weeks and the fuller effect by three months. <span class="ir-todo">FOLLOW-UP SCHEDULE</span></p></li>
-        </ol>
-      </div>
-    </section>
+<section class="ir2-sec ir2-fold-sec ir2-sec--mist" id="f-candidacy"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">Candidacy</span><span class="ir2-fold__t" role="heading" aria-level="2">Who this is for</span><span class="ir2-fold__d">Who is a good fit, and who should wait or choose something else.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap">
+<div class="ir2-head"><p class="ir2-lead">Everyone is evaluated before anything is scheduled: symptom score, flow study, PSA, and imaging of the pelvic arteries.</p></div>
+<div class="ir2-cand">
+<div class="ir2-cand__col ir2-cand__col--yes"><h3>Likely a candidate</h3><ul><li>Moderate to severe BPH symptoms, typically a symptom score above 12</li><li>Prostate roughly 30 to 200 mL, including the large glands that make TURP hard</li><li>Medication has failed, or the side effects aren&rsquo;t tolerable</li><li>You want to avoid a general anesthetic</li><li>Preserving ejaculation matters to you</li><li>You are in retention or catheter-dependent</li><li>Other conditions, or blood thinners, make surgery risky</li></ul></div>
+<div class="ir2-cand__col ir2-cand__col--no"><h3>Not a candidate, or not yet</h3><ul><li>Untreated prostate cancer: that is a different pathway</li><li>An active urinary tract infection, until it is treated</li><li>Severe atherosclerosis that prevents catheter access to the prostate arteries</li><li>A gland over roughly 200 mL, where success rates fall</li><li>Symptoms coming from the bladder rather than the prostate</li><li>Severe kidney impairment, or a contrast allergy that can&rsquo;t be premedicated</li></ul></div>
+</div>
+</div></div></details></section>
 
-    <section class="ir-refer" id="refer" aria-labelledby="ir-refer-title">
-      <div class="rh-wrap ir-refer__inner">
-        <p class="pv-kicker pv-kicker--light">For referring physicians</p>
-        <h2 class="ir-h2" id="ir-refer-title">Send us the men you would rather not operate on</h2>
-        <div class="ir-rgrid">
-          <div class="ir-ritem">
-            <h3>The patients who do best here</h3>
-            <p>Large glands. Men on anticoagulation. Men who refuse an anesthetic or are not fit for one. Men in retention who want a shot at getting the catheter out. Men who tell you plainly that ejaculation matters to them.</p>
-          </div>
-          <div class="ir-ritem">
-            <h3>Send with the referral</h3>
-            <ul>
-              <li>IPSS and QoL score, if you have them</li>
-              <li>Recent PSA, and any prostate biopsy result</li>
-              <li>Prostate volume &mdash; TRUS, CT or MRI</li>
-              <li>Uroflow and post-void residual</li>
-              <li>Creatinine or eGFR</li>
-              <li>Current medication, including anticoagulants</li>
-            </ul>
-          </div>
-          <div class="ir-ritem">
-            <h3>What happens next</h3>
-            <p>We respond within <span class="ir-todo">TURNAROUND</span> and contact the patient directly to arrange evaluation. You get the consultation note, the angiographic findings and the follow-up symptom scores. The patient stays yours &mdash; we are doing one procedure, not taking over the relationship.</p>
-          </div>
-          <div class="ir-ritem">
-            <h3>How to reach us</h3>
-            <p>Phone <span class="ir-todo">IR LINE</span> &middot; Fax <span class="ir-todo">FAX</span><br />Secure referral <span class="ir-todo">EMAIL / PORTAL</span><br />Performed at <span class="ir-todo">SITE(S)</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="ir2-sec ir2-fold-sec ir2-sec--dark" id="f-the-day-itself"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">The day itself</span><span class="ir2-fold__t" role="heading" aria-level="2">Start to finish</span><span class="ir2-fold__d">From the first visit to feeling better, step by step.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap ir2-split" style="align-items:start">
+<div><p class="ir2-lead">Prostate arteries vary a great deal between men. Mapping them in advance is most of the procedure, so the day itself is calm and short.</p>
+<figure class="ir2-figure" style="margin-top:28px"><img src="/images/hero-nwoir-angiogram-room.webp" width="1672" height="941" alt="Interventional radiology suite with an angiogram on screen" loading="lazy" decoding="async"></figure></div>
+<ol class="ir2-time">
+<li><h3>Weeks before</h3><p>Consultation, symptom score, flow study and PSA, plus imaging of the pelvic arteries (usually CT angiography) so the anatomy is mapped before you ever get on the table.</p></li>
+<li><h3>The morning of</h3><p>Nothing to eat for a few hours beforehand. You arrive, change, and an IV goes in. Antibiotics and anti-inflammatories are given. You are awake and able to talk the whole time.</p></li>
+<li><h3>One to two hours</h3><p>Local anesthetic at the wrist or groin, then a catheter is guided to the prostate arteries under live imaging. Both sides are embolized. You may feel pressure; it should not hurt.</p></li>
+<li><h3>Afterwards</h3><p>A few hours of observation, then home with someone to drive you. Expect some pelvic ache and more frequent urination for a few days, perhaps a little blood in the urine or semen, sometimes a low-grade fever. It is expected, and it settles.</p></li>
+<li><h3>Weeks two to twelve</h3><p>The gland shrinks and symptoms ease. Most men notice a change within the first few weeks and the fuller effect by three months. <span class="ir2-tbd">FOLLOW-UP SCHEDULE</span></p></li>
+</ol>
+</div></div></details></section>
 
-    <section class="pv-sect pv-sect--alt" aria-labelledby="ir-faq-title">
-      <div class="rh-wrap pv-sect__inner">
-        <div class="pv-sect-head">
-          <div>
-            <p class="pv-kicker">Questions</p>
-            <h2 id="ir-faq-title">What men ask before they book</h2>
-          </div>
-        </div>
-        <div class="ir-faq">
-          <details>
-            <summary>Will this affect my sex life?</summary>
-            <div class="ir-ans"><p>That is the main reason men choose it. PAE does not cut or burn the tissue around the urethra, so retrograde ejaculation &mdash; the &ldquo;dry orgasm&rdquo; that follows most prostate surgery &mdash; is reported in only about 5 to 10% of men, against 65 to 80% after TURP. Erectile function is generally unchanged, and some studies report a small improvement.</p></div>
-          </details>
-          <details>
-            <summary>Will I need a catheter?</summary>
-            <div class="ir-ans"><p>Most men do not. Occasionally one is needed for a short period if the prostate swells before it shrinks. For men who arrive already catheter-dependent, the aim is the opposite &mdash; published series report 82 to 94% voiding on their own within two to four weeks.</p></div>
-          </details>
-          <details>
-            <summary>How soon will I notice a difference?</summary>
-            <div class="ir-ans"><p>Days to weeks, not immediately. The prostate has to shrink first. Most men see a clear change within the first few weeks and the fuller effect by three months. If you want an improvement you can measure the morning after, an operation is the better choice.</p></div>
-          </details>
-          <details>
-            <summary>Does it hurt?</summary>
-            <div class="ir-ans"><p>The wrist or groin is numbed and you are lightly sedated, so the procedure itself is pressure rather than pain. Afterwards most men have a few days of pelvic ache, burning on urination and needing to go more often. Anti-inflammatories handle it.</p></div>
-          </details>
-          <details>
-            <summary>My prostate is very large. Am I too far gone?</summary>
-            <div class="ir-ans"><p>Probably the opposite. Size is where PAE has an advantage &mdash; TURP gets difficult above about 80 mL, while PAE has been studied in glands up to 200 mL. Above roughly 200 mL, success rates fall and surgery is usually the better option.</p></div>
-          </details>
-          <details>
-            <summary>Will I need it done again?</summary>
-            <div class="ir-ans"><p>Possibly. About one man in five has needed a further procedure within two years, and five-year data from one randomized trial put cumulative reintervention at 47%. PAE shrinks tissue rather than removing it, so the gland can regrow. We would rather you knew that now.</p></div>
-          </details>
-          <details>
-            <summary>Is it covered by insurance?</summary>
-            <div class="ir-ans"><p>Prostate artery embolization is billed under established embolization codes and is covered by many plans, including Medicare in most regions, when the clinical criteria are met. Coverage still varies by plan, and some require documented failure of medication first. <span class="ir-todo">VERIFY LOCAL COVERAGE</span> We check your benefits and obtain any prior authorization before scheduling, and you get a cost figure beforehand.</p></div>
-          </details>
-          <details>
-            <summary>Who actually does the procedure?</summary>
-            <div class="ir-ans"><p><span class="ir-todo">PHYSICIAN NAMES AND CREDENTIALS</span> PAE is performed by interventional radiologists with specific training in prostatic arterial anatomy. Your evaluation and your follow-up stay with a urologist, so the decision is made by someone who treats the whole condition, not only this procedure.</p></div>
-          </details>
-          <details>
-            <summary>What if PAE does not work for me?</summary>
-            <div class="ir-ans"><p>Nothing is burned away, so every surgical option stays open. Men who need a TURP or a HoLEP later can still have one. Choosing PAE first does not cost you the alternatives.</p></div>
-          </details>
-        </div>
-        <p class="ir-disclaim">This page is general information about a medical procedure, not medical advice, and it is not a complete account of the risks of prostate artery embolization. Published figures describe groups of patients in studies, not a prediction for any individual &mdash; results vary with prostate size, arterial anatomy, bladder function and technique. Every patient is evaluated individually, and some will be advised against PAE. Decisions about your treatment belong to you and your physicians.</p>
-        <p class="ir-refs"><b>Where these figures come from</b>
-          Outcome ranges and comparative figures on this page are drawn from Dinc R., &ldquo;Promising Minimally Invasive Option Emerging in the Treatment of Benign Prostatic Obstruction: Prostatic Artery Embolization,&rdquo; <i>Journal of Clinical Medicine</i> 2025 (doi:10.3390/jcm14248631), which summarises the randomized trials and multicentre cohorts behind each number, including Abt et&nbsp;al. (BMJ 2018; Eur Urol 2021), M&uuml;llhaupt et&nbsp;al. (Eur Urol Focus 2024), Pisco et&nbsp;al. (Eur Urol 2020), Knight et&nbsp;al. (CVIR 2020) and Bhatia et&nbsp;al. (JVIR 2024). <span class="ir-todo">VERIFY</span> Before publication, pull the primary papers and confirm each figure against them, and confirm the wording and strength of AUA Statement&nbsp;40 in the 2023 BPH guideline amendment.</p>
-      </div>
-    </section>
+<section class="ir2-sec ir2-fold-sec" id="ir2-refer"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">For referring physicians</span><span class="ir2-fold__t" role="heading" aria-level="2">Send us the men you would rather not operate on</span><span class="ir2-fold__d">How to refer, what to send, and what happens next.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap">
+<div class="ir2-head"></div>
+<div class="ir2-ref">
+<div><h3>Who does best here</h3><p>Large glands. Men on anticoagulation. Men who refuse an anesthetic or are not fit for one. Men in retention who want a shot at getting the catheter out. Men who tell you plainly that ejaculation matters to them.</p></div>
+<div><h3>Send with the referral</h3><ul><li>Symptom score and QoL score, if you have them</li><li>Recent PSA, and any prostate biopsy result</li><li>Prostate volume: TRUS, CT or MRI</li><li>Uroflow and post-void residual</li><li>Creatinine or eGFR</li><li>Current medication, including anticoagulants</li></ul></div>
+<div><h3>What happens next</h3><p>We respond within <span class="ir2-tbd">TURNAROUND</span> and contact the patient directly. You get the consultation note, the angiographic findings and the follow-up symptom scores. The patient stays yours.</p>
+<dl style="margin-top:16px"><dt>Phone</dt><dd><span class="ir2-tbd">IR LINE</span></dd><dt>Fax</dt><dd><span class="ir2-tbd">FAX</span></dd><dt>Secure</dt><dd><span class="ir2-tbd">EMAIL / PORTAL</span></dd><dt>Where</dt><dd><span class="ir2-tbd">SITE(S)</span></dd></dl></div>
+</div>
+</div></div></details></section>
 
-    <section class="ir-cta" aria-labelledby="ir-cta-title">
-      <div class="rh-wrap ir-cta__inner">
-        <div>
-          <h2 id="ir-cta-title">Find out in one visit</h2>
-          <p>A consultation tells you your symptom score, your prostate volume and whether your arteries will take a catheter. From there you will know whether PAE is the right instrument for your prostate, or whether you would be better served by an operation. Either answer is useful.</p>
-        </div>
-        <div class="ir-ctabox">
-          <a class="ir-big" href={mainTel}>{mainPhone}</a>
-          <dl>
-            <dt>IR line</dt><dd><span class="ir-todo">IR LINE</span></dd>
-            <dt>Fax</dt><dd><span class="ir-todo">FAX</span></dd>
-            <dt>Performed at</dt><dd><span class="ir-todo">SITE(S)</span></dd>
-            <dt>Hours</dt><dd><span class="ir-todo">HOURS</span></dd>
-          </dl>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="ir2-sec ir2-fold-sec ir2-sec--mist" id="f-questions"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">Questions</span><span class="ir2-fold__t" role="heading" aria-level="2">What men ask before they book</span><span class="ir2-fold__d">Ten common questions, answered.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap">
+<div class="ir2-head"></div>
+<div class="ir2-faq">
+<details><summary>Will this affect my sex life?</summary><p>That is the main reason men choose it. PAE does not cut or burn the tissue around the urethra, so retrograde (&ldquo;dry&rdquo;) ejaculation is reported in only about 5 to 10% of men, against 65 to 80% after TURP. Erectile function is generally unchanged, and some studies report a small improvement.</p></details>
+<details><summary>Will I need a catheter?</summary><p>Most men do not. Occasionally one is needed for a short period if the prostate swells before it shrinks. For men already catheter-dependent, published series report 82 to 94% voiding on their own within two to four weeks.</p></details>
+<details><summary>How soon will I notice a difference?</summary><p>Days to weeks, not immediately. The prostate has to shrink first. Most men see a clear change within the first few weeks and the fuller effect by three months.</p></details>
+<details><summary>Does it hurt?</summary><p>The wrist or groin is numbed and you are lightly sedated, so the procedure itself is pressure rather than pain. Afterwards most men have a few days of pelvic ache, burning on urination and needing to go more often. Anti-inflammatories handle it.</p></details>
+<details><summary>My prostate is very large. Am I too far gone?</summary><p>Probably the opposite. TURP gets difficult above about 80 mL, while PAE has been studied in glands up to 200 mL. Above roughly 200 mL, success rates fall and surgery is usually the better option.</p></details>
+<details><summary>Will I need it done again?</summary><p>Possibly. About one man in five has needed a further procedure within two years, and five-year data from one randomized trial put cumulative reintervention at 47%. PAE shrinks tissue rather than removing it, so the gland can regrow.</p></details>
+<details><summary>Is it covered by insurance?</summary><p>PAE is billed under established embolization codes and is covered by many plans, including Medicare in most regions, when clinical criteria are met. Coverage varies, and some plans require documented failure of medication first. <span class="ir2-tbd">VERIFY LOCAL COVERAGE</span> We check your benefits and obtain any prior authorization before scheduling.</p></details>
+<details><summary>Who actually does the procedure?</summary><p><span class="ir2-tbd">PHYSICIAN NAMES AND CREDENTIALS</span> PAE is performed by interventional radiologists trained in prostate arterial anatomy. Your evaluation and follow-up stay with a urologist, so the decision is made by someone who treats the whole condition.</p></details>
+<details><summary>What if PAE does not work for me?</summary><p>Nothing is burned away, so every surgical option stays open. Men who need a TURP or HoLEP later can still have one. Choosing PAE first does not cost you the alternatives.</p></details>
+<details><summary>Where does the symptom score come from?</summary><p>It is the American Urological Association Symptom Index, also known as the International Prostate Symptom Score (IPSS). Scores of 0&ndash;7 are mild, 8&ndash;19 moderate and 20&ndash;35 severe. The extra quality-of-life question is scored separately, from 0 (delighted) to 6 (terrible).</p></details>
+</div>
+</div></div></details></section>
+
+<section class="ir2-sec ir2-fold-sec" id="f-sources"><details class="ir2-fold"><summary class="ir2-fold__sum"><span class="ir2-wrap ir2-fold__in"><span class="ir2-fold__txt"><span class="ir2-label">Sources</span><span class="ir2-fold__t" role="heading" aria-level="2">Sources and disclaimer</span><span class="ir2-fold__d">General information, not medical advice. Where our figures come from.</span></span><span class="ir2-fold__btn" aria-hidden="true"><span class="ir2-fold__more">Read more</span><span class="ir2-fold__less">Close</span></span></span></summary><div class="ir2-fold__body"><div class="ir2-wrap ir2-sources">
+<p>This page is general information about a medical procedure, not medical advice, and it is not a complete account of the risks of prostate artery embolization. Published figures describe groups of patients in studies, not a prediction for any individual. Results vary with prostate size, arterial anatomy, bladder function and technique. Every patient is evaluated individually, and some will be advised against PAE.</p>
+<p><strong>Where these figures come from.</strong> Outcome ranges and comparative figures are drawn from Dinc R., &ldquo;Promising Minimally Invasive Option Emerging in the Treatment of Benign Prostatic Obstruction: Prostatic Artery Embolization,&rdquo; <em>Journal of Clinical Medicine</em> 2025 (doi:10.3390/jcm14248631), which summarises the randomized trials and multicentre cohorts behind each number, including Abt et&nbsp;al. (BMJ 2018; Eur Urol 2021), M&uuml;llhaupt et&nbsp;al. (Eur Urol Focus 2024), Pisco et&nbsp;al. (Eur Urol 2020), Knight et&nbsp;al. (CVIR 2020) and Bhatia et&nbsp;al. (JVIR 2024). <span class="ir2-tbd">VERIFY FIGURES AGAINST PRIMARY PAPERS</span></p>
+</div></div></details></section>
+
+<section class="ir2-cta" aria-labelledby="ir2-cta-title"><div class="ir2-wrap ir2-cta__inner">
+<div><p class="ir2-label">Find out in one visit</p><h2 id="ir2-cta-title">Is PAE right for your prostate?</h2><p>A consultation tells you your symptom score, your prostate volume and whether your arteries will take a catheter. Either answer is useful.</p>
+<div class="ir2-cta__actions"><a class="ir2-btn ir2-btn--aqua" href="tel:4197256850">Call (419) 725-6850</a><a class="ir2-btn ir2-btn--line" href="#ir2-score">Check your score first</a></div></div>
+<dl><dt>IR line</dt><dd><span class="ir2-tbd">IR LINE</span></dd><dt>Fax</dt><dd><span class="ir2-tbd">FAX</span></dd><dt>Performed at</dt><dd><span class="ir2-tbd">SITE(S)</span></dd><dt>Hours</dt><dd><span class="ir2-tbd">HOURS</span></dd></dl>
+</div></section>
+<script is:inline>(()=>{const g=document.getElementById("ir2-aua");if(g&&!g.reset)g.reset=()=>g.querySelectorAll("input:checked").forEach(i=>{i.checked=false});})();</script>
+<script is:inline>
+(() => {
+  const f = document.getElementById('ir2-aua'); if (!f) return;
+  const C = 314.16, $ = id => document.getElementById(id);
+  const QOL = ['Delighted','Pleased','Mostly satisfied','Mixed','Mostly dissatisfied','Unhappy','Terrible'];
+  const col = { mild: 'var(--ir-mild)', moderate: 'var(--ir-moderate)', severe: 'var(--ir-severe)' };
+  function update() {
+    let total = 0, n = 0, v = 0, s = 0;
+    f.querySelectorAll('fieldset[data-kind="v"], fieldset[data-kind="s"]').forEach(fs => {
+      const c = fs.querySelector('input:checked'); fs.classList.toggle('is-answered', !!c);
+      if (c) { const x = +c.value; total += x; n++; if (fs.dataset.kind === 'v') v += x; else s += x; }
+    });
+    const q = f.querySelector('input[name="qol"]:checked'); f.querySelector('.ir2-q--qol').classList.toggle('is-answered', !!q);
+    const band = total <= 7 ? 'mild' : total <= 19 ? 'moderate' : 'severe';
+    $('ir2-total').textContent = total; $('ir2-void').textContent = v; $('ir2-store').textContent = s;
+    $('ir2-progress').textContent = n === 7 ? 'All 7 questions answered' : n + ' of 7 questions answered';
+    const bar = $('ir2-bar'); bar.style.strokeDashoffset = C * (1 - total / 35); bar.style.stroke = col[band];
+    $('ir2-marker').style.left = (total / 35 * 100) + '%';
+    const label = { mild: 'Mild symptoms', moderate: 'Moderate symptoms', severe: 'Severe symptoms' }[band];
+    $('ir2-band').textContent = n ? label : 'Start answering'; $('ir2-band').style.color = n ? col[band] : '';
+    let m;
+    if (!n) m = 'Answer the seven questions on the left. There are no wrong answers, and nothing you enter leaves this page.';
+    else if (band === 'mild') m = '<b>Mild (0&ndash;7).</b> Many men in this range do well with simple changes and keeping an eye on things. Mention it at your next checkup.';
+    else if (band === 'moderate') m = '<b>Moderate (8&ndash;19).</b> This is the range where treatment is usually discussed, from medication to procedures.';
+    else m = '<b>Severe (20&ndash;35).</b> Symptoms at this level are worth a conversation with a urologist about all of your options.';
+    if (n && total > 12) m += ' Your score is in the range where <b>PAE is often considered</b> (typically above 12). A consultation confirms whether it fits your prostate.';
+    if (n && n < 7) m += ' <span style="opacity:.75">(' + (7 - n) + ' question' + (7 - n === 1 ? '' : 's') + ' still to go.)</span>';
+    if (n && v > s + 2) m += ' Most of your score comes from <b>emptying</b> symptoms (weak stream, straining, stopping and starting).';
+    else if (n && s > v + 2) m += ' Most of your score comes from <b>storage</b> symptoms (going often, urgency, getting up at night).';
+    $('ir2-msg').innerHTML = m;
+    $('ir2-mini-n').textContent = total; $('ir2-mini-n').style.background = n ? col[band] : ''; $('ir2-mini-b').textContent = n ? label : 'Your score'; $('ir2-mini-p').textContent = n + ' of 7 answered';
+    f.querySelectorAll('.ir2-q').forEach(fs => { const c = fs.querySelector('input:checked'), pk = fs.querySelector('.ir2-q__pick'); if (pk) pk.textContent = c ? c.value + ' = ' + c.parentNode.querySelector('i').textContent : ''; });
+    const qo = $('ir2-qolout'); if (q) { qo.hidden = false; qo.textContent = 'Quality of life: ' + q.value + ' of 6 (' + QOL[+q.value] + ')'; } else qo.hidden = true;
+  }
+  f.addEventListener('change', update);
+  f.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    b.dataset.preset.split(',').forEach((x, i) => { const name = i < 7 ? 'q' + (i + 1) : 'qol'; const r = f.querySelector('input[name="' + name + '"][value="' + x + '"]'); if (r) r.checked = true; });
+    update();
+  }));
+  $('ir2-reset').addEventListener('click', () => { f.reset(); update(); f.querySelector('input').focus({ preventScroll: true }); });
+  $('ir2-print').addEventListener('click', () => window.print());
+  const mini = $('ir2-mini'), panel = document.querySelector('.ir2-panel');
+  if ('IntersectionObserver' in window) {
+    let inQs = false, panelVis = false; const set = () => mini.classList.toggle('is-on', inQs && !panelVis);
+    new IntersectionObserver(e => { inQs = e[0].isIntersecting; set(); }).observe(f);
+    new IntersectionObserver(e => { panelVis = e[0].isIntersecting; set(); }, { threshold: .15 }).observe(panel);
+  }
+  update();
+})();
+(function () {
+  function openFor(id) { const t = id && document.getElementById(id); if (!t) return; const d = t.matches('details.ir2-fold') ? t : (t.querySelector('details.ir2-fold') || t.closest('details.ir2-fold')); if (d) d.open = true; }
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) openFor(a.getAttribute('href').slice(1)); });
+  openFor(location.hash.slice(1));
+})();
+</script>
+</main>
 
   <HomeFooter />
 </HomeLayout>

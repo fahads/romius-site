@@ -1,4 +1,9 @@
 {
+  "404": {
+    "title": "Not Found",
+    "description": "",
+    "image": ""
+  },
   "index": {
     "title": "RoMIUS Urology",
     "description": "",
@@ -44,11 +49,6 @@
     "description": "",
     "image": ""
   },
-  "404": {
-    "title": "Not Found",
-    "description": "",
-    "image": ""
-  },
   "detail_providers": {
     "title": "Romius Beta v2",
     "description": "",
@@ -60,8 +60,8 @@
     "image": ""
   },
   "nwoir": {
-    "title": "Prostate Artery Embolization — NWO Interventional Radiology",
-    "description": "Prostate artery embolization for an enlarged prostate — outpatient, no general anesthetic, ejaculation preserved. NWO Interventional Radiology.",
+    "title": "nwo IR | Prostate Artery Embolization (PAE) without surgery",
+    "description": "Prostate artery embolization treats an enlarged prostate without surgery: outpatient, no general anesthetic, home the same day. Check your AUA symptom score.",
     "image": ""
   }
 }
