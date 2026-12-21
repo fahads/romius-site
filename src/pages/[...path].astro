@@ -4,7 +4,7 @@ import { content,renderPage } from '../lib/site';
 export async function getStaticPaths() {
   const data=await content();
   return [
-    ...['contact','patient-resources','uropharm'].map(name=>({params:{path:name},props:{name,entry:undefined}})),
+    ...['contact','patient-resources'].map(name=>({params:{path:name},props:{name,entry:undefined}})),
     ...data.providers.map(entry=>({params:{path:`providers/${entry.data.slug}`},props:{name:'detail_providers',entry}})),
     ...data.conditions.map(entry=>({params:{path:`condition/${entry.data.slug}`},props:{name:'detail_condition',entry}}))
   ];
@@ -12,6 +12,6 @@ export async function getStaticPaths() {
 const {name,entry}=Astro.props;
 const page=await renderPage(name,entry);
 ---
-<SiteLayout standalone={name==='uropharm'} title={page.title} description={page.description}>
+<SiteLayout title={page.title} description={page.description}>
   <Fragment set:html={page.html} />
 </SiteLayout>

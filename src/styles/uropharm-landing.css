@@ -1,0 +1,295 @@
+/* URO Pharmacy landing page (/uropharm). Scoped to .up2 */
+.up2 { background: var(--rh-paper); color: var(--rh-navy); }
+.up2 h1, .up2 h2, .up2 h3 { color: var(--rh-navy); margin: 0; font-weight: 500; letter-spacing: -.015em; }
+.up2 p { margin: 0; }
+
+/* gold labels with the kidney, same as the Providers/Clinics pages */
+.up2-kicker { color: var(--rh-gold); font-size: clamp(26px, 3.4vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -.015em; margin: 0 0 6px; }
+.up2-kicker::after { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-left: .4em; vertical-align: -.16em; background: url("/images/kidney-gradient.png") center / contain no-repeat; }
+.up2-kicker--light { color: var(--rh-gold-light); }
+.up2-kicker--light::after { background-image: url("/images/kidney-gold.png"); }
+.up2-h2 { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; }
+.up2-lead { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: var(--rh-muted); }
+
+/* ---------- Hero ---------- */
+.up2-hero { position: relative; overflow: hidden; background: var(--rh-beige); padding: clamp(40px, 6vw, 88px) 0 clamp(96px, 9vw, 130px); }
+.up2-hero__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.up2-hero__logo { width: min(340px, 78%); height: auto; display: block; margin: 0 0 clamp(18px, 2vw, 28px); mix-blend-mode: multiply; }
+.up2-hero__title { font-size: clamp(36px, 4.6vw, 62px); line-height: 1.06; margin-bottom: 18px !important; }
+.up2-hero__title em { font-style: normal; color: var(--rh-gold); }
+.up2-hero .up2-lead { max-width: 560px; margin-bottom: 28px; }
+.up2-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.up2-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 26px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: .02em; text-decoration: none; transition: background .2s, color .2s, border-color .2s; border: 1.5px solid transparent; }
+.up2-btn--navy { background: var(--rh-navy); color: #fff; }
+.up2-btn--navy:hover { background: var(--rh-deep); }
+.up2-btn--outline { border-color: var(--rh-navy); color: var(--rh-navy); background: transparent; }
+.up2-btn--outline:hover { background: var(--rh-navy); color: #fff; }
+.up2-btn--white { background: #fff; color: var(--rh-navy); }
+.up2-btn--ghost { border-color: rgba(255,255,255,.45); color: #fff; }
+.up2-btn--ghost:hover { border-color: #fff; }
+
+/* hero art: big circle, like the reference's round photo */
+.up2-hero__art { position: relative; justify-self: center; width: min(100%, 520px); aspect-ratio: 1; }
+.up2-hero__circle { position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(120% 120% at 30% 20%, #2a5296 0%, var(--rh-navy) 55%, var(--rh-deep) 100%); box-shadow: 0 30px 60px -30px rgba(11,26,51,.55); }
+.up2-hero__circle::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1.5px solid rgba(226,163,90,.45); }
+.up2-hero__circle::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; border: 1px dashed rgba(226,163,90,.28); }
+.up2-hero__mark { position: absolute; inset: 27%; width: 46%; height: 46%; object-fit: contain; filter: drop-shadow(0 10px 30px rgba(0,0,0,.35)); z-index: 1; }
+.up2-hero__chip { position: absolute; z-index: 2; background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: 0 14px 34px -16px rgba(11,26,51,.45); font-size: 13.5px; line-height: 1.35; color: var(--rh-navy); max-width: 230px; }
+.up2-hero__chip b { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--rh-gold); margin-bottom: 2px; }
+.up2-hero__chip--a { left: -4%; bottom: 14%; }
+.up2-hero__chip--b { right: -2%; top: 10%; }
+
+/* ---------- Quick links row (overlaps hero bottom) ---------- */
+.up2-quick { position: relative; z-index: 2; margin-top: clamp(-80px, -6vw, -56px); }
+.up2-quick__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
+.up2-quick__a { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 92px; padding: 18px 20px; background: #fff; border: 1px solid var(--rh-line); border-radius: var(--rh-r-md); text-decoration: none; color: var(--rh-navy); box-shadow: 0 16px 34px -26px rgba(11,26,51,.5); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.up2-quick__a:hover { transform: translateY(-2px); border-color: var(--rh-gold-light); box-shadow: 0 22px 40px -26px rgba(11,26,51,.55); }
+.up2-quick__ic { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--rh-beige); color: var(--rh-gold); }
+.up2-quick__ic svg { width: 22px; height: 22px; }
+.up2-quick__t { flex: 1; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.up2-quick__t small { display: block; font-weight: 400; font-size: 13.5px; color: var(--rh-muted); margin-top: 2px; }
+.up2-quick__arr { flex: none; width: 18px; height: 18px; color: var(--rh-navy); transition: transform .2s; }
+.up2-quick__a:hover .up2-quick__arr { transform: translateX(3px); }
+
+/* ---------- Generic section ---------- */
+.up2-sec { padding: var(--rh-section-y) 0; }
+.up2-sec--white { background: #fff; }
+.up2-sec__head { max-width: 760px; margin-bottom: clamp(28px, 3vw, 44px); }
+.up2-sec__head .up2-h2 { margin-bottom: 12px; }
+
+/* What is a specialty pharmacy: split */
+.up2-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.up2-split .up2-h2 { margin-bottom: 16px; }
+.up2-split .up2-lead + .up2-lead { margin-top: 14px; }
+.up2-compare { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--rh-r-lg); overflow: hidden; border: 1px solid var(--rh-line); background: #fff; }
+.up2-compare__col { padding: clamp(20px, 2.4vw, 32px); }
+.up2-compare__col--sp { background: var(--rh-navy); color: #fff; }
+.up2-compare__col h3 { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; margin-bottom: 16px; color: var(--rh-quiet); }
+.up2-compare__col--sp h3 { color: var(--rh-gold-light); }
+.up2-compare ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; line-height: 1.45; }
+.up2-compare li { position: relative; padding-left: 22px; }
+.up2-compare li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--rh-line); }
+.up2-compare__col--sp li::before { background: var(--rh-gold-light); }
+
+/* Feature trio */
+.up2-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.up2-feat { background: var(--rh-paper); border-radius: var(--rh-r-lg); padding: clamp(22px, 2.4vw, 34px); }
+.up2-feat__ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--rh-navy); color: var(--rh-gold-light); margin-bottom: 20px; }
+.up2-feat__ic svg { width: 28px; height: 28px; }
+.up2-feat h3 { font-size: 20px; line-height: 1.25; margin-bottom: 10px; font-weight: 600; }
+.up2-feat p { color: var(--rh-muted); font-size: 15.5px; line-height: 1.6; }
+
+/* How it works: numbered cards on navy */
+.up2-steps-band { background: var(--rh-deep); color: #fff; }
+.up2-steps-band .up2-h2 { color: #fff; }
+.up2-steps-band .up2-lead { color: rgba(255,255,255,.72); }
+.up2-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); counter-reset: up2step; }
+.up2-step { counter-increment: up2step; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: var(--rh-r-lg); padding: 26px 22px 24px; }
+.up2-step::before { content: counter(up2step, decimal-leading-zero); display: block; font-size: 34px; font-weight: 600; color: var(--rh-gold-light); line-height: 1; margin-bottom: 18px; }
+.up2-step h3 { color: #fff; font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.up2-step p { color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.55; }
+
+/* Focus card: advanced prostate cancer */
+.up2-focus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--rh-r-lg); overflow: hidden; background: #fff; border: 1px solid var(--rh-line); }
+.up2-focus__copy { padding: clamp(26px, 3.4vw, 52px); display: flex; flex-direction: column; justify-content: center; }
+.up2-focus__copy .up2-h2 { margin-bottom: 14px; }
+.up2-focus__copy ul { margin: 18px 0 26px; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--rh-navy); font-size: 15.5px; }
+.up2-focus__copy li { padding-left: 28px; position: relative; }
+.up2-focus__copy li::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; background: url("/images/kidney-gradient.png") center / contain no-repeat; }
+.up2-focus__copy .up2-btn { align-self: flex-start; }
+.up2-focus__art { position: relative; min-height: 320px; background: radial-gradient(90% 90% at 70% 30%, #2a5296 0%, var(--rh-navy) 60%, var(--rh-deep) 100%); display: grid; place-items: center; }
+.up2-focus__art img { width: min(62%, 300px); height: auto; filter: drop-shadow(0 12px 30px rgba(0,0,0,.35)); }
+
+/* FAQ */
+.up2-faq { max-width: 920px; }
+.up2-faq details { border-bottom: 1px solid var(--rh-line); }
+.up2-faq details:first-of-type { border-top: 1px solid var(--rh-line); }
+.up2-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 4px; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; color: var(--rh-navy); }
+.up2-faq summary::-webkit-details-marker { display: none; }
+.up2-faq summary::after { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--rh-line);
+  background: linear-gradient(var(--rh-navy), var(--rh-navy)) center / 12px 1.5px no-repeat, linear-gradient(var(--rh-navy), var(--rh-navy)) center / 1.5px 12px no-repeat; transition: transform .2s, background-color .2s; }
+.up2-faq details[open] summary::after { transform: rotate(45deg); border-color: var(--rh-gold-light); }
+.up2-faq summary:hover { color: var(--rh-gold); }
+.up2-faq .up2-faq__a { padding: 0 4px 24px; color: var(--rh-muted); font-size: 16px; line-height: 1.65; max-width: 760px; }
+.up2-faq .up2-faq__a a { color: var(--rh-gold); font-weight: 600; }
+
+/* CTA band */
+.up2-cta { background: var(--rh-navy); color: #fff; padding: clamp(44px, 5vw, 72px) 0; }
+.up2-cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.up2-cta__title { color: #fff !important; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; margin: 0 0 8px !important; }
+.up2-cta p { color: rgba(255,255,255,.75); font-size: 16px; }
+.up2-cta__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Responsive ---------- */
+@media (width <= 1100px) {
+  .up2-quick__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .up2-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width <= 900px) {
+  .up2-hero__inner, .up2-split, .up2-focus { grid-template-columns: 1fr; }
+  .up2-hero__art { width: min(78%, 380px); order: -1; }
+  .up2-hero__chip--a { left: -10%; } .up2-hero__chip--b { right: -10%; }
+  .up2-feats { grid-template-columns: 1fr; }
+  .up2-focus__art { min-height: 220px; order: -1; }
+}
+@media (width <= 600px) {
+  .up2-hero__art { width: 74%; }
+  .up2-hero__chip { font-size: 12.5px; padding: 9px 12px; max-width: 170px; }
+  .up2-hero__chip--a { left: -14%; bottom: 6%; } .up2-hero__chip--b { right: -14%; top: 4%; }
+  .up2-quick__list, .up2-steps, .up2-compare { grid-template-columns: 1fr; }
+  .up2-hero__actions .up2-btn, .up2-cta__actions .up2-btn { flex: 1 1 100%; }
+}
+.up2-cta p.up2-kicker { font-size: clamp(26px, 3.4vw, 44px); color: var(--rh-gold-light); margin-bottom: 6px; }
+.up2-faq details { scroll-margin-top: 110px; }
+
+/* ===== Red palette (inspired by Optum's specialty pharmacy page) ===== */
+.up2 {
+  --up-red: #d8431b;        /* buttons, fills */
+  --up-red-text: #c13c17;   /* red text on light backgrounds (passes contrast) */
+  --up-red-soft: #fde9e1;   /* icon chips, soft fills */
+  --up-ink: #2b2a29;        /* charcoal text and dark buttons */
+  --up-muted: #5c5a57;
+  --up-cream: #faf8f2;
+  --up-sand: #f3eee4;
+  --up-line: #e7e1d6;
+  --up-sky: #dff3f6;        /* the light-blue circle behind the hero art */
+  background: var(--up-cream); color: var(--up-ink);
+}
+.up2 h1, .up2 h2, .up2 h3 { color: var(--up-ink); }
+.up2-lead, .up2-feat p, .up2-faq .up2-faq__a, .up2-quick__t small { color: var(--up-muted); }
+
+/* labels: red, with a red kidney (the kidney art is used as a mask so it takes the color) */
+.up2-kicker, .up2-cta p.up2-kicker { color: var(--up-red-text); }
+.up2-kicker::after { background: currentColor; -webkit-mask: url("/images/kidney-gold.png") center / contain no-repeat; mask: url("/images/kidney-gold.png") center / contain no-repeat; }
+.up2-kicker--light, .up2-cta p.up2-kicker { color: #ffd2c2; }
+.up2-kicker--light::after { background: currentColor; }
+
+/* hero */
+.up2-hero { background: var(--up-sand); }
+.up2-hero__title em { color: var(--up-red-text); }
+.up2-hero__circle { background: var(--up-sky); box-shadow: none; }
+.up2-hero__circle::before { border-color: rgba(216,67,27,.25); }
+.up2-hero__circle::after { border-color: rgba(216,67,27,.18); }
+.up2-hero__mark { visibility: hidden; }
+.up2-hero__art::after { content: ""; position: absolute; inset: 27%; z-index: 1; background: var(--up-red);
+  -webkit-mask: url("/images/kidney-gold.png") center / contain no-repeat; mask: url("/images/kidney-gold.png") center / contain no-repeat; }
+.up2-hero__chip { color: var(--up-ink); }
+.up2-hero__chip b { color: var(--up-red-text); }
+
+/* buttons: charcoal primary like Optum, red accents */
+.up2-btn--navy { background: var(--up-ink); color: #fff; }
+.up2-btn--navy:hover { background: #000; }
+.up2-btn--outline { border-color: var(--up-ink); color: var(--up-ink); }
+.up2-btn--outline:hover { background: var(--up-ink); color: #fff; }
+.up2-btn--white { color: var(--up-red-text); }
+
+/* quick links */
+.up2-quick__a { color: var(--up-ink); border-color: var(--up-line); box-shadow: 0 16px 34px -26px rgba(43,42,41,.45); }
+.up2-quick__a:hover { border-color: var(--up-red); }
+.up2-quick__ic { background: var(--up-red-soft); color: var(--up-red); }
+.up2-quick__t { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.up2-quick__a:hover .up2-quick__t { text-decoration-color: currentColor; }
+.up2-quick__arr { color: var(--up-red); }
+
+/* compare card */
+.up2-compare { border-color: var(--up-line); }
+.up2-compare__col--sp { background: var(--up-red); }
+.up2-compare__col--sp h3 { color: #fff; opacity: .85; }
+.up2-compare__col--sp li::before { background: #fff; }
+.up2-compare li::before { background: var(--up-line); }
+
+/* features */
+.up2-feat { background: var(--up-cream); }
+.up2-feat__ic { background: var(--up-red-soft); color: var(--up-red); }
+
+/* how it works: charcoal band, red numbers */
+.up2-steps-band { background: var(--up-ink); }
+.up2-step { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+.up2-step::before { color: #ff7a4f; }
+
+/* focus card */
+.up2-focus { border-color: var(--up-line); }
+.up2-focus__art { background: var(--up-sky); }
+.up2-focus__art img { visibility: hidden; }
+.up2-focus__art::after { content: ""; position: absolute; inset: 0; margin: auto; width: min(62%, 300px); aspect-ratio: 1; background: var(--up-red);
+  -webkit-mask: url("/images/kidney-gold.png") center / contain no-repeat; mask: url("/images/kidney-gold.png") center / contain no-repeat; }
+.up2-focus__copy li::before { background: var(--up-red); -webkit-mask: url("/images/kidney-gold.png") center / contain no-repeat; mask: url("/images/kidney-gold.png") center / contain no-repeat; }
+
+/* FAQ */
+.up2-faq details, .up2-faq details:first-of-type { border-color: var(--up-line); }
+.up2-faq summary { color: var(--up-ink); }
+.up2-faq summary:hover { color: var(--up-red-text); }
+.up2-faq summary::after { border-color: var(--up-line); background: linear-gradient(var(--up-ink), var(--up-ink)) center / 12px 1.5px no-repeat, linear-gradient(var(--up-ink), var(--up-ink)) center / 1.5px 12px no-repeat; }
+.up2-faq details[open] summary::after { border-color: var(--up-red); }
+.up2-faq .up2-faq__a a { color: var(--up-red-text); }
+
+/* closing band */
+.up2-cta { background: var(--up-red); }
+.up2-cta p { color: rgba(255,255,255,.85); }
+.up2-btn--ghost { border-color: rgba(255,255,255,.6); }
+.up2 .up2-step h3, .up2 .up2-steps-band h2 { color: #fff; }
+.up2-hero__logo { mix-blend-mode: normal; }
+/* focus card photo */
+.up2-focus__art--photo { background: #1c1a3a; }
+.up2-focus__art--photo::after { content: none; }
+.up2-focus__art--photo img { visibility: visible; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: none; }
+@media (width <= 900px) { .up2-focus__art--photo { min-height: 0; aspect-ratio: 660 / 363; } }
+/* hero circle photo: red prostate illustration */
+.up2-hero__circle--photo { background: #6b0d0d; box-shadow: 0 30px 60px -30px rgba(120,20,10,.55); }
+.up2-hero__circle--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; transform: scale(1.12); }
+.up2-hero__circle--photo::before, .up2-hero__circle--photo::after { z-index: 1; border-color: rgba(255,255,255,.28); }
+.up2-hero__art::after { content: none; }
+/* hero circle: family photo (grandfather + grandkids on the porch swing) */
+.up2-hero__circle--photo { background: #cfd6d8; box-shadow: 0 30px 60px -30px rgba(43,42,41,.45); }
+.up2-hero__circle--photo img { transform: none; object-position: 76% 50%; }
+.up2-hero__circle--photo::before, .up2-hero__circle--photo::after { content: none; }
+
+/* How it works: red prostate illustration faded in on the right */
+.up2-steps-band--photo { position: relative; isolation: isolate; overflow: hidden; }
+.up2-steps-band--photo::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(55%, 760px); z-index: -1;
+  background: linear-gradient(90deg, rgba(43,42,41,.55), rgba(43,42,41,.35)), url(/images/uropharm-prostate-glow.jpg) 50% 45% / cover no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent 0%, #000 45%); mask: linear-gradient(90deg, transparent 0%, #000 45%); }
+.up2-steps-band--photo .up2-step { background: rgba(43,42,41,.72); backdrop-filter: blur(3px); }
+@media (width <= 760px) {
+  .up2-steps-band--photo::before { width: 100%; opacity: .45; -webkit-mask: linear-gradient(180deg, #000 0%, transparent 70%); mask: linear-gradient(180deg, #000 0%, transparent 70%); }
+}
+/* keep the info cards off the faces in the family photo */
+.up2-hero__chip--b { top: auto; bottom: 4%; right: -4%; }
+.up2-hero__chip--a { bottom: auto; top: 8%; left: -6%; }
+@media (width <= 600px) { .up2-hero__chip--b { right: -14%; bottom: 0; } .up2-hero__chip--a { left: -14%; top: 4%; } }
+
+/* ===== No tan: white and cool light gray backgrounds ===== */
+.up2 { --up-cream: #ffffff; --up-sand: #ffffff; --up-line: #e4e6ea; --up-gray: #f5f6f8; background: #fff; }
+.up2-hero { background: #fff; }
+.up2-sec { background: #fff; }
+.up2-sec--white { background: var(--up-gray); }
+.up2-feat { background: #fff; border: 1px solid var(--up-line); }
+.up2-focus, .up2-compare, .up2-quick__a { border-color: var(--up-line); }
+
+/* ===== Hero photo: rectangle (rounded corners), not a circle ===== */
+.up2-hero__art { width: 100%; max-width: 640px; aspect-ratio: 3 / 2; justify-self: end; }
+.up2-hero__circle, .up2-hero__circle--photo { border-radius: 20px; box-shadow: 0 30px 60px -34px rgba(20,20,20,.45); }
+.up2-hero__circle--photo img { object-position: 50% 50%; }
+.up2-hero__chip--a { top: auto; bottom: -22px; left: -22px; }
+.up2-hero__chip--b { bottom: auto; top: -18px; right: -18px; }
+@media (width <= 900px) { .up2-hero__art { width: 100%; max-width: none; justify-self: stretch; margin-bottom: 10px; } .up2-hero__chip--a { left: 12px; bottom: -18px; } .up2-hero__chip--b { right: 12px; top: -16px; } }
+@media (width <= 600px) { .up2-hero__art { width: 100%; } .up2-hero__chip--a { left: 10px; bottom: -16px; top: auto; } .up2-hero__chip--b { right: 10px; top: -14px; bottom: auto; } }
+/* cards on the empty sky (top left) and the swing arm (bottom right), away from faces */
+.up2-hero__chip--b { top: -18px; left: -18px; right: auto; bottom: auto; }
+.up2-hero__chip--a { bottom: -20px; right: -18px; left: auto; top: auto; }
+@media (width <= 900px) { .up2-hero__chip--b { left: 12px; top: -16px; } .up2-hero__chip--a { right: 12px; bottom: -18px; } }
+
+/* ===== Own typeface for the pharmacy page: Nunito Sans ===== */
+.up2, .up2 * { font-family: "Nunito Sans", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; }
+.up2 h1, .up2 h2, .up2 h3 { font-weight: 800; letter-spacing: -.02em; }
+.up2-hero__title { font-weight: 800; letter-spacing: -.025em; }
+.up2-h2 { font-weight: 800; }
+.up2-kicker, .up2-cta p.up2-kicker { font-weight: 800; letter-spacing: -.02em; }
+.up2-step h3, .up2-feat h3 { font-weight: 800; }
+.up2-step::before { font-weight: 800; }
+.up2-btn { font-weight: 700; letter-spacing: .01em; }
+.up2-lead, .up2-feat p, .up2-step p, .up2-faq .up2-faq__a { font-size: 1.04em; }
+.up2-faq summary { font-weight: 700; }
+.up2-quick__t { font-weight: 700; }
+.up2-hero__chip b, .up2-compare__col h3 { font-weight: 800; }
