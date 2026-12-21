@@ -1,7 +1,7 @@
 /* Shared data for pages built on the new homepage design (HomeLayout). */
 import { phoneLink } from './site';
 
-/* Contact facts: identical to the current shared header/footer and the UroPharm page. */
+/* Contact facts: identical to the current shared header/footer and the URO Pharmacy page. */
 export const mainPhone = '(419) 725-6850';
 export const mainTel = phoneLink(mainPhone);
 
@@ -12,9 +12,10 @@ export const nav = [
   { href: '/surgery-locations', label: 'Surgery' },
   { href: '/patient-resources', label: 'Patient Resources' },
   { href: '/contact', label: 'Schedule Appointment' },
-  { href: '/uropharm', label: 'Uro Pharmacy' },
-  // nwoIR: NWO Interventional Radiology page (client chose the label and the /nwoir URL, 2026-12-07).
-  { href: '/nwoir', label: 'nwoIR' }
+  { href: '/uropharm', label: 'URO Pharmacy' },
+  // nwo IR: NWO Interventional Radiology page (URL /nwoir unchanged). Label is always 'nwo IR'
+  // (lowercase nwo, two words), so this item opts out of the uppercase nav styling.
+  { href: '/nwoir', label: 'nwo IR', caseless: true }
 ];
 
 /* English number word for derived counts in hero/hint copy (e.g. 17 -> "Seventeen"). */

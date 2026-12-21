@@ -20,7 +20,7 @@ const currentIndex = nav.findIndex(n => n.href === current);
   </button>
   <nav class="rh-nav" id="rh-nav" aria-label="Primary">
     <ul class="rh-nav__list">
-      {nav.map((n, i) => <li><a class="rh-nav__link" href={n.href} aria-current={i === currentIndex ? 'page' : undefined}>{n.label}</a></li>)}
+      {nav.map((n, i) => <li><a class:list={['rh-nav__link', { 'rh-nav__link--caseless': n.caseless }]} href={n.href} aria-current={i === currentIndex ? 'page' : undefined}>{n.label}</a></li>)}
     </ul>
     <a class="rh-btn rh-btn--navy rh-nav__phone" href={mainTel}><span class="rh-sr">Call </span>{mainPhone}</a>
   </nav>
