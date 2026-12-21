@@ -28,6 +28,17 @@ export const phoneLink = (s:string) => {
   const parts = s.split(/\s*(?:ext\.?|x)\s*/i);
   return 'tel:' + parts[0].replace(/[^\d+]/g,'') + (parts[1] ? ';ext='+parts[1].replace(/\D/g,'') : '');
 };
+/* Alphabetical-by-last-name sort key for provider names: ignores "Dr.", first names, middle
+   initials, "Jr."/"Sr." and credentials (MD); multi-word surnames ("Borchers Ellinger") sort whole. */
+export function surname(name:string) {
+  const words = name.replace(/,.*$/,'').split(/\s+/).filter(Boolean)
+    .filter(w => !/^(Dr|Jr|Sr|MD|DO|II|III)\.?$/i.test(w));
+  return words.slice(1).filter(w => !/^[A-Z]\.?$/.test(w)).join(' ') || words.join(' ');
+}
+export const byLastName = <T extends {name:string;displayName?:string}>(a:T,b:T) => {
+  const an = a.displayName || a.name, bn = b.displayName || b.name;
+  return surname(an).localeCompare(surname(bn)) || an.localeCompare(bn);
+};
 const visible = (entry:{data:{draft:boolean;archived:boolean}}) => !entry.data.draft && !entry.data.archived;
 export async function content() {
   const [clinics,surgeryLocations,providers,conditions] = await Promise.all([
@@ -45,7 +56,7 @@ function locationCard(d:Place,kind:string,region:number) {
   $('h3').text(d.city || d.name);
   $('.text-meta').first().text(d.name);
   $('.contact-office-image-content').attr('href',d.website || d.mapUrl || '/contact').attr('aria-label',d.name);
-  $('img').attr('src',asset(d.image)).attr('alt',d.name).removeAttr('srcset');
+  $('img').attr('src',asset(d.image)).attr('alt',d.imageAlt || d.name).removeAttr('srcset');
   const groups=$('.job-details-list .button-group');
   const address=groups.eq(0).find('a');address.attr('href',d.mapUrl || d.website || '/contact').text(d.address);
   const phone=groups.eq(1).find('a, .text-block-3, .text-block-4, .link-5').last();
@@ -100,6 +111,10 @@ export async function renderPage(name:string,entry?:CollectionEntry<'providers'>
     if(!Object.values(d.education).some(Boolean)) $('.job-content > div').last().remove();
     if(!d.bio && !Object.values(d.education).some(Boolean)) $('.job-content').html(`<p class="text-size-large">${escape(d.name)} · ${escape(d.type)}</p><p>Please contact our office for provider information and appointment availability.</p>`);
     $('[data-provider-image]').attr('src',asset(d.image || d.thumbnail)).attr('alt',d.name);
+    /* Low-resolution placeholder photo: show it at its natural size, centred, instead of upscaling it. */
+    if(d.photoWidth) $('[data-provider-image]').attr('width',String(d.photoWidth)).attr('height',String(d.photoWidth))
+      .attr('style',`width:${d.photoWidth}px;height:${d.photoWidth}px;max-width:100%;border-radius:var(--rh-r-lg,22px)`)
+      .parent().attr('style','display:grid;place-items:center');
     $('.job-details-list').html(`<div class="button-group small"><div class="text-meta">Role</div><div>${escape(d.type)}</div></div>`+(d.location?`<div class="button-group small"><div class="text-meta">Office locations</div><div>${escape(d.location)}</div></div>`:''));
   }
   if(entry?.collection==='conditions') {

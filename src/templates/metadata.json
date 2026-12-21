@@ -1,4 +1,9 @@
 {
+  "404": {
+    "title": "Not Found",
+    "description": "",
+    "image": ""
+  },
   "index": {
     "title": "RoMIUS Urology",
     "description": "",
@@ -35,17 +40,12 @@
     "image": ""
   },
   "uropharm": {
-    "title": "UroPharm \u2014 Urology Specialty Pharmacy",
-    "description": "UroPharm is a specialty pharmacy built entirely around urologic care \u2014 expert medication management, prior-authorization support, and discreet delivery.",
+    "title": "URO Pharmacy | Urology Specialty Pharmacy",
+    "description": "URO Pharmacy is a specialty pharmacy built around urologic care, working with your RoMIUS urologist on advanced prostate cancer medications.",
     "image": ""
   },
   "clinic-information": {
     "title": "Clinic Information",
-    "description": "",
-    "image": ""
-  },
-  "404": {
-    "title": "Not Found",
     "description": "",
     "image": ""
   },
@@ -60,8 +60,8 @@
     "image": ""
   },
   "nwoir": {
-    "title": "Prostate Artery Embolization — NWO Interventional Radiology",
-    "description": "Prostate artery embolization for an enlarged prostate — outpatient, no general anesthetic, ejaculation preserved. NWO Interventional Radiology.",
+    "title": "nwo IR | Prostate Artery Embolization (PAE) without surgery",
+    "description": "Prostate artery embolization treats an enlarged prostate without surgery: outpatient, no general anesthetic, home the same day. Check your AUA symptom score.",
     "image": ""
   }
 }

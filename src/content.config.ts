@@ -9,7 +9,9 @@ const base = z.object({
 });
 const location = base.extend({
   address: z.string(), phone: z.string(), website: z.string(), mapUrl: z.string(),
-  northwest: z.boolean(), order: z.number(), city: z.string(), image: z.string()
+  northwest: z.boolean(), order: z.number(), city: z.string(), image: z.string(),
+  /* Optional descriptive alt text for the location photo (falls back to the name). */
+  imageAlt: z.string().optional()
 });
 /* Optional /providers page fields: short chip label and map pin position (percent of the map box). */
 const clinicMap = {
@@ -26,7 +28,9 @@ export const collections = {
     type:z.string(), location:z.string(), bio:z.string(), image:z.string(), thumbnail:z.string(),
     order:z.number(), education:z.record(z.string(),z.string()), homeImage:z.string().optional(),
     /* /providers page: display name, card photo and clinic slugs where the provider practices. */
-    displayName:z.string().optional(), cardPhoto:z.string().optional(), sites:z.array(z.string()).optional()
+    displayName:z.string().optional(), cardPhoto:z.string().optional(), sites:z.array(z.string()).optional(),
+    /* Natural pixel width of a low-resolution square photo: caps its display size so it is never upscaled. */
+    photoWidth:z.number().int().positive().optional()
   })}),
   conditions: defineCollection({loader: glob({pattern:'*.json', base:'./src/content/conditions'}), schema:base.extend({
     category:z.enum(['Men','Women','']), shortDescription:z.string(), body:z.string()

@@ -12,7 +12,7 @@ const currentIndex = nav.findIndex(n => n.href === current);
 
 <header class="rh-header">
   <a class="rh-header__logo" href="/" aria-label="RoMIUS Institute home">
-    <img src="/images/home/romius-institute-logo.webp" alt="RoMIUS Institute" width="414" height="138" />
+    <img src="/images/home/ro-mark.webp" alt="RoMIUS Institute" width="264" height="165" loading="eager" decoding="async" />
   </a>
   <button class="rh-menu-toggle" type="button" aria-expanded="false" aria-controls="rh-nav">
     <span class="rh-sr">Menu</span>
@@ -20,7 +20,7 @@ const currentIndex = nav.findIndex(n => n.href === current);
   </button>
   <nav class="rh-nav" id="rh-nav" aria-label="Primary">
     <ul class="rh-nav__list">
-      {nav.map((n, i) => <li><a class="rh-nav__link" href={n.href} aria-current={i === currentIndex ? 'page' : undefined}>{n.label}</a></li>)}
+      {nav.map((n, i) => <li><a class:list={['rh-nav__link', { 'rh-nav__link--caseless': n.caseless }]} href={n.href} aria-current={i === currentIndex ? 'page' : undefined}>{n.label}{'xl' in n && n.xl && <span class="rh-nav__xl" set:html={'&nbsp;' + n.xl} />}</a></li>)}
     </ul>
     <a class="rh-btn rh-btn--navy rh-nav__phone" href={mainTel}><span class="rh-sr">Call </span>{mainPhone}</a>
   </nav>

@@ -35,6 +35,7 @@ const previewImage=new URL('/images/search-result-preview.webp',Astro.site).href
   <link rel="apple-touch-icon" href="/images/webclip-180.png" />
   <link rel="preload" href="/fonts/home/poppins-latin-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/home/poppins-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+  <slot name="head" />
 </head>
 <body class="rh">
   <slot />

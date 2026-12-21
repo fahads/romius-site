@@ -44,3 +44,77 @@
 .rh-about .rh-ab-h2 { margin-bottom: 22px; }
 .rh-about .rh-ab-rich { max-width: 62ch; }
 .rh-about .rh-ab-rich strong { font-weight: 500; color: var(--rh-navy); }
+
+/* About page update (client PROMPT.md, sections 2 and 6): photo banner, eyebrows,
+   prose, quote placement and bottom CTA band. Uses existing --rh-* tokens. */
+/* PROMPT section 2 */
+.rh-phero--photo { position: relative; isolation: isolate; overflow: hidden; }
+.rh-phero--photo::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background: url(/images/about-surgeons-lights.jpg) 82% 12% / cover no-repeat; }
+.rh-phero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(11,26,51,.92) 0%, rgba(11,26,51,.8) 40%, rgba(20,40,74,.55) 100%); }
+@media (width <= 760px) {
+  .rh-phero--photo::before { background-size: auto 190%; background-position: 78% 6%; }
+}
+
+/* PROMPT section 6 */
+/* Section labels, headings, paragraphs */
+.rh-about .rh-ab-eyebrow { display:flex; align-items:center; gap:12px; margin:0 0 18px; font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--rh-gold); }
+.rh-about .rh-ab-eyebrow::before { content:""; width:36px; height:1.5px; background:currentColor; }
+.rh-about .rh-ab-h2 { font-size:clamp(34px,4.4vw,58px); font-weight:300; line-height:1.05; letter-spacing:-.025em; color:var(--rh-navy); margin:0 0 clamp(24px,2.6vw,36px); text-wrap:balance; }
+.rh-about .rh-ab-accent { font-weight:500; background:linear-gradient(90deg,var(--rh-gold),var(--rh-gold-light)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.rh-about .rh-ab-prose { max-width:58ch; font-size:16.5px; font-weight:300; line-height:1.75; color:var(--rh-muted); }
+.rh-about .rh-ab-prose p { margin:0 0 1.15em; text-wrap:pretty; }
+.rh-about .rh-ab-prose p:last-child { margin-bottom:0; }
+.rh-about .rh-ab-prose .rh-ab-lead { font-size:clamp(18px,1.45vw,20.5px); line-height:1.6; color:var(--rh-navy); padding-left:20px; border-left:2px solid var(--rh-gold); margin-bottom:1.4em; }
+.rh-about .rh-ab-prose strong { font-weight:500; color:var(--rh-navy); background:linear-gradient(transparent 62%, rgba(226,163,90,.28) 62%); padding:0 1px; }
+.rh-about .rh-ab-prose .rh-ab-lead strong { background:none; padding:0; }
+.rh-about .rh-ab-copy { align-self:center; }
+@media (width <= 760px) {
+  .rh-about .rh-ab-prose { font-size:15.5px; line-height:1.7; }
+  .rh-about .rh-ab-prose .rh-ab-lead { padding-left:16px; }
+}
+
+/* Photos and quote cards */
+.rh-about .rh-ab-media__img { border-radius:22px; box-shadow:0 30px 60px -34px rgba(11,26,51,.55); }
+.rh-about .rh-ab-quote { border-radius:18px; backdrop-filter:blur(6px); background:linear-gradient(180deg, rgba(18,39,74,.94) 0%, rgba(11,26,51,.96) 100%); }
+
+/* Our story: wide hallway photo, Buck quote over its lower part */
+.rh-about .rh-ab-media__img[src*="about-doctors-hallway"] { aspect-ratio:1333/855 !important; height:auto !important; object-position:50% 30%; }
+@media (width >= 1024px) {
+  .rh-about section:not(.rh-ab-band--reverse) .rh-ab-media { padding-bottom:150px; }
+  .rh-about section:not(.rh-ab-band--reverse) .rh-ab-quote { bottom:0; left:32px; max-width:520px; }
+}
+
+/* Our reach: Murtagh quote never covers the surgeons */
+@media (width >= 1024px) {
+  .rh-about .rh-ab-band--reverse .rh-ab-media { position:relative !important; top:auto !important; margin-bottom:0 !important; }
+}
+@media (width >= 1420px) {
+  .rh-about .rh-ab-band--reverse .rh-ab-quote { top:clamp(16px,2.4vw,32px); bottom:auto; z-index:2; }
+  .rh-about .rh-ab-band--reverse .rh-ab-media__img { object-position:50% 100%; }
+}
+@media (1024px <= width < 1420px) {
+  .rh-about .rh-ab-band--reverse .rh-ab-media { display:flex; flex-direction:column-reverse; gap:16px; }
+  .rh-about .rh-ab-band--reverse .rh-ab-quote { position:relative; top:auto; bottom:auto; left:auto; right:auto; max-width:none; margin:0; }
+}
+@media (width <= 1023px) {
+  .rh-about .rh-ab-band--reverse .rh-ab-media { display:flex; flex-direction:column-reverse; }
+  .rh-about .rh-ab-band--reverse .rh-ab-quote { margin:0 clamp(12px,2.4vw,32px) -48px; z-index:2; }
+}
+
+/* Bottom call-to-action band */
+.rh-ab-cta { position:relative; isolation:isolate; overflow:hidden; background:var(--rh-deep); color:#fff; }
+.rh-ab-cta::before { content:""; position:absolute; inset:0; z-index:-2; background:url(/images/about-surgeons-lights.jpg) 82% 12% / cover no-repeat; }
+.rh-ab-cta::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(11,26,51,.95) 0%, rgba(11,26,51,.86) 50%, rgba(20,40,74,.7) 100%); }
+.rh-ab-cta__inner { display:flex; align-items:center; justify-content:space-between; gap:clamp(24px,4vw,64px); padding-top:clamp(56px,7vw,96px); padding-bottom:clamp(56px,7vw,96px); }
+.rh-ab-eyebrow--light { display:flex; align-items:center; gap:12px; margin:0 0 16px; font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--rh-gold-light); }
+.rh-ab-eyebrow--light::before { content:""; width:36px; height:1.5px; background:currentColor; }
+.rh-ab-cta__title { margin:0 0 12px; font-size:clamp(30px,3.6vw,46px); font-weight:300; line-height:1.1; letter-spacing:-.02em; color:#fff; text-wrap:balance; }
+.rh-ab-cta__text { margin:0; font-size:16.5px; font-weight:300; line-height:1.6; color:rgba(255,255,255,.75); max-width:46ch; }
+.rh-ab-cta__actions { display:flex; flex-wrap:wrap; gap:14px; flex-shrink:0; }
+@media (width <= 900px) { .rh-ab-cta__inner { flex-direction:column; align-items:flex-start; } }
+@media (width <= 520px) {
+  .rh-ab-cta__actions { flex-direction:column; width:100%; }
+  .rh-ab-cta__actions .rh-btn { width:100%; justify-content:center; text-align:center; }
+}

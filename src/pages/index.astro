@@ -2,13 +2,13 @@
 /*
  * Homepage — port of the client's 2026 homepage design.
  * Conditions and physicians come from the content collections; every other
- * fact on this page is taken from existing approved site content.
+ * fact on this page is taken from existing approved site content or the client's
+ * home page update (PROMPT.md: hero slides, reviews, PAE and URO Pharmacy copy).
  */
 import HomeLayout from '../layouts/HomeLayout.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import HomeFooter from '../components/HomeFooter.astro';
 import { content, asset } from '../lib/site';
-import { mainPhone, mainTel } from '../lib/home';
 import metadata from '../templates/metadata.json';
 
 const all = await content();
@@ -16,8 +16,9 @@ const meta = metadata.index;
 
 /* Existing exported responsive variants (name-p-WIDTH.ext) in public/images. */
 const VARIANTS: Record<string, number[]> = {
-  '_90A5970.jpg': [500, 800, 1080, 1600, 2000],
-  'destination_toledo_cover.jpeg': [500, 800, 1080, 1600, 2000, 2600],
+  /* webp sets (no -p-500 webp exists; the 500w jpg variant is listed explicitly where used). */
+  '_90A5970.webp': [800, 1080, 1600, 2000],
+  'destination_toledo_cover.webp': [800, 1080, 1600, 2000, 2600],
   'auaWhite.png': [500],
   'baig-backdrop.webp': [500, 800, 1080],
   'buck-backdrop.webp': [500, 800, 1080],
@@ -64,84 +65,122 @@ const variant = (src: string, w: number) =>
 const srcset = (src: string, widths: number[], full: number) =>
   [...widths.map(w => [variant(src, w), w] as const).filter(([v]) => v !== src).map(([v, w]) => `${v} ${w}w`), `${src} ${full}w`].join(', ');
 
-/* Contact facts: identical to the current shared header/footer and the UroPharm page (main phone in lib/home.ts). */
+/* Contact facts: identical to the current shared header/footer and the URO Pharmacy page. */
 const pharmacyPhone = '419-517-1984';
 const pharmacyTel = 'tel:+14195171984';
 const pharmacyFax = '567-389-5921';
 const googleReviews = 'https://www.google.com/maps/place/Romius+Urology+Toledo+Clinic+Baig,+Zafar,+Santacroce,+Khan,+Mostafa,+Buck,+Murtagh+Jr/@41.678151,-83.716325,15z/data=!4m18!1m9!3m8!1s0x883c7c7395f89961:0xe283ea20658d86c2!2sRomius+Urology+Toledo+Clinic+Baig,+Zafar,+Santacroce,+Khan,+Mostafa,+Buck,+Murtagh+Jr!8m2!3d41.678151!4d-83.716325!9m1!1b1!16s%2Fg%2F1hc2m_5yx!3m7!1s0x883c7c7395f89961:0xe283ea20658d86c2!8m2!3d41.678151!4d-83.716325!9m1!1b1!16s%2Fg%2F1hc2m_5yx?entry=ttu';
 
-/* Physicians (full roster from the providers collection, in collection order). */
+/* Kidney icon after the gold section labels: gradient kidney on light bands, gold kidney on dark bands. */
+const kidneyLight = { src: '/images/kidney-gradient.png', width: 420, height: 425 };
+const kidneyDark = { src: '/images/kidney-gold.png', width: 539, height: 546 };
+
+/* Physicians from the providers collection, shown alphabetically by last name with "Dr." on every
+   name (display only; collection entries are unchanged). */
+const lastName = (name: string) => name.split(/\s+/).filter(w => !/^(Jr|Sr|MD)\.?$/i.test(w)).pop() || name;
 const physicians = all.providers.filter(r => r.data.type === 'Physician').map(({ data: d }) => {
   const img = d.homeImage || asset(d.image || d.thumbnail);
   const local = img.startsWith('/images/');
+  const bare = d.name.replace(/\s+MD$/, '');
+  const name = /^Dr\.?\s/.test(bare) ? bare : `Dr. ${bare}`;
   return {
-    name: d.name.replace(/\s+MD$/, ''),
+    name,
     credential: /\bMD$/.test(d.name) ? 'MD, Urology' : d.type,
-    alt: d.name,
+    alt: name,
     href: `/providers/${d.slug}`,
     src: local ? variant(img, 500) : img,
     srcset: local ? srcset(img, [500, 800], 1800) : undefined
   };
-});
+}).sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)));
 
-/* Quick links: rotating frames drawn from the existing location and physician imagery. */
+/* Hero: four auto-rotating slides (client spec, home page update). The white "Schedule an
+   appointment" button is shared; the outline button changes per slide. */
+type HeroBg = { src: string; width: number; height: number; contain?: boolean; alt?: string };
+const heroSlides: { logo: { src: string; width: number; height: number; alt: string }; title: string[]; cta: { label: string; href: string }; bg?: HeroBg }[] = [
+  { logo: { src: '/images/romiusLogo3.png', width: 512, height: 153, alt: 'The Toledo Clinic | RoMIUS Urology' },
+    title: ['Expert Urology,', 'Close to Home.'], cta: { label: 'Find a Clinic Location', href: '/clinic-locations' } },
+  { logo: { src: '/images/romius-institute.png', width: 782, height: 256, alt: 'RoMIUS Institute' },
+    title: ['Robotic and Minimally Invasive Urologic Surgery.'], cta: { label: 'Find a Surgery Location', href: '/surgery-locations' },
+    bg: { src: '/images/hero-romius-surgeons.webp', width: 2000, height: 1333 } },
+  { logo: { src: '/images/uro-pharmacy-logo.png', width: 902, height: 184, alt: 'URO Pharmacy' },
+    title: ['Advanced Prostate', 'Cancer Care.'], cta: { label: 'Visit URO Pharmacy', href: '/uropharm' },
+    bg: { src: '/images/hero-uro-pill.jpg', width: 1672, height: 941, contain: true, alt: 'A hand holding a small pink tablet' } },
+  { logo: { src: '/images/nwoir-logo.png', width: 825, height: 216, alt: 'nwo IR' },
+    title: ['Office-Based', 'Urology Treatments.'], cta: { label: 'Visit nwo IR', href: '/nwoir' },
+    bg: { src: '/images/hero-nwoir-angiogram-room.webp', width: 1672, height: 941 } }
+];
+
+/* Quick links: each card slowly rotates through its own photo set (location photos for clinics and
+   surgery centers, physician headshots for providers). */
 const FRAMES = 5;
+const uniq = (list: string[]) => [...new Set(list)];
 const quickLinks = [
-  { num: '01', title: 'Clinics', sub: 'Where we consult our patients', cta: 'Find a clinic', href: '/clinic-locations',
-    frames: all.clinics.filter(r => r.data.image).slice(0, FRAMES).map(r => asset(r.data.image)) },
-  { num: '02', title: 'Surgery Centers', sub: 'Where we perform our procedures', cta: 'View centers', href: '/surgery-locations',
-    frames: all.surgeryLocations.filter(r => r.data.image).slice(0, FRAMES).map(r => asset(r.data.image)) },
-  { num: '03', title: 'Providers', sub: 'Information about our team of experts', cta: 'Meet the team', href: '/providers',
-    frames: physicians.slice(0, FRAMES).map(p => p.src) }
+  { title: 'Clinics', sub: 'Where we consult our patients', cta: 'Find a clinic', href: '/clinic-locations', portrait: false,
+    frames: uniq(all.clinics.filter(r => r.data.image).map(r => asset(r.data.image))).slice(0, FRAMES) },
+  { title: 'Surgery Centers', sub: 'Where we perform our procedures', cta: 'View centers', href: '/surgery-locations', portrait: false,
+    frames: uniq(all.surgeryLocations.filter(r => r.data.image).map(r => asset(r.data.image))).slice(0, FRAMES) },
+  { title: 'Providers', sub: 'Information about our team of experts', cta: 'Meet the team', href: '/providers', portrait: true,
+    frames: uniq(physicians.map(p => p.src)).slice(0, FRAMES) }
 ];
 
 /* Centers of Excellence — the seven areas listed on the current homepage's Center of Excellence graphic.
-   Client-supplied photos (localized webp) for four of the cards; the others stay text-only. */
+   For now the cards are not links (client request): photo, dark overlay and name only. */
 type CenterPhoto = { src: string; width: number; height: number; alt: string; pos?: string };
 const coePhoto = (file: string, width: number, height: number, alt: string, pos?: string): CenterPhoto => ({ src: `/images/home/${file}`, width, height, alt, pos });
-const centers = ([
-  { name: 'Robotic Surgery', href: '/about', photo: coePhoto('coe-robotics.webp', 1254, 1254, 'Surgical robot arm') },
-  { name: 'Advanced Prostate Cancer', href: '/condition/cancer-men', photo: coePhoto('coe-apc.webp', 1280, 720, 'Two medication tablets on a dark surface', '72% 50%') },
-  { name: 'Kidney Stone Treatment', href: '/condition/kidney-stones', photo: coePhoto('coe-kidney.webp', 1280, 720, 'Illustration of a laser fiber fragmenting a kidney stone inside a ureter', '75% 45%') },
-  { name: 'BPH Treatment', href: '/condition/urinary-problems', photo: coePhoto('coe-bph.webp', 1280, 728, 'Illustration of a laser fiber and scope', '50% 30%') },
-  { name: 'Overactive Bladder (OAB)', href: '/condition/urinary-problems-women', photo: coePhoto('coe-oab.webp', 1280, 720, 'Medication vial and catheter in front of a glowing bladder illustration', '80% 50%') },
-  { name: 'Incontinence', href: '/condition/urinary-problems-women', photo: coePhoto('coe-incontinence.webp', 1280, 720, 'Illustration of a sacral neuromodulation device', '68% 50%') },
-  { name: 'ED & Penile Implant', href: '/condition/sexual-health', photo: coePhoto('coe-ed-implant.webp', 1280, 720, 'Penile implant components illustration', '62% 50%') }
-] as { name: string; href: string; photo?: CenterPhoto }[]).map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
+const centers: { name: string; photo: CenterPhoto }[] = [
+  { name: 'Robotic Surgery', photo: coePhoto('coe-robotics.webp', 1254, 1254, 'Surgical robot arm') },
+  { name: 'Advanced Prostate Cancer', photo: coePhoto('coe-apc.webp', 1280, 720, 'Two medication tablets on a dark surface', '72% 50%') },
+  { name: 'Kidney Stone Treatment', photo: coePhoto('coe-kidney.webp', 1280, 720, 'Illustration of a laser fiber fragmenting a kidney stone inside a ureter', '75% 45%') },
+  { name: 'BPH Treatment', photo: coePhoto('coe-bph.webp', 1280, 728, 'Illustration of a laser fiber and scope', '50% 30%') },
+  { name: 'Overactive Bladder (OAB)', photo: coePhoto('coe-oab.webp', 1280, 720, 'Medication vial and catheter in front of a glowing bladder illustration', '80% 50%') },
+  { name: 'Incontinence', photo: coePhoto('coe-incontinence.webp', 1280, 720, 'Illustration of a sacral neuromodulation device', '68% 50%') },
+  { name: 'ED & Penile Implant', photo: coePhoto('coe-ed-implant.webp', 1280, 720, 'Penile implant components illustration', '62% 50%') }
+];
 
-/* Conditions grouped by existing collection category. */
-/* Client-supplied portraits for the Men / Women toggles (1280x720 webp + -p-500/-p-800 variants). */
+/* Conditions: client-supplied portraits for the Men / Women dropdown triggers. */
 const condPhotos = {
   Men: { src: '/images/home/cond-men.webp', width: 1280, height: 720, alt: 'Smiling man in a blue sweater' },
   Women: { src: '/images/home/cond-women.webp', width: 1280, height: 720, alt: 'Smiling woman in a cream cardigan' }
 } as const;
-const groups = (['Men', 'Women'] as const).map(category => ({
+/* Client-specified display lists (verbatim, in order). Plain text for now (no links, no numbers). */
+const condLists: Record<'Men' | 'Women', string[]> = {
+  Men: ['Cancer', 'Urinary health', 'Sexual health', 'Pelvic and testicular pain', 'Family planning and vasectomy', 'Blood in the urine', 'Kidney stones'],
+  Women: ['Cancer', 'Urinary health', 'Sexual health', 'Pelvic pain and interstitial cystitis', 'Recurrent UTI', 'Blood in the urine', 'Pelvic organ prolapse', 'Kidney stones']
+};
+const groups = (['Men', 'Women'] as const).map((category, col) => ({
   id: category.toLowerCase(),
   label: category,
+  col: col + 1,
   photo: condPhotos[category],
-  items: all.conditions.filter(r => r.data.category === category).map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }))
-})).filter(g => g.items.length);
-const otherConditions = all.conditions.filter(r => r.data.category !== 'Men' && r.data.category !== 'Women')
-  .map(r => ({ name: r.data.name, href: `/condition/${r.data.slug}` }));
+  items: condLists[category]
+}));
 
-const marqueeLogos = ['henry.png','paulding-white.png','maryRutanHealthWhite.png','woodcounty-white.png','magruder-white.png','promedica-white.png','limaMemorialWhite.png','grand-lake-white.png','wilson-white.png','toledo-clinic-white.png','stRitasWhite.png','ohiohealth-van-wert-white.png']
-  .map(f => variant(`/images/${f}`, 500));
+/* Partner marquee (decorative): client-specified order; St. Rita's removed. Mercy and Wayne only exist
+   as dark logos and are turned white with a CSS filter. */
+const marqueeLogos = [
+  ['toledo-clinic-white.png'], ['mercy-dark.png', 'invert'], ['promedica-white.png'], ['ohiohealth-white.png'],
+  ['woodcounty-white.png'], ['magruder-white.png'], ['limaMemorialWhite.png'], ['maryRutanHealthWhite.png'],
+  ['wilson-white.png'], ['henry.png'], ['paulding-white.png'], ['grand-lake-white.png'], ['wayneDark.png', 'invert']
+].map(([f, mod]) => ({ src: variant(`/images/${f}`, 500), invert: mod === 'invert' }));
 
+/* Partnerships: 14 logos in the client-specified order. OhioHealth and Lima only exist as white
+   logos and are rendered black with brightness(0). */
 const partners = [
   ['toledo-clinic-dark.png', 'Toledo Clinic', 1350, 638],
-  ['promedica-dark.png', 'ProMedica', 951, 130],
   ['mercy-dark.png', 'Mercy Health', 1148, 197],
+  ['stRitasDark.png', "Mercy Health St. Rita's Medical Center", 628, 137],
+  ['promedica-dark.png', 'ProMedica', 951, 130],
+  ['ohiohealth-white.png', 'OhioHealth', 200, 52, 'black'],
+  ['limaMemorialWhite.png', 'Lima Memorial Health System', 800, 213, 'black'],
   ['woodcounty-dark.png', 'Wood County Hospital', 1163, 385],
   ['henry-dark.png', 'Henry County Hospital', 714, 213],
   ['paulding-dark.png', 'Paulding County Hospital', 600, 120],
-  ['stRitasDark.png', "St. Rita's Medical Center", 628, 137],
   ['grand-lake-dark.png', 'Grand Lake Health', 1718, 360],
   ['wilson-dark.png', 'Wilson Health', 758, 254],
   ['maryRutanHealth-dark.png', 'Mary Rutan Health', 1344, 464],
   ['magruder-dark.png', 'Magruder Hospital', 1674, 453],
-  ['wayneDark.png', 'Wayne HealthCare', 261, 90],
-  ['ohiohealth-van-wert-dark.png', 'OhioHealth Van Wert Hospital', 1007, 277]
-].map(([f, name, w, h]) => ({ src: variant(`/images/${f}`, 500), name: name as string, w: w as number, h: h as number }));
+  ['wayneDark.png', 'Wayne HealthCare', 261, 90]
+].map(([f, name, w, h, mod]) => ({ src: variant(`/images/${f}`, 500), name: name as string, w: w as number, h: h as number, black: mod === 'black' }));
 
 /* Accreditation logos as on the current homepage. Alt text repeats only the wording legible in each
    logo; logos whose wording is not legible at source resolution keep empty alt text, as before. */
@@ -153,48 +192,86 @@ const accreditations = [
   ['urogpoWhite.png', 780, 240, 'UroGPO'], ['lugpaWhite.png', 500, 185, 'LUGPA']
 ].map(([f, w, h, alt]) => ({ src: variant(`/images/${f}`, 500), w: w as number, h: h as number, alt: alt as string }));
 
-/* Approved BPH procedure list (verbatim from /condition/urinary-problems). */
-const bphProcedures = [
-  { title: 'UroLift®' },
-  { title: 'GreenLight™ Photovaporization of the Prostate', note: 'RoMIUS Urology is a regional Center of Excellence, performing high volumes with outstanding safety and outcomes.' },
-  { title: 'Transurethral Resection of the Prostate (TURP)' },
-  { title: 'Prostate Artery Embolization (PAE)' },
-  { title: 'Robotic Simple Prostatectomy', note: 'For very large glands or severe obstruction.' }
+/* Patient reviews: verbatim from public Google reviews as supplied by the client, in order. */
+const reviews: { name?: string; stars: boolean; text: string }[] = [
+  { stars: false, text: "My husband has Toledo's Best Doctors! They are not only highly skilled, but kind, caring, concerned, and take the time to make sure you understand every aspect of your care. We cannot thank them enough." },
+  { name: 'Michelle R.', stars: true, text: "I've been seeing Dr. Zafar for years. He has always been kind, knowledgeable & given the best patient care. His office staff is also wonderful." },
+  { name: 'Peter B.', stars: true, text: "Dr Buck is awesome. It's very easy to be honest with him. He is always respectful and thoughtful. His medical treatment for me has been exceptional. I've recommended him to my friends." },
+  { name: 'Hannah R.', stars: true, text: 'The friendly staff from start to finish made for an exceptionally comfortable experience. The testing required prior to seeing the doctor was fast, comfortable and respectful. As someone with a disability they were incredibly accommodating and understanding at every turn. And despite my slight white coat syndrome, the doctor was so friendly and communicative I left feeling heard and empowered about my treatment plan.' },
+  { name: 'Leslie H.', stars: true, text: 'After recent surgery, I was concerned regarding healing. The office moved up my appointment to accommodate my concerns. I was seen my J. Blaylock, NP who was the best. She examined me and offered reassurance that I was doing well. Thank you so much for moving up my appointment and for the professionalism. I would rate my office visit at the highest level.' },
+  { name: 'Jordan G.', stars: true, text: 'Amazing practice! The staff has always been top notch along with exceeding my expectations. Extremely helpful & compassionate about their work and the patients experience. I have been a patient of Dr. Z since 2014 & he has shown me NOTHING LESS than great compassion for my situations. Dr. Z is very personable & down to earth with every interaction. Exactly what the world needs from their doctor. Dr. Z has performed (3) surgeries for me in the last 12 years, all of which have came out amazing! I very much appreciate this Clinic & the team associated with the practice.' }
 ];
+
+/* Prostate Artery Embolization: interventional radiologists (client-supplied names, role and headshots). */
+const radiologists = [
+  { name: 'Dr. Zachary Rost', src: '/images/rost-headshot.webp', width: 1332, height: 2000 },
+  { name: 'Dr. Sherif Moawad', src: '/images/moawad-headshot.png', width: 500, height: 672 },
+  { name: 'Dr. Zakaria Assi', src: '/images/assi-headshot.webp', width: 834, height: 1252 }
+];
+const irRole = 'MD, Interventional Radiology';
 
 ---
 <HomeLayout title={meta.title} description={meta.description}>
   <HomeHeader />
 
   <main id="main-content" tabindex="-1">
-    <!-- Hero -->
-    <section class="rh-hero" aria-labelledby="rh-hero-title">
+    <!-- Hero: four cross-fading slides; dots (bottom right) switch slides; auto-advance every 8s. -->
+    <section class="rh-hero" aria-roledescription="carousel" aria-labelledby="rh-hero-title" data-hero>
       <div class="rh-hero__media">
-        <img class="rh-hero__img" src="/images/destination_toledo_cover-p-2000.jpeg"
-          srcset={srcset('/images/destination_toledo_cover.jpeg', [800, 1080, 1600, 2000, 2600], 3200)}
-          sizes="100vw" width="3200" height="1600" alt="Toledo, Ohio" loading="eager" fetchpriority="high" />
+        {heroSlides.map((s, i) => (
+          <div class:list={['rh-hero__bg', { 'is-on': i === 0, 'rh-hero__bg--contain': s.bg?.contain }]} data-hero-bg>
+            {!s.bg ? (
+              <img class="rh-hero__img" src="/images/destination_toledo_cover-p-2000.webp"
+                srcset={srcset('/images/destination_toledo_cover.webp', [800, 1080, 1600, 2000, 2600], 3200)}
+                sizes="100vw" width="3200" height="1600" alt="Toledo, Ohio" loading="eager" fetchpriority="high" />
+            ) : s.bg.contain ? (
+              <>
+                <img class="rh-hero__blur" src={s.bg.src} width={s.bg.width} height={s.bg.height} alt="" loading="lazy" decoding="async" />
+                <img class="rh-hero__ad" src={s.bg.src} width={s.bg.width} height={s.bg.height} alt={s.bg.alt ?? ""} loading="lazy" decoding="async" />
+                <span class="rh-hero__tint"></span>
+              </>
+            ) : (
+              <img class="rh-hero__photo" src={s.bg.src} width={s.bg.width} height={s.bg.height} alt="" loading="lazy" decoding="async" />
+            )}
+          </div>
+        ))}
         <div class="rh-hero__vignette"></div>
         <div class="rh-hero__wash"></div>
         <div class="rh-hero__glow"></div>
         <div class="rh-hero__rule"></div>
       </div>
       <div class="rh-hero__inner rh-wrap">
-        <div class="rh-hero__copy">
-          <img class="rh-hero__logo" src="/images/romiusLogo3.png" width="512" height="153" alt="The Toledo Clinic | RoMIUS Urology" />
-          <p class="rh-hero__eyebrow">Robotic and Minimally Invasive Urologic Surgery</p>
-          <h1 class="rh-hero__title" id="rh-hero-title">Expert Urology,<br /> Close to Home.</h1>
+        <div class="rh-hero__slides" aria-live="off" data-hero-live>
+          {heroSlides.map((s, i) => (
+            <div class:list={['rh-hero__slide', { 'is-on': i === 0 }]} id={`rh-hero-slide-${i + 1}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${heroSlides.length}`} aria-hidden={i === 0 ? undefined : 'true'} inert={i === 0 ? undefined : true} data-hero-slide>
+              <div class="rh-hero__copy">
+                <img class="rh-hero__logo" src={s.logo.src} width={s.logo.width} height={s.logo.height} alt={s.logo.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                {i === 0
+                  ? <h1 class="rh-hero__title" id="rh-hero-title">{s.title.map((line, n) => <>{n > 0 && <br />}{line}</>)}</h1>
+                  : <p class="rh-hero__title">{s.title.map((line, n) => <>{n > 0 && <br />}{line}</>)}</p>}
+              </div>
+              <div class="rh-hero__actions">
+                <a class="rh-btn rh-btn--white rh-btn--lg" href="/contact">Schedule an appointment</a>
+                <a class="rh-btn rh-btn--ghost rh-btn--lg" href={s.cta.href}>{s.cta.label}</a>
+              </div>
+            </div>
+          ))}
         </div>
-        <div class="rh-hero__actions">
-          <a class="rh-btn rh-btn--white rh-btn--lg" href="/contact">Schedule an appointment</a>
-          <a class="rh-btn rh-btn--ghost rh-btn--lg" href="/clinic-locations">Find a location</a>
+        <div class="rh-hero__controls rh-dots-row" data-hero-controls>
+          <button type="button" class="rh-playpause rh-playpause--light" aria-pressed="false" data-hero-pause><span class="rh-sr" data-label>Pause slideshow</span><span class="rh-playpause__icon" aria-hidden="true"></span></button>
+          <div class="rh-dots rh-dots--light">
+            {heroSlides.map((_, i) => (
+              <button type="button" class="rh-dot" aria-controls={`rh-hero-slide-${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-hero-dot={i}><span class="rh-sr">Show slide {i + 1} of {heroSlides.length}</span></button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Partner logo marquee (decorative; partners are named in the Partnerships section) -->
+    <!-- Partner logo marquee (decorative; partners are named in the Partnerships section). Two identical sets loop seamlessly. -->
     <div class="rh-marquee" aria-hidden="true">
       <div class="rh-marquee__track">
-        {[0, 1].map(() => marqueeLogos.map(src => <img src={src} alt="" height="34" loading="lazy" decoding="async" />))}
+        {[0, 1].map(() => marqueeLogos.map(l => <img class={l.invert ? 'rh-marquee__invert' : undefined} src={l.src} alt="" height="34" loading="lazy" decoding="async" />))}
       </div>
     </div>
 
@@ -203,11 +280,10 @@ const bphProcedures = [
       <div class="rh-quick__grid">
         {quickLinks.map(q => (
           <a class="rh-ql" href={q.href} data-rotate>
-            <div class="rh-ql__photo">
+            <div class:list={['rh-ql__photo', { 'rh-ql__photo--portrait': q.portrait }]}>
               {q.frames.map((src, i) => <img class:list={['rh-ql__frame', { 'is-on': i === 0 }]} src={src} alt="" loading="lazy" decoding="async" />)}
             </div>
             <div class="rh-ql__veil"></div>
-            <span class="rh-ql__num" aria-hidden="true">{q.num}</span>
             <span class="rh-ql__title">{q.title}</span>
             <span class="rh-ql__sub">{q.sub}</span>
             <span class="rh-ql__cta" aria-hidden="true">{q.cta}<span class="rh-line"></span></span>
@@ -219,23 +295,24 @@ const bphProcedures = [
     <!-- Who we are -->
     <section class="rh-band rh-band--beige" aria-labelledby="rh-who-title">
       <div class="rh-wrap rh-split rh-split--wide">
-        <img class="rh-who__img" src="/images/_90A5970-p-1080.jpg" srcset={srcset('/images/_90A5970.jpg', [500, 800, 1080, 1600, 2000], 3600)}
-          sizes="(max-width: 767px) 100vw, 50vw" width="3600" height="2400" alt="A group of RoMIUS Urology doctors" loading="lazy" decoding="async" />
-        <div>
-          <p class="rh-kicker">Who we are</p>
-          <h2 class="rh-h2 rh-h2--who" id="rh-who-title">RoMIUS Institute is advancing the standard of urologic care across Northwest and West Central Ohio through an integrated network of specialists and hospital partnerships.</h2>
-          <p class="rh-body rh-body--lg">Founded in 2005, RoMIUS Urology offers comprehensive services ranging from men’s and women’s health to advanced cancer care, stone disease management, minimally invasive surgery, and state-of-the-art robotic procedures.</p>
+        <div class="rh-who__copy">
+          <p class="rh-kicker">Who we are<img class="rh-kidney" src={kidneyLight.src} width={kidneyLight.width} height={kidneyLight.height} alt="" loading="lazy" decoding="async" /></p>
+          <h2 class="rh-h2" id="rh-who-title">Founded in 2005</h2>
+          <hr class="rh-who__rule" />
+          <p class="rh-body rh-body--lg">RoMIUS Institute is advancing the standard of urologic care across Northwest and West Central Ohio through an integrated network of specialists and hospital partnerships.</p>
           <a class="rh-btn rh-btn--navy rh-btn--md" href="/about">About the institute</a>
         </div>
+        <img class="rh-who__img" src="/images/_90A5970-p-1080.webp" srcset={`/images/_90A5970-p-500.jpg 500w, ${srcset('/images/_90A5970.webp', [800, 1080, 1600, 2000], 3600)}`}
+          sizes="(max-width: 767px) 100vw, 50vw" width="3600" height="2400" alt="A group of RoMIUS Urology doctors" loading="lazy" decoding="async" />
       </div>
     </section>
 
     <!-- Centers of Excellence -->
     <section class="rh-band rh-band--deep rh-coe" aria-labelledby="rh-coe-title">
       <div class="rh-wrap">
-        <div class="rh-head">
+        <div class="rh-head rh-head--row">
           <div>
-            <p class="rh-kicker rh-kicker--light">What we do best</p>
+            <p class="rh-kicker rh-kicker--light">What we do best<img class="rh-kidney" src={kidneyDark.src} width={kidneyDark.width} height={kidneyDark.height} alt="" loading="lazy" decoding="async" /></p>
             <h2 class="rh-h2 rh-h2--light" id="rh-coe-title">Centers of Excellence</h2>
           </div>
           <div class="rh-head__side">
@@ -249,14 +326,10 @@ const bphProcedures = [
         <ul class="rh-coe__track rh-track" id="rh-coe-track" aria-label="Centers of Excellence">
           {centers.map(c => (
             <li class="rh-coe__item">
-              <a class={c.photo ? 'rh-coe__card rh-coe__card--photo' : 'rh-coe__card'} href={c.href}>
-                {c.photo && (
-                  <img class="rh-coe__img" src={variant(c.photo.src, 500)} srcset={srcset(c.photo.src, [500, 800], c.photo.width)} sizes="(max-width: 900px) 260px, 320px" width={c.photo.width} height={c.photo.height} alt={c.photo.alt} loading="lazy" decoding="async" style={c.photo.pos ? `--rh-coe-pos: ${c.photo.pos}` : undefined} />
-                )}
-                <span class="rh-coe__num" aria-hidden="true">{c.num}</span>
+              <div class="rh-coe__card rh-coe__card--photo">
+                <img class="rh-coe__img" src={variant(c.photo.src, 500)} srcset={srcset(c.photo.src, [500, 800], c.photo.width)} sizes="(max-width: 900px) 260px, 320px" width={c.photo.width} height={c.photo.height} alt={c.photo.alt} loading="lazy" decoding="async" style={c.photo.pos ? `--rh-coe-pos: ${c.photo.pos}` : undefined} />
                 <span class="rh-coe__name">{c.name}</span>
-                <span class="rh-coe__more" aria-hidden="true">Learn more<span class="rh-line"></span></span>
-              </a>
+              </div>
             </li>
           ))}
         </ul>
@@ -266,67 +339,80 @@ const bphProcedures = [
     <!-- Conditions -->
     <section class="rh-band rh-band--white" id="conditions" aria-labelledby="rh-cond-title">
       <div class="rh-wrap">
-        <p class="rh-kicker">Our expertise</p>
+        <p class="rh-kicker">Our expertise<img class="rh-kidney" src={kidneyLight.src} width={kidneyLight.width} height={kidneyLight.height} alt="" loading="lazy" decoding="async" /></p>
         <h2 class="rh-h2 rh-cond__title" id="rh-cond-title">Conditions we treat</h2>
-        <div class="rh-cond__tabs">
+        {/* Two independent dropdowns: each photo card is a disclosure button (aria-expanded) with its
+             list directly beneath it (role="region"). The wrapper uses display: contents so buttons and
+             panels share one grid: desktop = one column per category, mobile = button/panel pairs stacked.
+             Both panels start closed (hidden attribute); each button toggles only its own panel. */}
+        <div class="rh-cond__grid">
+          <div class="rh-cond__tabs">
+            {groups.map(g => (
+              <button type="button" class={`rh-cond__toggle rh-cond__toggle--photo rh-cond__trigger rh-cond__col${g.col}`} id={`rh-cond-btn-${g.id}`} aria-expanded="false" aria-controls={`rh-cond-${g.id}`} data-cond-toggle>
+                <span class="rh-cond__label">
+                  <span>{g.label}</span>
+                  <span class="rh-cond__chevron" aria-hidden="true"></span>
+                </span>
+                <span class="rh-cond__media">
+                  <img class="rh-cond__img" src={variant(g.photo.src, 500)} srcset={srcset(g.photo.src, [500, 800], g.photo.width)} sizes="(max-width: 1240px) 50vw, 600px" width={g.photo.width} height={g.photo.height} alt={g.photo.alt} loading="lazy" decoding="async" />
+                </span>
+              </button>
+            ))}
+          </div>
           {groups.map(g => (
-            <button type="button" class="rh-cond__toggle rh-cond__toggle--photo" id={`rh-cond-btn-${g.id}`} aria-expanded="true" aria-controls={`rh-cond-${g.id}`} data-cond-toggle>
-              <span class="rh-cond__label">
-                <span>{g.label}<span class="rh-sr"> — {g.items.length} conditions</span></span>
-                <span class="rh-cond__sign" aria-hidden="true"></span>
-              </span>
-              <span class="rh-cond__media">
-                <img class="rh-cond__img" src={variant(g.photo.src, 500)} srcset={srcset(g.photo.src, [500, 800], g.photo.width)} sizes="(max-width: 1240px) 50vw, 600px" width={g.photo.width} height={g.photo.height} alt={g.photo.alt} loading="lazy" decoding="async" />
-              </span>
-            </button>
+            <div class={`rh-cond__panel rh-cond__col${g.col}`} id={`rh-cond-${g.id}`} role="region" aria-labelledby={`rh-cond-btn-${g.id}`} hidden data-cond-panel>
+              <ul class="rh-cond__nlist">
+                {g.items.map(name => <li class="rh-cond__item"><span class="rh-cond__name">{name}</span></li>)}
+              </ul>
+            </div>
           ))}
         </div>
-        {groups.map(g => (
-          <div class="rh-cond__panel" id={`rh-cond-${g.id}`} role="region" aria-labelledby={`rh-cond-btn-${g.id}`} data-cond-panel>
-            <ul class="rh-cond__list">
-              {g.items.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
-            </ul>
-          </div>
-        ))}
-        {otherConditions.length > 0 && (
-          <div class="rh-cond__other">
-            <h3 class="rh-cond__other-title">Also treated</h3>
-            <ul class="rh-cond__list rh-cond__list--other">
-              {otherConditions.map(item => <li><a class="rh-cond__link" href={item.href}>{item.name}<span class="rh-cond__arrow" aria-hidden="true">→</span></a></li>)}
-            </ul>
-          </div>
-        )}
       </div>
     </section>
 
-    <!-- Review -->
-    <section class="rh-band rh-band--navy" aria-labelledby="rh-review-title">
-      <div class="rh-wrap rh-split rh-split--wide">
-        <div>
-          <img class="rh-review__icon" src="/images/icon-quote-primary.svg" alt="" width="39" height="30" loading="lazy" />
-          <h2 class="rh-sr" id="rh-review-title">What our patients say</h2>
-          <figure class="rh-review">
-            <blockquote>
-              <p class="rh-review__headline">My husband has Toledo's Best Doctors!</p>
-              <p class="rh-body rh-body--light rh-body--lg">They are not only highly skilled, but kind, caring, concerned, and take the time to make sure you understand every aspect of your care. We cannot thank them enough.</p>
-            </blockquote>
-            <figcaption class="rh-label rh-label--gold">Google review</figcaption>
-          </figure>
-          <a class="rh-btn rh-btn--ghost rh-btn--md" href={googleReviews} target="_blank" rel="noopener noreferrer">Read reviews on Google<span class="rh-sr"> (opens in a new tab)</span></a>
+    <!-- Reviews -->
+    <section class="rh-band rh-band--navy rh-revs" aria-labelledby="rh-revs-title">
+      <div class="rh-revs__bg" aria-hidden="true">
+        <img src="/images/revs-bg-patient.webp" width="1056" height="496" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="rh-wrap rh-revs__inner">
+        <p class="rh-kicker rh-kicker--light">From our patients<img class="rh-kidney" src={kidneyDark.src} width={kidneyDark.width} height={kidneyDark.height} alt="" loading="lazy" decoding="async" /></p>
+        <div class="rh-revs__head">
+          <h2 class="rh-h2 rh-h2--light" id="rh-revs-title">In their words</h2>
+          <div class="rh-carousel-controls" data-controls="rh-revs-track" data-step="item">
+            <button type="button" class="rh-arrow rh-arrow--light" data-dir="-1" aria-controls="rh-revs-track"><span class="rh-sr">Previous review</span><span aria-hidden="true">←</span></button>
+            <button type="button" class="rh-arrow rh-arrow--light" data-dir="1" aria-controls="rh-revs-track"><span class="rh-sr">Next review</span><span aria-hidden="true">→</span></button>
+          </div>
         </div>
-        <img class="rh-review__img" src="/images/womanWithDog-p-500.png" srcset="/images/womanWithDog-p-500.png 500w, /images/womanWithDog.png 614w"
-          sizes="(max-width: 767px) 100vw, 50vw" width="614" height="725" alt="Woman smiling with her dog" loading="lazy" decoding="async" />
+        <img class="rh-revs__photo" src="/images/revs-handshake.webp" width="1386" height="496" alt="A woman shaking hands with her doctor" loading="lazy" decoding="async" />
+        <ul class="rh-revs__track rh-track" id="rh-revs-track" aria-label="Google reviews" data-equal>
+          {reviews.map(r => (
+            <li class="rh-rev">
+              <figure class="rh-rev__card">
+                <img class="rh-rev__quote" src="/images/icon-quote.svg" width="39" height="30" alt="" loading="lazy" decoding="async" />
+                {r.stars && <p class="rh-rev__stars"><span aria-hidden="true">★★★★★</span><span class="rh-sr">Five stars</span></p>}
+                <blockquote class="rh-rev__text"><p>{r.text}</p></blockquote>
+                <figcaption class="rh-rev__by">{r.name && <><strong>{r.name}</strong> · </>}<span class="rh-rev__src">Google review</span></figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div class="rh-revs__foot">
+          <a class="rh-btn rh-btn--ghost rh-btn--md" href={googleReviews} target="_blank" rel="noopener noreferrer">Read more reviews on Google<span class="rh-sr"> (opens in a new tab)</span></a>
+          <p class="rh-revs__rating"><span class="rh-revs__stars" aria-hidden="true">★★★★★</span><span class="rh-sr">Five stars:</span> 4.9 on Google · 1,485 reviews</p>
+        </div>
       </div>
     </section>
 
     <!-- Team -->
-    <section class="rh-band rh-band--paper" aria-labelledby="rh-team-title">
-      <div class="rh-wrap">
-        <div class="rh-head">
-          <div>
-            <p class="rh-kicker">Our team</p>
-            <h2 class="rh-h2 rh-team__title" id="rh-team-title">Excellence through teamwork</h2>
-          </div>
+    <section class="rh-band rh-band--paper rh-team-band" aria-labelledby="rh-team-title">
+      <div class="rh-team__bg" aria-hidden="true">
+        <img src="/images/team-bg-buck.jpg" width="700" height="1333" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="rh-wrap rh-team__inner">
+        <p class="rh-kicker">Our team<img class="rh-kidney" src={kidneyLight.src} width={kidneyLight.width} height={kidneyLight.height} alt="" loading="lazy" decoding="async" /></p>
+        <div class="rh-head rh-head--top">
+          <h2 class="rh-h2 rh-team__title" id="rh-team-title">Meet your urologists</h2>
           <div class="rh-head__side">
             <p class="rh-body">Our specialists are guided by a commitment to clinical excellence, evidence-based practice, and compassionate care.</p>
             <div class="rh-carousel-controls" data-controls="rh-team-track">
@@ -360,69 +446,88 @@ const bphProcedures = [
     </section>
 
     <!-- Partnerships -->
-    <section class="rh-band rh-band--paper rh-band--rule" aria-labelledby="rh-partners-title">
+    <section class="rh-band rh-band--white rh-partners-band" aria-labelledby="rh-partners-title">
       <div class="rh-wrap">
-        <p class="rh-kicker">Partnerships</p>
-        <h2 class="rh-h2 rh-h2--md rh-partners__title" id="rh-partners-title">Trusted by many healthcare systems and independent hospitals</h2>
-        <p class="rh-body rh-partners__intro">RoMIUS has partnered with the region's healthcare leaders, providing exceptional patient outcomes and personalized care.</p>
+        <p class="rh-kicker">Partnerships<img class="rh-kidney" src={kidneyLight.src} width={kidneyLight.width} height={kidneyLight.height} alt="" loading="lazy" decoding="async" /></p>
+        <div class="rh-partners__head">
+          <h2 class="rh-h2 rh-h2--md rh-partners__title" id="rh-partners-title">Trusted by many healthcare systems and independent hospitals</h2>
+          <p class="rh-body rh-partners__intro">RoMIUS is affiliated with the region's healthcare leaders, providing exceptional patient outcomes and personalized care.</p>
+        </div>
         <ul class="rh-partners">
           {partners.map(p => (
             <li class="rh-partner">
-              <img src={p.src} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" />
-              <span class="rh-partner__name" aria-hidden="true">{p.name}</span>
+              <img class={p.black ? 'rh-partner__black' : undefined} src={p.src} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" />
             </li>
           ))}
         </ul>
         <div class="rh-partners__cta">
           <span class="rh-partners__rule" aria-hidden="true"></span>
           <p class="rh-partners__q">Considering a partnership?</p>
-          <a class="rh-btn rh-btn--navy rh-btn--md" href="/contact">Start the conversation</a>
+          {/* Links nowhere for now (client request): no href, announced as disabled. */}
+          <a class="rh-btn rh-btn--navy rh-btn--md rh-btn--disabled" role="link" aria-disabled="true">Start the conversation</a>
         </div>
       </div>
     </section>
 
-    <!-- Enlarged prostate (adapted from the design's interventional radiology feature) -->
-    <section class="rh-band rh-band--paper rh-band--rule" aria-labelledby="rh-bph-title">
-      <div class="rh-wrap rh-split">
-        <div class="rh-feature">
-          <p class="rh-feature__kicker"><span class="rh-line rh-line--lg" aria-hidden="true"></span>Enlarged prostate (BPH)</p>
-          <h2 class="rh-h3" id="rh-bph-title">A full spectrum of BPH therapies, from medical therapy to advanced minimally invasive and surgical interventions.</h2>
-          <p class="rh-body">Each treatment plan is personalized to improve urinary flow, reduce nighttime urination, and enhance bladder emptying — with an emphasis on long-term success and comfort.</p>
-          <a class="rh-textlink" href="/condition/urinary-problems">Urinary problems in men<span class="rh-line rh-line--lg" aria-hidden="true"></span></a>
+    <!-- Prostate Artery Embolization (replaces the former BPH block) -->
+    <section class="rh-band rh-pae" aria-labelledby="rh-pae-title">
+      <div class="rh-pae__bg" aria-hidden="true">
+        <img src="/images/pae-bg-vessels.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="rh-wrap rh-split rh-pae__inner">
+        <div class="rh-feature rh-feature--logo">
+          <div class="rh-pae__logos">
+            <a class="rh-pae__logo-link" href="/nwoir"><img class="rh-pae__logo" src="/images/nwoir-logo.png" width="825" height="216" alt="nwo IR" loading="lazy" decoding="async" /></a>
+            <span class="rh-pae__divider" aria-hidden="true"></span>
+            <img class="rh-pae__logo rh-pae__logo--tra" src="/images/tra-logo-gold.png" width="1267" height="958" alt="Toledo Radiology Associates" loading="lazy" decoding="async" />
+          </div>
+          <h2 class="rh-h2 rh-feature__title" id="rh-pae-title">Prostate Artery Embolization</h2>
+          <p class="rh-body">In partnering with Toledo Radiology Associates, RoMIUS is providing patients in Northwest Ohio access to this cutting-edge office-based intervention.</p>
+          {/* Plain text until the condition page is finished (client request). */}
+          <span class="rh-textlink rh-textlink--static">Urinary problems in men<span class="rh-line rh-line--lg" aria-hidden="true"></span></span>
         </div>
-        <div class="rh-procedures">
-          <p class="rh-label rh-label--gold">State-of-the-art procedures</p>
-          <ul>
-            {bphProcedures.map(p => <li><span class="rh-procedures__title">{p.title}</span>{p.note && <span class="rh-procedures__note">{p.note}</span>}</li>)}
+        <div class="rh-irrot" aria-roledescription="carousel" aria-label="Interventional radiologists" data-irrot>
+          <div class="rh-irrot__track" aria-live="off" data-irrot-track>
+            {radiologists.map((r, i) => (
+              <div class="rh-irrot__item" id={`rh-ir-${i + 1}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${radiologists.length}`} data-irrot-item>
+                <img src={r.src} width={r.width} height={r.height} alt={r.name} loading="lazy" decoding="async" />
+                <span class="rh-team__name">{r.name}</span>
+                <span class="rh-team__role">{irRole}</span>
+              </div>
+            ))}
+          </div>
+          <div class="rh-dots-row rh-irrot__controls" data-irrot-controls>
+            <button type="button" class="rh-playpause" aria-pressed="false" data-irrot-pause><span class="rh-sr" data-label>Pause rotation</span><span class="rh-playpause__icon" aria-hidden="true"></span></button>
+            <div class="rh-dots">
+              {radiologists.map((r, i) => (
+                <button type="button" class="rh-dot" aria-controls={`rh-ir-${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-irrot-dot={i}><span class="rh-sr">Show {r.name}</span></button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- URO Pharmacy -->
+    <section class="rh-band rh-band--beige rh-pharm" aria-labelledby="rh-pharm-title">
+      <div class="rh-wrap rh-split">
+        <div class="rh-feature rh-feature--logo">
+          <img class="rh-pharm__logo" src="/images/uro-pharmacy-logo.png" width="902" height="184" alt="URO Pharmacy" loading="lazy" decoding="async" />
+          <h2 class="rh-h2 rh-feature__title" id="rh-pharm-title">Specializing in Advanced Prostate Cancer</h2>
+          <p class="rh-body">URO Pharmacy is a specialty pharmacy built around urologic care. Working in collaboration with your RoMIUS urologist, our team delivers advanced prostate cancer medications with personal support at every step.</p>
+          <a class="rh-textlink" href="/uropharm">Visit URO Pharmacy<span class="rh-line rh-line--lg" aria-hidden="true"></span></a>
+        </div>
+        <div class="rh-pharm__side">
+          <img class="rh-pharm__photo" src="/images/uro-pharmacist-preview.webp" width="1000" height="667" alt="A pharmacist handing a prescription bag to a customer at the pharmacy counter" loading="lazy" decoding="async" />
+          <ul class="rh-points">
+            <li><div><p class="rh-points__title">Call the pharmacy</p><p class="rh-body"><a class="rh-inline" href={pharmacyTel}>{pharmacyPhone}</a></p></div></li>
+            <li><div><p class="rh-points__title">Fax</p><p class="rh-body">{pharmacyFax}</p></div></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Pharmacy -->
-    <section class="rh-band rh-band--beige rh-band--rule" aria-labelledby="rh-pharm-title">
-      <div class="rh-wrap rh-split">
-        <div class="rh-feature">
-          <p class="rh-feature__kicker"><span class="rh-line rh-line--lg" aria-hidden="true"></span>Specialty pharmacy</p>
-          <img class="rh-pharm__logo" src="/images/home/uropharm-logo.webp" width="580" height="145" alt="UroPharm" loading="lazy" decoding="async" />
-          <h2 class="rh-h3" id="rh-pharm-title">Specializing in Advanced Prostate Cancer</h2>
-          <p class="rh-body">We're putting the finishing touches on UroPharm — a specialty pharmacy built around urologic care. Check back soon.</p>
-          <a class="rh-textlink" href="/uropharm">Visit UroPharm<span class="rh-line rh-line--lg" aria-hidden="true"></span></a>
-        </div>
-        <ul class="rh-points">
-          <li>
-            <span class="rh-points__num" aria-hidden="true">01</span>
-            <div><p class="rh-points__title">Call the pharmacy</p><p class="rh-body"><a class="rh-inline" href={pharmacyTel}>{pharmacyPhone}</a></p></div>
-          </li>
-          <li>
-            <span class="rh-points__num" aria-hidden="true">02</span>
-            <div><p class="rh-points__title">Fax</p><p class="rh-body">{pharmacyFax}</p></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Accreditations -->
+    <!-- Accreditations (flows straight into the footer) -->
     <section class="rh-band rh-band--white rh-band--rule rh-accred" aria-labelledby="rh-accred-title">
       <div class="rh-wrap">
         <h2 class="rh-accred__title" id="rh-accred-title">Accreditations &amp; affiliations</h2>
@@ -431,22 +536,27 @@ const bphProcedures = [
         </ul>
       </div>
     </section>
-
-    <!-- Closing call to action -->
-    <section class="rh-band rh-band--deep" aria-labelledby="rh-contact-title">
-      <div class="rh-wrap rh-split rh-contact">
-        <div>
-          <p class="rh-hero__eyebrow">Contact</p>
-          <h2 class="rh-contact__title" id="rh-contact-title">Arrange your consultation today.</h2>
-          <div class="rh-actions">
-            <a class="rh-btn rh-btn--white rh-btn--lg" href={mainTel}><span class="rh-sr">Call </span>{mainPhone}</a>
-            <a class="rh-btn rh-btn--ghost rh-btn--lg" href="/contact">Find an office</a>
-          </div>
-        </div>
-        <img class="rh-contact__img" src="/images/contact-slide-p-800.webp" srcset="/images/contact-slide-p-500.webp 500w, /images/contact-slide-p-800.webp 800w, /images/contact-slide.webp 900w"
-          sizes="(max-width: 767px) 100vw, 50vw" width="900" height="800" alt="" loading="lazy" decoding="async" />
-      </div>
-    </section>
+    <script>
+      /* Conditions: Men / Women are independent dropdowns (client spec). Both start closed; each
+         button toggles only its own panel; height/opacity animate unless reduced motion is preferred. */
+      (() => {
+        const rm = matchMedia('(prefers-reduced-motion: reduce)');
+        document.querySelectorAll<HTMLButtonElement>('[data-cond-toggle]').forEach(b => {
+          const p = document.getElementById(b.getAttribute('aria-controls') ?? ''); if (!p) return; let tm: number | undefined;
+          b.addEventListener('click', () => {
+            const open = b.getAttribute('aria-expanded') !== 'true';
+            b.setAttribute('aria-expanded', String(open)); clearTimeout(tm);
+            const done = () => { p.style.maxHeight = ''; p.style.opacity = ''; p.classList.remove('is-animating'); p.hidden = !open; };
+            if (rm.matches) { done(); return; }
+            const from = p.hidden ? 0 : p.getBoundingClientRect().height;
+            p.hidden = false; p.classList.add('is-animating');
+            p.style.maxHeight = from + 'px'; p.style.opacity = open ? '0' : '1'; void p.offsetHeight;
+            p.style.maxHeight = (open ? p.scrollHeight : 0) + 'px'; p.style.opacity = open ? '1' : '0';
+            tm = window.setTimeout(done, 400);
+          });
+        });
+      })();
+    </script>
   </main>
 
   <HomeFooter />
@@ -454,20 +564,90 @@ const bphProcedures = [
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    /* Conditions: Men / Women disclosures; one open at a time, both closed initially (as in the design). */
-    const condButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-cond-toggle]')];
-    const showCond = (target: HTMLButtonElement | null) => {
-      condButtons.forEach(b => {
-        const open = b === target;
-        b.setAttribute('aria-expanded', String(open));
-        const panel = document.getElementById(b.getAttribute('aria-controls') || '');
-        if (panel) panel.hidden = !open;
-      });
+    /* Auto-rotation helper shared by the hero and the interventional radiology card:
+       pauses while hovered (IR card only), while focus is inside, while the tab is hidden, and when the
+       visitor presses the pause button. Never starts on its own under reduced motion. */
+    const autoRotate = (root: HTMLElement, pauseBtn: HTMLButtonElement | null, delay: number, step: () => void, live: HTMLElement | null, hoverPause: boolean) => {
+      let userPaused = reduce.matches;
+      let hover = false;
+      let focus = false;
+      let timer = 0;
+      const labelEl = pauseBtn?.querySelector<HTMLElement>('[data-label]');
+      const pauseText = labelEl?.textContent || 'Pause';
+      const playText = pauseText.replace(/^Pause/, 'Play');
+      const sync = () => {
+        window.clearInterval(timer);
+        const running = !userPaused && !hover && !focus;
+        if (live) live.setAttribute('aria-live', running ? 'off' : 'polite');
+        pauseBtn?.setAttribute('aria-pressed', String(userPaused));
+        if (labelEl) labelEl.textContent = userPaused ? playText : pauseText;
+        if (running) timer = window.setInterval(() => { if (!document.hidden) step(); }, delay);
+      };
+      pauseBtn?.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+      if (hoverPause) {
+        root.addEventListener('mouseenter', () => { hover = true; sync(); });
+        root.addEventListener('mouseleave', () => { hover = false; sync(); });
+      }
+      root.addEventListener('focusin', () => { focus = true; sync(); });
+      root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget as Node | null)) { focus = false; sync(); } });
+      reduce.addEventListener('change', () => { if (reduce.matches) { userPaused = true; sync(); } });
+      sync();
+      return { restart: sync };
     };
-    showCond(null);
-    condButtons.forEach(b => b.addEventListener('click', () => showCond(b.getAttribute('aria-expanded') === 'true' ? null : b)));
 
-    /* Carousels: previous/next buttons scroll the native, swipeable list. */
+    /* Hero: cross-fading slides; inactive slides are inert and hidden from assistive tech. */
+    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    if (hero) {
+      const bgs = [...hero.querySelectorAll<HTMLElement>('[data-hero-bg]')];
+      const slides = [...hero.querySelectorAll<HTMLElement>('[data-hero-slide]')];
+      const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')];
+      let current = 0;
+      const show = (n: number) => {
+        current = (n + slides.length) % slides.length;
+        hero.dataset.slide = String(current + 1);
+        slides.forEach((s, i) => {
+          const on = i === current;
+          s.classList.toggle('is-on', on);
+          s.inert = !on;
+          if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        });
+        bgs.forEach((b, i) => b.classList.toggle('is-on', i === current));
+        dots.forEach((d, i) => { if (i === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      };
+      const rot = autoRotate(hero, hero.querySelector('[data-hero-pause]'), 8000, () => show(current + 1), hero.querySelector('[data-hero-live]'), false);
+      dots.forEach((d, i) => d.addEventListener('click', () => { show(i); rot.restart(); }));
+      hero.dataset.slide = '1';
+    }
+
+    /* Interventional radiologists: one card at a time in a native, swipeable scroll-snap strip. */
+    const ir = document.querySelector<HTMLElement>('[data-irrot]');
+    const irTrack = ir?.querySelector<HTMLElement>('[data-irrot-track]');
+    if (ir && irTrack) {
+      const items = [...irTrack.querySelectorAll<HTMLElement>('[data-irrot-item]')];
+      const dots = [...ir.querySelectorAll<HTMLButtonElement>('[data-irrot-dot]')];
+      let current = 0;
+      const mark = (n: number) => {
+        current = n;
+        dots.forEach((d, i) => { if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+        items.forEach((it, i) => { it.inert = i !== n; });
+      };
+      const go = (n: number) => {
+        const next = (n + items.length) % items.length;
+        irTrack.scrollTo({ left: next * irTrack.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
+        mark(next);
+      };
+      let raf = 0;
+      irTrack.addEventListener('scroll', () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => mark(Math.round(irTrack.scrollLeft / Math.max(irTrack.clientWidth, 1))));
+      }, { passive: true });
+      const rot = autoRotate(ir, ir.querySelector('[data-irrot-pause]'), 5000, () => go(current + 1), irTrack, true);
+      dots.forEach((d, i) => d.addEventListener('click', () => { go(i); rot.restart(); }));
+      mark(0);
+    }
+
+    /* Carousels: previous/next buttons scroll the native, swipeable list
+       (data-step="item": exactly one card per click). */
     document.querySelectorAll<HTMLElement>('[data-controls]').forEach(ctrl => {
       const track = document.getElementById(ctrl.dataset.controls || '');
       if (!track) return;
@@ -477,15 +657,43 @@ const bphProcedures = [
         ctrl.hidden = max <= 0;
         buttons.forEach(b => { b.disabled = Number(b.dataset.dir) < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
       };
+      const stepSize = () => {
+        if (ctrl.dataset.step !== 'item') return Math.max(track.clientWidth * 0.8, 200);
+        const first = track.firstElementChild as HTMLElement | null;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return first ? first.getBoundingClientRect().width + gap : track.clientWidth;
+      };
       buttons.forEach(b => b.addEventListener('click', () => {
-        track.scrollBy({ left: Number(b.dataset.dir) * Math.max(track.clientWidth * 0.8, 200), behavior: reduce.matches ? 'auto' : 'smooth' });
+        track.scrollBy({ left: Number(b.dataset.dir) * stepSize(), behavior: reduce.matches ? 'auto' : 'smooth' });
       }));
       track.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
       update();
     });
 
-    /* Quick-link photo rotation (skipped when reduced motion is requested). */
+    /* Reviews: cards in view share the height of the tallest visible card. */
+    document.querySelectorAll<HTMLElement>('[data-equal]').forEach(track => {
+      const items = [...track.children] as HTMLElement[];
+      let raf = 0;
+      const measure = () => {
+        items.forEach(it => { it.style.minHeight = ''; });
+        const box = track.getBoundingClientRect();
+        const visible = items.filter(it => {
+          const r = it.getBoundingClientRect();
+          return r.right > box.left + 4 && r.left < box.right - 4;
+        });
+        const tallest = Math.max(0, ...visible.map(it => it.offsetHeight));
+        if (tallest) items.forEach(it => { it.style.minHeight = `${tallest}px`; });
+      };
+      const queue = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); };
+      track.classList.add('is-equalized');
+      track.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      document.fonts?.ready.then(queue);
+      measure();
+    });
+
+    /* Quick-link photo rotation: slow cross-fade (skipped when reduced motion is requested). */
     if (!reduce.matches) {
       document.querySelectorAll<HTMLElement>('[data-rotate]').forEach((card, n) => {
         const frames = [...card.querySelectorAll<HTMLImageElement>('.rh-ql__frame')];
@@ -496,7 +704,7 @@ const bphProcedures = [
           frames[i].classList.remove('is-on');
           i = (i + 1) % frames.length;
           frames[i].classList.add('is-on');
-        }, [3200, 4100, 2600][n % 3]);
+        }, [5200, 6100, 5600][n % 3]);
       });
     }
   </script>

@@ -1,0 +1,105 @@
+---
+/*
+ * URO Pharmacy landing page (/uropharm), client design 2026-12 (uropharm-main.html).
+ * Uses the normal site chrome (HomeHeader/HomeFooter, as on /about). Page styles live in
+ * src/styles/uropharm-landing.css, scoped to .up2/.up2-* and imported only here; keep that
+ * file in its original rule order (later blocks override earlier ones).
+ * Font: the CSS names "Nunito Sans" with a system fallback stack. Nunito Sans is not loaded
+ * from Google Fonts (remote runtime stylesheets are not allowed on this site); self-hosting
+ * it needs an operator-added dependency (@fontsource-variable/nunito-sans).
+ * The only script is the client's tiny inline FAQ opener (opens a <details> by URL hash).
+ */
+import HomeLayout from '../layouts/HomeLayout.astro';
+import HomeHeader from '../components/HomeHeader.astro';
+import HomeFooter from '../components/HomeFooter.astro';
+import metadata from '../templates/metadata.json';
+import '../styles/uropharm-landing.css';
+
+const meta = metadata.uropharm;
+---
+<HomeLayout title={meta.title} description={meta.description}>
+  <meta slot="head" name="twitter:description" content={meta.description} />
+  <HomeHeader current="/uropharm" />
+
+<main id="main-content" tabindex="-1" class="up2">
+<section class="up2-hero" aria-labelledby="up2-title"><div class="rh-wrap up2-hero__inner">
+<div class="up2-hero__copy">
+<img class="up2-hero__logo" src="/images/uro-pharmacy-logo-red.png" width="902" height="184" alt="URO Pharmacy" fetchpriority="high">
+<h1 class="up2-hero__title" id="up2-title">Specialty pharmacy care for <em>advanced prostate cancer</em></h1>
+<p class="up2-lead">We do more than fill prescriptions. URO Pharmacy works hand in hand with your RoMIUS urologist to get your medication started, keep it on track and answer your questions along the way.</p>
+<div class="up2-hero__actions"><a class="up2-btn up2-btn--navy" href="tel:4195171984">Call 419-517-1984</a><a class="up2-btn up2-btn--outline" href="#up2-how">How it works</a></div>
+</div>
+<div class="up2-hero__art" aria-hidden="true"><div class="up2-hero__circle up2-hero__circle--photo"><img src="/images/uropharm-family-porch.jpg" width="612" height="408" alt="" fetchpriority="high" decoding="async"></div><div class="up2-hero__chip up2-hero__chip--b"><b>Built for urology</b>Part of the RoMIUS family of care</div><div class="up2-hero__chip up2-hero__chip--a"><b>Talk to a pharmacist</b>419-517-1984</div></div>
+</div></section>
+
+<nav class="up2-quick" aria-label="Pharmacy quick links"><div class="rh-wrap"><ul class="up2-quick__list">
+<li><a class="up2-quick__a" href="tel:4195171984"><span class="up2-quick__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="up2-quick__t">Call the pharmacy<small>419-517-1984</small></span><svg class="up2-quick__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a class="up2-quick__a" href="#up2-prescribers"><span class="up2-quick__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></span><span class="up2-quick__t">Fax a prescription<small>567-389-5921</small></span><svg class="up2-quick__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a class="up2-quick__a" href="/providers"><span class="up2-quick__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/><path d="M17 3.5l1.5 1.5L21 2.5"/></svg></span><span class="up2-quick__t">Find your urologist<small>Meet our experts</small></span><svg class="up2-quick__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a class="up2-quick__a" href="/clinic-locations"><span class="up2-quick__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="up2-quick__t">Find a clinic<small>Locations across Ohio</small></span><svg class="up2-quick__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+</ul></div></nav>
+
+<section class="up2-sec" aria-labelledby="up2-what"><div class="rh-wrap up2-split">
+<div>
+<p class="up2-kicker">Specialty pharmacy</p>
+<h2 class="up2-h2" id="up2-what">What is a specialty pharmacy?</h2>
+<p class="up2-lead">Some medicines need more than a trip to the corner drugstore. Specialty medications treat complex conditions like advanced prostate cancer, and they often come with special handling, insurance steps and close follow-up.</p>
+<p class="up2-lead">URO Pharmacy is a specialty pharmacy built around urologic care. Because we work alongside your RoMIUS care team, your pharmacist and your urologist are on the same page from the very first prescription.</p>
+</div>
+<div class="up2-compare" role="group" aria-label="Retail pharmacy compared with URO Pharmacy">
+<div class="up2-compare__col"><h3>Retail pharmacy</h3><ul><li>Common, everyday prescriptions</li><li>Fill and pick up</li><li>General questions at the counter</li></ul></div>
+<div class="up2-compare__col up2-compare__col--sp"><h3>URO Pharmacy</h3><ul><li>Specialty medications for urologic conditions</li><li>Coordinated with your urologist</li><li>Personal support from start to refill</li></ul></div>
+</div>
+</div></section>
+
+<section class="up2-sec up2-sec--white" aria-labelledby="up2-support"><div class="rh-wrap">
+<div class="up2-sec__head"><p class="up2-kicker">Our support</p><h2 class="up2-h2" id="up2-support">Medication support that gives you peace of mind</h2></div>
+<div class="up2-feats">
+<article class="up2-feat"><div class="up2-feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Connected to your care team</h3><p>We work directly with your RoMIUS urologist, so changes to your treatment reach the pharmacy without the back and forth.</p></article>
+<article class="up2-feat"><div class="up2-feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Help with insurance</h3><p>Specialty medicines can involve extra paperwork. Our team helps work through the insurance steps so you can start treatment sooner.</p></article>
+<article class="up2-feat"><div class="up2-feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5a7 7 0 0 1-9.9-9.9l9.9-9.9a7 7 0 0 1 9.9 9.9z"/><path d="M5.6 5.6l12.8 12.8" transform="translate(0 0)"/></svg></div><h3>A pharmacist who knows your therapy</h3><p>Talk with a pharmacist who understands prostate cancer medications, from how to take them to what to expect.</p></article>
+</div>
+</div></section>
+
+<section class="up2-sec up2-steps-band up2-steps-band--photo" id="up2-how" aria-labelledby="up2-how-title"><div class="rh-wrap">
+<div class="up2-sec__head"><p class="up2-kicker up2-kicker--light">How it works</p><h2 class="up2-h2" id="up2-how-title">From prescription to your first dose</h2></div>
+<ol class="up2-steps">
+<li class="up2-step"><h3>Your urologist prescribes</h3><p>Your RoMIUS urologist sends your prescription to URO Pharmacy.</p></li>
+<li class="up2-step"><h3>We check your coverage</h3><p>Our team reviews your insurance and helps with any approvals needed.</p></li>
+<li class="up2-step"><h3>We reach out to you</h3><p>A member of our team calls to go over your medication and answer questions.</p></li>
+<li class="up2-step"><h3>We keep you on track</h3><p>We stay in touch for refills and keep your care team in the loop.</p></li>
+</ol>
+</div></section>
+
+<section class="up2-sec" aria-labelledby="up2-focus-title"><div class="rh-wrap"><div class="up2-focus">
+<div class="up2-focus__copy">
+<p class="up2-kicker">Our focus</p>
+<h2 class="up2-h2" id="up2-focus-title">Advanced prostate cancer</h2>
+<p class="up2-lead">Treatment for advanced prostate cancer often includes oral medications taken every day for months or years. We help make that easier.</p>
+<ul><li>Guidance on starting a new therapy</li><li>Answers about side effects and daily dosing</li><li>Refill coordination with your urologist</li></ul>
+<a class="up2-btn up2-btn--navy" href="tel:4195171984">Talk to a pharmacist</a>
+</div>
+<div class="up2-focus__art up2-focus__art--photo"><img src="/images/uropharm-prostate-cancer.jpg" width="660" height="363" alt="Illustration of the bladder and prostate with a tumor on the prostate" loading="lazy" decoding="async"></div>
+</div></div></section>
+
+<section class="up2-sec up2-sec--white" aria-labelledby="up2-faq-title"><div class="rh-wrap">
+<div class="up2-sec__head"><p class="up2-kicker">Questions</p><h2 class="up2-h2" id="up2-faq-title">Specialty pharmacy FAQ</h2></div>
+<div class="up2-faq">
+<details><summary>What is URO Pharmacy?</summary><div class="up2-faq__a">URO Pharmacy is a specialty pharmacy built around urologic care, with a focus on advanced prostate cancer. We work in collaboration with RoMIUS Urology.</div></details>
+<details><summary>Do I have to be a RoMIUS patient to use URO Pharmacy?</summary><div class="up2-faq__a">Please call us at <a href="tel:4195171984">419-517-1984</a> and our team will let you know whether we can fill your prescription.</div></details>
+<details><summary>How do I get my prescription to URO Pharmacy?</summary><div class="up2-faq__a">Ask your urologist to send it to URO Pharmacy. If you have questions, call us at <a href="tel:4195171984">419-517-1984</a>.</div></details>
+<details><summary>Will my insurance cover my medication?</summary><div class="up2-faq__a">Coverage depends on your plan. Our team reviews your benefits and helps with the insurance steps before you start. Call <a href="tel:4195171984">419-517-1984</a> with any billing questions.</div></details>
+<details id="up2-prescribers"><summary>I'm a prescriber. How do I send a prescription?</summary><div class="up2-faq__a">Fax prescriptions to <strong>567-389-5921</strong>, or call the pharmacy at <a href="tel:4195171984">419-517-1984</a>.</div></details>
+<details><summary>How do I reach the pharmacy team?</summary><div class="up2-faq__a">Call <a href="tel:4195171984">419-517-1984</a>. Our fax number is 567-389-5921.</div></details>
+</div>
+</div></section>
+
+<section class="up2-cta" aria-labelledby="up2-cta-title"><div class="rh-wrap up2-cta__inner">
+<div><p class="up2-kicker up2-kicker--light">Get started</p><h2 class="up2-cta__title" id="up2-cta-title">Questions about a prescription?</h2><p>Our pharmacy team is a phone call away.</p></div>
+<div class="up2-cta__actions"><a class="up2-btn up2-btn--white" href="tel:4195171984">Call 419-517-1984</a><a class="up2-btn up2-btn--ghost" href="/providers">Find your urologist</a></div>
+</div></section>
+<script is:inline>(()=>{const o=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};addEventListener("hashchange",o);o()})();</script>
+</main>
+
+  <HomeFooter />
+</HomeLayout>

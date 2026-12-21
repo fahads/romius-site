@@ -13,10 +13,12 @@ import HomeHeader from '../components/HomeHeader.astro';
 import HomeFooter from '../components/HomeFooter.astro';
 import OhioMapSchematic from '../components/OhioMapSchematic.astro';
 import metadata from '../templates/metadata.json';
-import { content, asset, phoneLink } from '../lib/site';
+import { content, asset, phoneLink, byLastName } from '../lib/site';
 import { numberWord } from '../lib/home';
 import '../styles/providers.css';
 import '../styles/clinic-locations.css';
+/* Clinics-only banner photo, kidney icons and title-only buttons (not loaded on /surgery-locations, which also uses .rh-cl). */
+import '../styles/clinic-locations-page.css';
 
 const meta = metadata['clinic-locations'];
 const data = await content();
@@ -24,10 +26,11 @@ const data = await content();
 type Provider = (typeof data.providers)[number]['data'];
 type Clinic = (typeof data.clinics)[number]['data'];
 const isMd = (d: Provider) => d.type === 'Physician';
+/* Per-clinic lists: physicians first, then the other providers, each alphabetical by last name. */
 const roster = [
-  ...data.providers.filter(p => isMd(p.data)),
-  ...data.providers.filter(p => !isMd(p.data))
-].map(p => p.data);
+  ...data.providers.filter(p => isMd(p.data)).map(p => p.data).sort(byLastName),
+  ...data.providers.filter(p => !isMd(p.data)).map(p => p.data).sort(byLastName)
+];
 const clinicSlugs = new Set(data.clinics.map(c => c.data.slug));
 for (const d of roster) for (const s of d.sites ?? []) {
   if (!clinicSlugs.has(s)) throw new Error(`Provider ${d.slug} references unknown clinic: ${s}`);
@@ -52,18 +55,16 @@ const nw = clinics.filter(c => c.northwest);
 const wc = clinics.filter(c => !c.northwest);
 const total = clinics.length;
 const pins = clinics.filter(c => typeof c.mapX === 'number' && typeof c.mapY === 'number');
-/* Design opens the map on the main office: the first clinic (by order) that has a photo. */
-const initialPin = (pins.find(c => c.photo) ?? pins[0])?.slug;
+/* Design opens the map on the main office (fallback: first clinic by order that has a photo). */
+const initialPin = (pins.find(c => c.slug === 'romius-urology-main-office') ?? pins.find(c => c.photo) ?? pins[0])?.slug;
 
 const regions = [
   { key: 'nw', name: 'Northwest Ohio', list: nw,
-    title: 'Toledo, the lakeshore and the Maumee valley',
-    blurb: `${nw.length} clinics from Port Clinton west to Paulding`,
-    desc: `${nw.length} clinics between Port Clinton and Paulding, anchored by the main office on Meijer Drive and the Toledo Clinic campus.` },
+    title: 'Clinic locations throughout the region',
+    desc: `${numberWord(nw.length)} clinics anchored by the Toledo metropolitan area.` },
   { key: 'wc', name: 'West Central Ohio', list: wc,
-    title: 'Lima south to Greenville and Bellefontaine',
-    blurb: `${wc.length} clinics from Lima south to Greenville`,
-    desc: `${wc.length} clinics across the rural counties, most within a half hour of home.` }
+    title: 'Clinic locations throughout the region',
+    desc: `${numberWord(wc.length)} clinics anchored by the Lima metropolitan area.` }
 ];
 ---
 <HomeLayout title={meta.title} description={meta.description}>
@@ -75,7 +76,6 @@ const regions = [
       <div class="rh-wrap pv-hero__inner">
         <p class="pv-kicker pv-kicker--light">Clinic locations</p>
         <h1 class="pv-hero__title" id="cl-title">{numberWord(total)} clinics, one standard of care.</h1>
-        <p class="pv-hero__lede">Urology care from Toledo and Port Clinton south to Bellefontaine and Greenville &mdash; on the I&#8209;75, US&#8209;24 and US&#8209;127 corridors, at the hospitals our communities already use.</p>
       </div>
     </section>
 
@@ -89,12 +89,10 @@ const regions = [
           {regions.map((r, i) => (
             <button class="pv-mode" type="button" role="tab" id={`cl-tab-${r.key}`} data-m={r.key} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`cl-pane-${r.key}`} tabindex={i === 0 ? undefined : '-1'}>
               <span class="pv-mode__n">{r.name}</span>
-              <span class="pv-mode__d">{r.blurb}</span>
             </button>
           ))}
           <button class="pv-mode" type="button" role="tab" id="cl-tab-map" data-m="map" aria-selected="false" aria-controls="cl-pane-map" tabindex="-1">
-            <span class="pv-mode__n">By visual map</span>
-            <span class="pv-mode__d">Find the clinic nearest you on the map</span>
+            <span class="pv-mode__n">By map</span>
           </button>
         </div>
       </div>
@@ -115,7 +113,7 @@ const regions = [
               <li class="cl-loc w-dyn-item" id={`loc-${c.slug}`}>
                 <div class="cl-ph">
                   {c.photo
-                    ? <img src={c.photo} alt={c.name} width="800" height="450" loading="lazy" decoding="async" />
+                    ? <img src={c.photo} alt={c.imageAlt || c.name} width="800" height="450" loading="lazy" decoding="async" />
                     : <span>{c.city || c.name}</span>}
                 </div>
                 <div class="cl-bd">
@@ -156,7 +154,7 @@ const regions = [
           <div class="cl-detail" id="cl-detail">
             {pins.map(c => (
               <div class="cl-site" data-site={c.slug} hidden={c.slug !== initialPin}>
-                {c.photo && <img src={c.photo} alt={c.name} width="800" height="450" loading="lazy" decoding="async" />}
+                {c.photo && <img src={c.photo} alt={c.imageAlt || c.name} width="800" height="450" loading="lazy" decoding="async" />}
                 <h3>{c.name}</h3>
                 <p class="cl-reg">{c.region}</p>
                 <address>
