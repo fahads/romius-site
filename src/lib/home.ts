@@ -9,7 +9,8 @@ export const nav = [
   { href: '/about', label: 'About' },
   { href: '/providers', label: 'Providers' },
   { href: '/clinic-locations', label: 'Clinics' },
-  { href: '/surgery-locations', label: 'Surgery' },
+  // Desktop bar shows 'Surgery'; the hamburger menu (<1120px) appends the xl suffix -> 'Surgery Locations'.
+  { href: '/surgery-locations', label: 'Surgery', xl: 'Locations' },
   { href: '/patient-resources', label: 'Patient Resources' },
   { href: '/contact', label: 'Schedule Appointment' },
   { href: '/uropharm', label: 'URO Pharmacy' },

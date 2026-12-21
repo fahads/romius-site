@@ -163,6 +163,8 @@ body.rh {
   .rh a.rh-nav__link, .rh-nav__phone { white-space: nowrap; }
   .rh-nav, .rh-nav__list { flex-wrap: nowrap; }
 }
+/* Long-label suffix ("Surgery Locations") shows only in the hamburger menu. */
+@media (min-width: 1120px) { .rh-nav__xl { display: none; } }
 
 /* Hero */
 .rh-hero { position: relative; min-height: min(92vh, 860px); display: flex; flex-direction: column; justify-content: flex-end; background: var(--rh-deep); overflow: hidden; }
@@ -282,7 +284,8 @@ html:not(.rh-js) .rh-hero__controls { display: none; }
    display: contents tablist: desktop = one column per category (trigger row 1, panel row 2);
    below 780px each trigger/panel pair stacks. Exactly one panel is open (hidden attribute). */
 .rh-cond__title { margin-bottom: 28px; }
-.rh-cond__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(calc(var(--rh-cond-rows, 8) * 57px), auto); column-gap: clamp(20px, 4vw, 60px); row-gap: 0; align-items: start; margin-bottom: clamp(28px, 3vw, 40px); }
+.rh-cond__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 4vw, 60px); row-gap: 0; align-items: start; margin-bottom: clamp(28px, 3vw, 40px); }
+.rh-cond__grid { grid-template-rows: auto auto; }   /* no empty space when both are closed */
 .rh-cond__tabs { display: contents; }
 .rh-cond__grid > *, .rh-cond__tabs > * { min-width: 0; }
 .rh-cond__col1 { grid-column: 1; }
@@ -291,7 +294,7 @@ html:not(.rh-js) .rh-hero__controls { display: none; }
 .rh-cond__panel { grid-row: 2; }
 .rh-cond__toggle { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; font-weight: 500; font-size: clamp(24px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; padding: clamp(22px, 4vw, 52px) clamp(14px, 3vw, 40px); border-radius: var(--rh-r-pill); border: 1px solid var(--rh-line); background: var(--rh-paper); color: var(--rh-navy); transition: background 320ms ease, color 320ms ease, border-color 320ms ease; }
 .rh-cond__toggle:hover { border-color: var(--rh-navy); }
-.rh-cond__toggle[aria-selected='true'] { background: var(--rh-navy); color: #fff; border-color: var(--rh-navy); }
+.rh-cond__toggle[aria-expanded=true] { background: var(--rh-navy); color: #fff; border-color: var(--rh-navy); }
 /* Photo card trigger: portrait on top, label row + chevron beneath. */
 .rh-cond__toggle--photo { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; overflow: hidden; border-radius: var(--rh-r-lg); }
 .rh-cond__label { order: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(14px, 2.4vw, 30px) clamp(14px, 3vw, 40px); }
@@ -302,10 +305,9 @@ html:not(.rh-js) .rh-hero__controls { display: none; }
 /* Chevron in a circular container; points down when closed, rotates up when open. */
 .rh-cond__chevron { flex: none; position: relative; display: inline-block; width: clamp(32px, 3.2vw, 46px); height: clamp(32px, 3.2vw, 46px); border-radius: 50%; border: 1px solid currentColor; color: var(--rh-gold); transition: transform 320ms var(--rh-ease), color 320ms ease; }
 .rh-cond__chevron::before { content: ''; position: absolute; left: 50%; top: 50%; width: 28%; height: 28%; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translate(-50%, -70%) rotate(45deg); }
-.rh-cond__toggle[aria-selected='true'] .rh-cond__chevron { color: rgba(255, 255, 255, 0.78); transform: rotate(180deg); }
+.rh-cond__toggle[aria-expanded=true] .rh-cond__chevron { color: #ffffffc7; transform: rotate(180deg); }
 /* Dropdown panel directly beneath its trigger. */
 .rh-cond__panel { padding-top: clamp(8px, 1.2vw, 16px); transition: max-height 360ms var(--rh-ease), opacity 300ms ease; }
-.rh .rh-cond__panel:focus-visible { outline-offset: 6px; border-radius: 4px; }
 .rh-cond__panel.is-animating { overflow: hidden; }
 .rh-cond__nlist { list-style: none; margin: 0; padding: 0; }
 .rh-cond__item { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 14px 2px; border-bottom: 1px solid #edeae1; font-size: 17px; font-weight: 300; color: #1f3350; }

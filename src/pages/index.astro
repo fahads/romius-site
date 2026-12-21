@@ -95,7 +95,7 @@ const physicians = all.providers.filter(r => r.data.type === 'Physician').map(({
 
 /* Hero: four auto-rotating slides (client spec, home page update). The white "Schedule an
    appointment" button is shared; the outline button changes per slide. */
-type HeroBg = { src: string; width: number; height: number; contain?: boolean };
+type HeroBg = { src: string; width: number; height: number; contain?: boolean; alt?: string };
 const heroSlides: { logo: { src: string; width: number; height: number; alt: string }; title: string[]; cta: { label: string; href: string }; bg?: HeroBg }[] = [
   { logo: { src: '/images/romiusLogo3.png', width: 512, height: 153, alt: 'The Toledo Clinic | RoMIUS Urology' },
     title: ['Expert Urology,', 'Close to Home.'], cta: { label: 'Find a Clinic Location', href: '/clinic-locations' } },
@@ -104,7 +104,7 @@ const heroSlides: { logo: { src: string; width: number; height: number; alt: str
     bg: { src: '/images/hero-romius-surgeons.webp', width: 2000, height: 1333 } },
   { logo: { src: '/images/uro-pharmacy-logo.png', width: 902, height: 184, alt: 'URO Pharmacy' },
     title: ['Advanced Prostate', 'Cancer Care.'], cta: { label: 'Visit URO Pharmacy', href: '/uropharm' },
-    bg: { src: '/images/hero-uro-orgovyx.webp', width: 1672, height: 941, contain: true } },
+    bg: { src: '/images/hero-uro-pill.jpg', width: 1672, height: 941, contain: true, alt: 'A hand holding a small pink tablet' } },
   { logo: { src: '/images/nwoir-logo.png', width: 825, height: 216, alt: 'nwo IR' },
     title: ['Office-Based', 'Urology Treatments.'], cta: { label: 'Visit nwo IR', href: '/nwoir' },
     bg: { src: '/images/hero-nwoir-angiogram-room.webp', width: 1672, height: 941 } }
@@ -154,7 +154,6 @@ const groups = (['Men', 'Women'] as const).map((category, col) => ({
   photo: condPhotos[category],
   items: condLists[category]
 }));
-const condRows = Math.max(...groups.map(g => g.items.length));
 
 /* Partner marquee (decorative): client-specified order; St. Rita's removed. Mercy and Wayne only exist
    as dark logos and are turned white with a CSS filter. */
@@ -228,7 +227,7 @@ const irRole = 'MD, Interventional Radiology';
             ) : s.bg.contain ? (
               <>
                 <img class="rh-hero__blur" src={s.bg.src} width={s.bg.width} height={s.bg.height} alt="" loading="lazy" decoding="async" />
-                <img class="rh-hero__ad" src={s.bg.src} width={s.bg.width} height={s.bg.height} alt="" loading="lazy" decoding="async" />
+                <img class="rh-hero__ad" src={s.bg.src} width={s.bg.width} height={s.bg.height} alt={s.bg.alt ?? ""} loading="lazy" decoding="async" />
                 <span class="rh-hero__tint"></span>
               </>
             ) : (
@@ -342,14 +341,14 @@ const irRole = 'MD, Interventional Radiology';
       <div class="rh-wrap">
         <p class="rh-kicker">Our expertise<img class="rh-kidney" src={kidneyLight.src} width={kidneyLight.width} height={kidneyLight.height} alt="" loading="lazy" decoding="async" /></p>
         <h2 class="rh-h2 rh-cond__title" id="rh-cond-title">Conditions we treat</h2>
-        {/* Dropdowns: each photo card is a trigger (role="tab") with its list directly beneath it
-             (role="tabpanel"). The tablist uses display: contents so triggers and panels share one
-             grid: desktop = one column per category, mobile = trigger/panel pairs stacked.
-             Exactly one panel is open at a time; closed panels carry the hidden attribute. */}
-        <div class="rh-cond__grid" style={`--rh-cond-rows: ${condRows}`}>
-          <div class="rh-cond__tabs" role="tablist" aria-label="Conditions we treat by patient group">
-            {groups.map((g, i) => (
-              <button type="button" role="tab" class={`rh-cond__toggle rh-cond__toggle--photo rh-cond__trigger rh-cond__col${g.col}`} id={`rh-cond-btn-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`rh-cond-${g.id}`} tabindex={i === 0 ? '0' : '-1'} data-cond-tab>
+        {/* Two independent dropdowns: each photo card is a disclosure button (aria-expanded) with its
+             list directly beneath it (role="region"). The wrapper uses display: contents so buttons and
+             panels share one grid: desktop = one column per category, mobile = button/panel pairs stacked.
+             Both panels start closed (hidden attribute); each button toggles only its own panel. */}
+        <div class="rh-cond__grid">
+          <div class="rh-cond__tabs">
+            {groups.map(g => (
+              <button type="button" class={`rh-cond__toggle rh-cond__toggle--photo rh-cond__trigger rh-cond__col${g.col}`} id={`rh-cond-btn-${g.id}`} aria-expanded="false" aria-controls={`rh-cond-${g.id}`} data-cond-toggle>
                 <span class="rh-cond__label">
                   <span>{g.label}</span>
                   <span class="rh-cond__chevron" aria-hidden="true"></span>
@@ -360,8 +359,8 @@ const irRole = 'MD, Interventional Radiology';
               </button>
             ))}
           </div>
-          {groups.map((g, i) => (
-            <div class={`rh-cond__panel rh-cond__col${g.col}`} id={`rh-cond-${g.id}`} role="tabpanel" aria-labelledby={`rh-cond-btn-${g.id}`} tabindex="0" hidden={i !== 0} data-cond-panel>
+          {groups.map(g => (
+            <div class={`rh-cond__panel rh-cond__col${g.col}`} id={`rh-cond-${g.id}`} role="region" aria-labelledby={`rh-cond-btn-${g.id}`} hidden data-cond-panel>
               <ul class="rh-cond__nlist">
                 {g.items.map(name => <li class="rh-cond__item"><span class="rh-cond__name">{name}</span></li>)}
               </ul>
@@ -537,57 +536,33 @@ const irRole = 'MD, Interventional Radiology';
         </ul>
       </div>
     </section>
+    <script>
+      /* Conditions: Men / Women are independent dropdowns (client spec). Both start closed; each
+         button toggles only its own panel; height/opacity animate unless reduced motion is preferred. */
+      (() => {
+        const rm = matchMedia('(prefers-reduced-motion: reduce)');
+        document.querySelectorAll<HTMLButtonElement>('[data-cond-toggle]').forEach(b => {
+          const p = document.getElementById(b.getAttribute('aria-controls') ?? ''); if (!p) return; let tm: number | undefined;
+          b.addEventListener('click', () => {
+            const open = b.getAttribute('aria-expanded') !== 'true';
+            b.setAttribute('aria-expanded', String(open)); clearTimeout(tm);
+            const done = () => { p.style.maxHeight = ''; p.style.opacity = ''; p.classList.remove('is-animating'); p.hidden = !open; };
+            if (rm.matches) { done(); return; }
+            const from = p.hidden ? 0 : p.getBoundingClientRect().height;
+            p.hidden = false; p.classList.add('is-animating');
+            p.style.maxHeight = from + 'px'; p.style.opacity = open ? '0' : '1'; void p.offsetHeight;
+            p.style.maxHeight = (open ? p.scrollHeight : 0) + 'px'; p.style.opacity = open ? '1' : '0';
+            tm = window.setTimeout(done, 400);
+          });
+        });
+      })();
+    </script>
   </main>
 
   <HomeFooter />
 
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    /* Conditions: Men / Women dropdowns with tab semantics. Exactly one panel is open;
-       closed panels carry the hidden attribute. Open/close animates max-height and
-       opacity unless the user prefers reduced motion. */
-    const condTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-cond-tab]')];
-    const condTimers = new WeakMap<HTMLElement, number>();
-    const animatePanel = (panel: HTMLElement, open: boolean) => {
-      window.clearTimeout(condTimers.get(panel));
-      const finish = () => {
-        panel.style.maxHeight = '';
-        panel.style.opacity = '';
-        panel.classList.remove('is-animating');
-        panel.hidden = !open;
-      };
-      if (reduce.matches) { finish(); return; }
-      if (open === !panel.hidden && !panel.classList.contains('is-animating')) return;
-      const from = panel.hidden ? 0 : panel.getBoundingClientRect().height;
-      panel.hidden = false;
-      panel.classList.add('is-animating');
-      panel.style.maxHeight = `${from}px`;
-      panel.style.opacity = open ? '0' : '1';
-      void panel.offsetHeight;
-      panel.style.maxHeight = open ? `${panel.scrollHeight}px` : '0px';
-      panel.style.opacity = open ? '1' : '0';
-      condTimers.set(panel, window.setTimeout(finish, 400));
-    };
-    const selectCond = (target: HTMLButtonElement) => {
-      condTabs.forEach(t => {
-        const on = t === target;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls') || '');
-        if (panel) animatePanel(panel, on);
-      });
-    };
-    condTabs.forEach((t, i) => {
-      t.addEventListener('click', () => selectCond(t));
-      t.addEventListener('keydown', e => {
-        const n = condTabs.length;
-        const next = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
-        if (next < 0) return;
-        e.preventDefault();
-        condTabs[next].focus();
-      });
-    });
 
     /* Auto-rotation helper shared by the hero and the interventional radiology card:
        pauses while hovered (IR card only), while focus is inside, while the tab is hidden, and when the
