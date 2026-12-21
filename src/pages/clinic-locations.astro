@@ -13,7 +13,7 @@ import HomeHeader from '../components/HomeHeader.astro';
 import HomeFooter from '../components/HomeFooter.astro';
 import OhioMapSchematic from '../components/OhioMapSchematic.astro';
 import metadata from '../templates/metadata.json';
-import { content, asset, phoneLink } from '../lib/site';
+import { content, asset, phoneLink, byLastName } from '../lib/site';
 import { numberWord } from '../lib/home';
 import '../styles/providers.css';
 import '../styles/clinic-locations.css';
@@ -24,10 +24,11 @@ const data = await content();
 type Provider = (typeof data.providers)[number]['data'];
 type Clinic = (typeof data.clinics)[number]['data'];
 const isMd = (d: Provider) => d.type === 'Physician';
+/* Per-clinic lists: physicians first, then the other providers, each alphabetical by last name. */
 const roster = [
-  ...data.providers.filter(p => isMd(p.data)),
-  ...data.providers.filter(p => !isMd(p.data))
-].map(p => p.data);
+  ...data.providers.filter(p => isMd(p.data)).map(p => p.data).sort(byLastName),
+  ...data.providers.filter(p => !isMd(p.data)).map(p => p.data).sort(byLastName)
+];
 const clinicSlugs = new Set(data.clinics.map(c => c.data.slug));
 for (const d of roster) for (const s of d.sites ?? []) {
   if (!clinicSlugs.has(s)) throw new Error(`Provider ${d.slug} references unknown clinic: ${s}`);

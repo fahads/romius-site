@@ -3,12 +3,15 @@
  * Redirect stubs for archived (previously published) provider profiles, so
  * their old URLs keep resolving and forward visitors to the /providers
  * directory. Active profiles are rendered by [...path].astro; drafts never
- * had a public URL and are not included.
+ * had a public URL and are not included. Profiles whose collection record was
+ * removed entirely are listed in `removed` (slug only) so their published URL
+ * still forwards to /providers.
  */
 import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
+  const removed = ['jennifer-rittenhouse'];
   const archived = await getCollection('providers', e => e.data.archived && !e.data.draft);
-  return archived.map(e => ({ params: { archived: e.data.slug } }));
+  return [...archived.map(e => e.data.slug), ...removed].map(slug => ({ params: { archived: slug } }));
 }
 const target = '/providers';
 const canonical = new URL(target, Astro.site).href;

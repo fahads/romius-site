@@ -1,0 +1,22 @@
+{
+  "name": "Jessalin D. Wieser",
+  "slug": "jessalin-d-wieser",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Mon Dec 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Mon Dec 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)",
+  "type": "NP",
+  "location": "",
+  "bio": "",
+  "image": "/images/provider-jessalin-d-wieser.png",
+  "thumbnail": "/images/provider-jessalin-d-wieser.png",
+  "order": 27,
+  "education": {},
+  "displayName": "Jessalin D. Wieser",
+  "cardPhoto": "/images/provider-jessalin-d-wieser.png",
+  "photoWidth": 150,
+  "sites": [
+    "wayne-healthcare-urology"
+  ]
+}

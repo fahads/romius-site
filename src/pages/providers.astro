@@ -11,7 +11,7 @@ import HomeHeader from '../components/HomeHeader.astro';
 import HomeFooter from '../components/HomeFooter.astro';
 import OhioMapSchematic from '../components/OhioMapSchematic.astro';
 import metadata from '../templates/metadata.json';
-import { content, asset, phoneLink } from '../lib/site';
+import { content, asset, phoneLink, byLastName } from '../lib/site';
 import '../styles/providers.css';
 
 const meta = metadata.providers;
@@ -21,12 +21,9 @@ const clinicSlugs = new Set(clinics.map(c => c.data.slug));
 
 type Provider = (typeof data.providers)[number]['data'];
 const isMd = (d: Provider) => d.type === 'Physician';
-const isPa = (d: Provider) => /^PA\b/i.test(d.type);
-const physicians = data.providers.filter(p => isMd(p.data)).map(p => p.data);
-const apps = [
-  ...data.providers.filter(p => !isMd(p.data) && !isPa(p.data)),
-  ...data.providers.filter(p => isPa(p.data))
-].map(p => p.data);
+/* Each group alphabetical by last name; per-clinic lists inherit physicians first, then APPs. */
+const physicians = data.providers.filter(p => isMd(p.data)).map(p => p.data).sort(byLastName);
+const apps = data.providers.filter(p => !isMd(p.data)).map(p => p.data).sort(byLastName);
 const roster = [...physicians, ...apps];
 
 for (const d of roster) for (const s of d.sites ?? []) {
@@ -47,16 +44,18 @@ const sites = clinics.map(({ data: c }) => ({
 }));
 const pins = sites.filter(s => typeof s.mapX === 'number' && typeof s.mapY === 'number');
 const total = roster.length;
+/* Low-resolution placeholder photos (photoWidth) are capped at their natural size. */
+const shotStyle = (d: Provider) => d.photoWidth ? `max-width:min(100%, ${d.photoWidth}px)` : undefined;
 ---
 <HomeLayout title={meta.title} description={meta.description}>
   <HomeHeader current="/providers" />
 
-  <main id="main-content" tabindex="-1" class="rh-pv">
+  <main id="main-content" tabindex="-1" class="rh-pv rh-pv--team">
     <section class="pv-hero" aria-labelledby="pv-title">
       <div class="pv-hero__glow"></div>
       <div class="rh-wrap pv-hero__inner">
         <p class="pv-kicker pv-kicker--light">Our team</p>
-        <h1 class="pv-hero__title" id="pv-title">Meet Our Skilled Team</h1>
+        <h1 class="pv-hero__title" id="pv-title">Meet Our Experts</h1>
         <p class="pv-hero__lede">Experience the difference of patient-centered care with our team of highly qualified medical professionals.</p>
       </div>
     </section>
@@ -71,15 +70,12 @@ const total = roster.length;
         <div class="pv-modes" role="tablist" aria-label="How to find a provider">
           <button class="pv-mode" type="button" role="tab" id="pv-tab-name" data-m="name" aria-selected="true" aria-controls="pv-pane-name">
             <span class="pv-mode__n">By name</span>
-            <span class="pv-mode__d">Browse every physician and advanced practice provider</span>
           </button>
           <button class="pv-mode" type="button" role="tab" id="pv-tab-loc" data-m="loc" aria-selected="false" aria-controls="pv-pane-loc" tabindex="-1">
-            <span class="pv-mode__n">By clinic location</span>
-            <span class="pv-mode__d">Browse every physician and advanced practice provider by clinic</span>
+            <span class="pv-mode__n">By clinic</span>
           </button>
           <button class="pv-mode" type="button" role="tab" id="pv-tab-map" data-m="map" aria-selected="false" aria-controls="pv-pane-map" tabindex="-1">
-            <span class="pv-mode__n">By visual map</span>
-            <span class="pv-mode__d">Find the provider nearest you on the map</span>
+            <span class="pv-mode__n">By map</span>
           </button>
         </div>
 
@@ -146,7 +142,7 @@ const total = roster.length;
           {physicians.map(d => (
             <li class="pv-item" data-r="md" data-s={(d.sites ?? []).join(' ')}>
               <a class="pv-card" href={`/providers/${d.slug}`}>
-                <span class="pv-shot"><img src={photo(d)} alt={displayName(d)} width="620" height="827" loading="lazy" decoding="async" /></span>
+                <span class="pv-shot" style={shotStyle(d)}><img src={photo(d)} alt={displayName(d)} width="620" height="827" loading="lazy" decoding="async" /></span>
                 <span class="pv-rule"></span>
                 <span class="pv-nm">{displayName(d)}</span>
                 <span class="pv-cr">{credential(d)}</span>
@@ -161,7 +157,7 @@ const total = roster.length;
       <div class="rh-wrap pv-sect__inner">
         <div class="pv-sect-head">
           <div>
-            <p class="pv-kicker">Advanced practice</p>
+            <p class="pv-kicker">Advanced practice providers</p>
             <h2 id="pv-app-title">Nurse practitioners and physician assistants</h2>
           </div>
           <p>Our advanced practice providers manage continuity of care between surgical visits, at every clinic in the network.</p>
@@ -170,7 +166,7 @@ const total = roster.length;
           {apps.map(d => (
             <li class="pv-item" data-r="app" data-s={(d.sites ?? []).join(' ')}>
               <a class="pv-card" href={`/providers/${d.slug}`}>
-                <span class="pv-shot"><img src={photo(d)} alt={displayName(d)} width="440" height="440" loading="lazy" decoding="async" /></span>
+                <span class="pv-shot" style={shotStyle(d)}><img src={photo(d)} alt={displayName(d)} width={d.photoWidth ?? 440} height={d.photoWidth ?? 440} loading="lazy" decoding="async" /></span>
                 <span class="pv-rule"></span>
                 <span class="pv-nm">{displayName(d)}</span>
                 <span class="pv-cr">{credential(d)}</span>

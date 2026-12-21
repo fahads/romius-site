@@ -134,3 +134,42 @@ html:not(.rh-js) .rh-pv :is(.pv-modes, .pv-pane) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .rh-pv *, .rh-pv *::before, .rh-pv *::after { transition: none !important; animation: none !important; }
 }
+
+/* Providers page update (client PROMPT, providers round). Scoped to the /providers page
+   (.rh-pv--team) so clinic, surgery and nwo IR pages sharing this stylesheet are untouched. */
+/* Banner photo + blue wash on ::before; the existing ::after gold line stays. */
+.rh-pv--team .pv-hero { position: relative; isolation: isolate; overflow: hidden; }
+.rh-pv--team .pv-hero .pv-hero__glow { z-index: -1; }
+.rh-pv--team .pv-hero::before { content: ""; position: absolute; top: 0; bottom: 0; z-index: -2; pointer-events: none; }
+@media (width > 760px) {
+  .rh-pv--team .pv-hero::before {
+    right: clamp(0px, 6vw, 120px); width: min(52%, 720px);
+    background:
+      linear-gradient(90deg, rgba(11,26,51,.35) 0%, rgba(18,40,80,.42) 100%),
+      linear-gradient(rgba(42,82,150,.38), rgba(42,82,150,.38)),
+      url(/images/providers-bg-surgeon.jpg) 70% 18% / cover no-repeat;
+    filter: saturate(.55) brightness(.9);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 82%, transparent 100%);
+  }
+}
+@media (width <= 760px) {
+  .rh-pv--team .pv-hero::before {
+    right: 0; width: 100%;
+    background:
+      linear-gradient(180deg, rgba(11,26,51,.8) 0%, rgba(11,26,51,.72) 55%, rgba(11,26,51,.9) 100%),
+      linear-gradient(rgba(42,82,150,.3), rgba(42,82,150,.3)),
+      url(/images/providers-bg-surgeon.jpg) 80% 20% / cover no-repeat;
+    filter: saturate(.7) brightness(.55);
+  }
+}
+
+/* Title-only mode buttons, centered filter chips */
+.rh-pv--team .pv-mode { justify-content: center; align-items: center; text-align: center; }
+.rh-pv--team .pv-mode__n { margin: 0; }
+.rh-pv--team .pv-selector .pv-chips { display: flex; flex-wrap: wrap; justify-content: center; }
+
+/* Kidney icon after section labels: gradient on light bands, gold on navy. */
+.rh-pv--team .pv-kicker::after { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-left: .4em; vertical-align: -.16em;
+  background: url("/images/kidney-gradient.png") center / contain no-repeat; }
+.rh-pv--team .pv-kicker--light::after { background-image: url("/images/kidney-gold.png"); }

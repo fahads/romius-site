@@ -1,0 +1,24 @@
+{
+  "name": "Lauryn Remlinger",
+  "slug": "lauryn-remlinger",
+  "draft": false,
+  "archived": false,
+  "webflowId": "",
+  "updatedOn": "Mon Dec 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)",
+  "publishedOn": "Mon Dec 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)",
+  "type": "APRN-CNP",
+  "location": "",
+  "bio": "",
+  "image": "/images/provider-lauryn-remlinger.jpg",
+  "thumbnail": "/images/provider-lauryn-remlinger.jpg",
+  "order": 26,
+  "education": {},
+  "displayName": "Lauryn Remlinger",
+  "cardPhoto": "/images/provider-lauryn-remlinger.jpg",
+  "sites": [
+    "mercy-health-henry-county-urology",
+    "mercy-health-defiance-urology",
+    "paulding-county-hospital-urology",
+    "mercy-health-st-ritas-urology"
+  ]
+}
