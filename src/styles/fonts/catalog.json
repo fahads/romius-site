@@ -1,0 +1,32 @@
+{
+  "Manrope": {
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.2",
+    "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+    "license": "public/fonts/manrope/OFL.txt",
+    "file": "public/fonts/manrope/manrope-latin-8c2def024c.woff2",
+    "stylesheet": "src/styles/fonts/manrope.css",
+    "style": "normal",
+    "weight": [
+      200,
+      800
+    ],
+    "subset": "latin",
+    "route": "/nwoir"
+  },
+  "Nunito Sans": {
+    "package": "@fontsource-variable/nunito-sans",
+    "version": "5.3.1",
+    "sha256": "29e3890496844a9ea81975c52771c587c872b4eb317026422d1995b88d21b57d",
+    "license": "public/fonts/nunito-sans/OFL.txt",
+    "file": "public/fonts/nunito-sans/nunito-sans-latin-29e3890496.woff2",
+    "stylesheet": "src/styles/fonts/nunito-sans.css",
+    "style": "normal",
+    "weight": [
+      200,
+      1000
+    ],
+    "subset": "latin",
+    "route": "/uropharm"
+  }
+}

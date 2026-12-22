@@ -1,3 +1,4 @@
+@import "./fonts/nunito-sans.css";
 /* URO Pharmacy landing page (/uropharm). Scoped to .up2 */
 .up2 { background: var(--rh-paper); color: var(--rh-navy); }
 .up2 h1, .up2 h2, .up2 h3 { color: var(--rh-navy); margin: 0; font-weight: 500; letter-spacing: -.015em; }

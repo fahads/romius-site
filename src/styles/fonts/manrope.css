@@ -1,0 +1,8 @@
+/* @fontsource-variable/manrope 5.3.2 · SIL OFL 1.1 */
+@font-face {
+  font-family: "Manrope";
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/manrope/manrope-latin-8c2def024c.woff2") format("woff2");
+}
