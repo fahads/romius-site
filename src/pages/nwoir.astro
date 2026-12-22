@@ -5,9 +5,7 @@
  * src/styles/nwoir-landing.css, scoped to .ir2/.ir2-* and imported only here; keep that
  * file in its original rule order (later blocks override earlier ones). The old
  * nwoir.css/providers.css are not loaded on this page.
- * Font: the CSS names "Manrope" with a system fallback stack. Manrope is not loaded from
- * Google Fonts (no remote runtime resources; operator decision 2026-12-21); self-hosting
- * via @fontsource-variable/manrope is a pending operator-side dependency change.
+ * Font: Manrope is served locally through the page stylesheet.
  * Markup is the client file verbatim except: the score questions sit in a <div> instead of
  * a <form> (no forms on this site; nothing is stored or sent) with the inline onsubmit
  * handler dropped, plus a one-line reset() shim so the client script runs unchanged.

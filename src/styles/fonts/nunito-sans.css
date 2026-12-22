@@ -1,0 +1,8 @@
+/* @fontsource-variable/nunito-sans 5.3.1 · SIL OFL 1.1 */
+@font-face {
+  font-family: "Nunito Sans";
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/nunito-sans/nunito-sans-latin-29e3890496.woff2") format("woff2");
+}

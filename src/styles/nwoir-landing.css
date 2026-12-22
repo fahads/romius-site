@@ -1,3 +1,4 @@
+@import "./fonts/manrope.css";
 /* nwo IR landing page (/nwoir). Everything is scoped to .ir2 */
 .ir2 {
   --ir-ink: #062026;        /* darkest teal-black: hero, dark bands */

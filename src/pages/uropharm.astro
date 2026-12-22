@@ -4,9 +4,7 @@
  * Uses the normal site chrome (HomeHeader/HomeFooter, as on /about). Page styles live in
  * src/styles/uropharm-landing.css, scoped to .up2/.up2-* and imported only here; keep that
  * file in its original rule order (later blocks override earlier ones).
- * Font: the CSS names "Nunito Sans" with a system fallback stack. Nunito Sans is not loaded
- * from Google Fonts (remote runtime stylesheets are not allowed on this site); self-hosting
- * it needs an operator-added dependency (@fontsource-variable/nunito-sans).
+ * Font: Nunito Sans is served locally through the page stylesheet.
  * The only script is the client's tiny inline FAQ opener (opens a <details> by URL hash).
  */
 import HomeLayout from '../layouts/HomeLayout.astro';
